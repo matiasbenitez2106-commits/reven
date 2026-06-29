@@ -1,41 +1,47 @@
 "use client";
 
-import Link from "next/link";
-import { useAuth } from "@mobile/context/AuthProvider";
+import { useEffect, useState } from "react";
+import { ListingCard, type ListingCardItem } from "@/components/listings/ListingCard";
+import { HomeSearch } from "@/components/search/HomeSearch";
 
-// Home PLACEHOLDER del scaffold: prueba la cadena token → fetch-shim → /api/me →
-// sesión. Las pantallas reales (búsqueda/detalle/chat/ofertas/cuenta) son Fase 4.
+// Home de la app. Client-rendered: fetchea las publicaciones recientes (vía el
+// fetch-shim → apptrato.com) y las pinta con el ListingCard reusado de la web.
 export default function Home() {
-  const { session, status, logout } = useAuth();
+  const [items, setItems] = useState<ListingCardItem[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/listings")
+      .then((r) => (r.ok ? r.json() : { items: [] }))
+      .then((d) => {
+        if (active) {
+          setItems(d.items ?? []);
+          setLoading(false);
+        }
+      })
+      .catch(() => active && setLoading(false));
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
-    <main className="mx-auto max-w-md p-6">
-      <h1 className="text-2xl font-bold text-brand-700 dark:text-brand-300">trato — app (scaffold)</h1>
+    <main className="mx-auto max-w-6xl p-4 pb-24">
+      <HomeSearch />
 
-      {status === "loading" && <p className="mt-4 text-gray-500 dark:text-stone-400">Cargando…</p>}
-
-      {status === "unauthenticated" && (
-        <div className="card mt-4 p-4">
-          <p className="text-sm">No hay sesión iniciada.</p>
-          <Link href="/ingresar" className="mt-2 inline-block font-medium text-brand-700 dark:text-brand-300">
-            Ingresar →
-          </Link>
-        </div>
-      )}
-
-      {status === "authenticated" && session && (
-        <div className="card mt-4 space-y-1 p-4">
-          <p className="font-medium">Sesión activa ✅</p>
-          <p className="text-sm text-gray-600 dark:text-stone-300">
-            {session.name} · {session.email}
-          </p>
-          <p className="text-xs text-gray-400 dark:text-stone-500">Verificación: {session.verification}</p>
-          <button
-            onClick={() => logout()}
-            className="mt-3 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
-          >
-            Cerrar sesión
-          </button>
+      <h2 className="mb-3 mt-6 text-lg font-bold">Publicaciones recientes</h2>
+      {loading ? (
+        <p className="py-8 text-center text-gray-500 dark:text-stone-400">Cargando…</p>
+      ) : items.length === 0 ? (
+        <p className="py-8 text-center text-gray-500 dark:text-stone-400">
+          Todavía no hay publicaciones.
+        </p>
+      ) : (
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          {items.map((item) => (
+            <ListingCard key={item.id} item={item} />
+          ))}
         </div>
       )}
     </main>

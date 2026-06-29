@@ -9,15 +9,18 @@ const nextConfig = {
   output: "export",
   // Sin optimización de imágenes del server (las fotos salen directo de Cloudinary).
   images: { unoptimized: true },
-  // Permite importar los componentes de la web desde ../src (reuso) — se usa en la Fase 4.
+  // Permite importar los componentes de la web desde ../src (reuso). Webpack los
+  // compila con el MISMO react/next de la app (no se duplica el runtime).
   experimental: { externalDir: true },
   webpack: (config) => {
-    // Shim de next-auth/react: los componentes reusados usan useSession(); en la app
-    // la sesión viene de nuestro AuthProvider (token), no de NextAuth.
-    config.resolve.alias["next-auth/react"] = path.resolve(
-      __dirname,
-      "src/shims/next-auth-react.tsx"
-    );
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      // Shims: la sesión y las rutas de la app NO vienen de NextAuth / del router de
+      // la web; vienen de nuestros providers/route-map. (No tocamos react/next: Next
+      // ya unifica esas copias.)
+      "next-auth/react": path.resolve(__dirname, "src/shims/next-auth-react.tsx"),
+      "next/link$": path.resolve(__dirname, "src/shims/next-link.tsx"),
+    };
     return config;
   },
 };
