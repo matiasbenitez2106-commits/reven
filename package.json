@@ -19,8 +19,6 @@
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
-    "@capacitor/core": "^8.4.1",
-    "@capacitor/ios": "^8.4.1",
     "@hookform/resolvers": "^3.9.0",
     "@prisma/client": "^5.18.0",
     "@sentry/nextjs": "^10.62.0",
@@ -47,7 +45,6 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
-    "@capacitor/cli": "^8.4.1",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20.14.15",
     "@types/react": "^18.3.3",
