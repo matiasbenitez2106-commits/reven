@@ -12,8 +12,12 @@ import { Button } from "@/components/ui/Button";
 import { Avatar } from "@/components/ui/Avatar";
 import { resizeImage } from "@/lib/image-client";
 
+// onDone (opcional): si se pasa, se llama tras guardar en vez de router.refresh()
+// (la app re-fetchea /api/me). Default = comportamiento web idéntico. La sesión se
+// refresca igual con update() en ambos casos.
 export function EditProfileForm({
   initial,
+  onDone,
 }: {
   initial: {
     firstName: string;
@@ -22,6 +26,7 @@ export function EditProfileForm({
     city: string;
     avatarUrl: string | null;
   };
+  onDone?: () => void;
 }) {
   const router = useRouter();
   const { update } = useSession();
@@ -81,7 +86,8 @@ export function EditProfileForm({
     }
     await update();
     setSaved(true);
-    router.refresh();
+    if (onDone) onDone();
+    else router.refresh();
   }
 
   return (
