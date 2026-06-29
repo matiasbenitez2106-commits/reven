@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getAuthedUser } from "@/lib/auth-token";
 import { isConversationParticipant } from "@/lib/conversations";
 import { resolveConversationUnlocked } from "@/lib/conversation-unlock";
+import { getBuyerRatings } from "@/lib/listings";
 
 type Params = { params: { id: string } };
 
@@ -43,10 +44,16 @@ export async function GET(req: Request, { params }: Params) {
     soldToId: convo.listing.soldToId,
   });
 
+  // ★ del comprador del hilo (para los cards de oferta del ChatThread; lo ve el
+  // vendedor). Solo si tiene reseñas como comprador.
+  const br = (await getBuyerRatings([convo.buyerId])).get(convo.buyerId);
+  const buyerRating = br && br.count > 0 ? { rating: br.rating ?? 0, count: br.count } : null;
+
   return NextResponse.json({
     id: convo.id,
     meId: user.id,
     unlocked,
+    buyerRating,
     listing: {
       id: convo.listing.id,
       title: convo.listing.title,
@@ -56,6 +63,8 @@ export async function GET(req: Request, { params }: Params) {
     },
     other: {
       id: other.id,
+      firstName: other.firstName,
+      lastName: other.lastName,
       name: `${other.firstName} ${other.lastName}`,
       avatarUrl: other.avatarUrl,
       verification: other.verification,
