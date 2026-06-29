@@ -7,7 +7,9 @@ import { Tag, X, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 // Botón "Hacer una oferta" (comprador) + modal con monto y mensaje opcional.
-export function MakeOfferButton({ listingId }: { listingId: string }) {
+// onDone (opcional): si se pasa, se llama tras enviar la oferta en vez de
+// router.refresh() (la app re-fetchea el detalle). Default = comportamiento web.
+export function MakeOfferButton({ listingId, onDone }: { listingId: string; onDone?: () => void }) {
   const router = useRouter();
   const { data: session } = useSession();
   const [open, setOpen] = useState(false);
@@ -46,7 +48,8 @@ export function MakeOfferButton({ listingId }: { listingId: string }) {
       setOpen(false);
       setAmount("");
       setMessage("");
-      router.refresh();
+      if (onDone) onDone();
+      else router.refresh();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Error inesperado.");
     } finally {

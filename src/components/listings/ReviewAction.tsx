@@ -15,14 +15,18 @@ export interface MyReview {
 
 // Acción genérica de calificación tras una venta. `ctaLabel` adapta el sentido
 // (comprador→vendedor o vendedor→comprador). El target lo decide el SERVIDOR.
+// onDone (opcional): si se pasa, se llama tras enviar la reseña en vez de
+// router.refresh() (la app re-fetchea). Default = comportamiento web idéntico.
 export function ReviewAction({
   listingId,
   initialReview,
   ctaLabel,
+  onDone,
 }: {
   listingId: string;
   initialReview: MyReview | null;
   ctaLabel: string;
+  onDone?: () => void;
 }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -63,7 +67,8 @@ export function ReviewAction({
         throw new Error(j?.error || "No se pudo enviar la calificación.");
       }
       setOpen(false);
-      router.refresh();
+      if (onDone) onDone();
+      else router.refresh();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Error inesperado.");
     } finally {

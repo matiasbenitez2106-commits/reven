@@ -7,12 +7,17 @@ import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
+// onDone (opcional): si se pasa, se llama con el id de la conversación creada en
+// vez de navegar con router.push("/mensajes/[id]"). La app lo usa para ir a su ruta
+// (/chat?id=). Default = comportamiento web idéntico (push a /mensajes/[id]).
 export function ContactSellerButton({
   listingId,
   sellerId,
+  onDone,
 }: {
   listingId: string;
   sellerId: string;
+  onDone?: (conversationId: string) => void;
 }) {
   const router = useRouter();
   const { data: session } = useSession();
@@ -45,7 +50,8 @@ export function ContactSellerButton({
         throw new Error(j.error || "No se pudo iniciar la conversación.");
       }
       const conv = await res.json();
-      router.push(`/mensajes/${conv.id}`);
+      if (onDone) onDone(conv.id);
+      else router.push(`/mensajes/${conv.id}`);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Error inesperado.");
     } finally {

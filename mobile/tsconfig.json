@@ -17,7 +17,8 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["../src/*"],
-      "@mobile/*": ["./src/*"]
+      "@mobile/*": ["./src/*"],
+      "next-auth/react": ["./src/shims/next-auth-react.tsx"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

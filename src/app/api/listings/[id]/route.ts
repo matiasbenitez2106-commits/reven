@@ -60,6 +60,7 @@ export async function GET(req: Request, { params }: Params) {
   const me = await getAuthedUser(req);
   let myOffer = null;
   let reviewTarget = null;
+  let myReview = null;
   if (me) {
     myOffer = await prisma.offer.findFirst({
       where: { listingId: l.id, buyerId: me.id, status: { in: ["PENDING", "COUNTERED", "ACCEPTED"] } },
@@ -70,6 +71,13 @@ export async function GET(req: Request, { params }: Params) {
       { sellerId: l.sellerId, status: l.status, soldToId: l.soldToId },
       me.id
     );
+    // Reseña que el que mira ya dejó (si corresponde) — para ReviewAction.
+    if (reviewTarget) {
+      myReview = await prisma.review.findUnique({
+        where: { listingId_authorId: { listingId: l.id, authorId: me.id } },
+        select: { rating: true, comment: true },
+      });
+    }
   }
 
   return NextResponse.json({
@@ -84,6 +92,7 @@ export async function GET(req: Request, { params }: Params) {
     },
     myOffer,
     reviewTarget,
+    myReview,
   });
 }
 
