@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
+import { getAuthedUser } from "@/lib/auth-token";
 import { offerActionSchema } from "@/lib/validations";
 import { notify } from "@/lib/notifications";
 import { sendOfferClosedEmail } from "@/lib/email";
@@ -22,7 +22,7 @@ type Params = { params: { id: string } };
 // Aceptar / rechazar / contraofertar / cancelar una oferta. Todo validado en el
 // servidor (no se confía en el cliente): rol, estado vigente y vencimiento.
 export async function PATCH(req: Request, { params }: Params) {
-  const user = await getCurrentUser();
+  const user = await getAuthedUser(req);
   if (!user) return NextResponse.json({ error: "No autenticado" }, { status: 401 });
 
   const limited = await enforceRateLimit(req, "offer", RATE_LIMITS.write, user.id);

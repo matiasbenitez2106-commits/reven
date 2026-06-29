@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
 import { listingSchema } from "@/lib/validations";
 import { notify } from "@/lib/notifications";
 import { sendReviewPromptEmail } from "@/lib/email";
@@ -98,7 +97,7 @@ export async function GET(req: Request, { params }: Params) {
 
 // Editar / cambiar estado (solo dueño)
 export async function PATCH(req: Request, { params }: Params) {
-  const user = await getCurrentUser();
+  const user = await getAuthedUser(req);
   if (!user) return NextResponse.json({ error: "No autenticado" }, { status: 401 });
 
   const existing = await prisma.listing.findUnique({
@@ -333,8 +332,8 @@ export async function PATCH(req: Request, { params }: Params) {
 }
 
 // Eliminar (solo dueño)
-export async function DELETE(_req: Request, { params }: Params) {
-  const user = await getCurrentUser();
+export async function DELETE(req: Request, { params }: Params) {
+  const user = await getAuthedUser(req);
   if (!user) return NextResponse.json({ error: "No autenticado" }, { status: 401 });
 
   const existing = await prisma.listing.findUnique({

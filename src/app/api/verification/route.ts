@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
+import { getAuthedUser } from "@/lib/auth-token";
 import { verificationSubmitSchema } from "@/lib/validations";
 import { uploadPrivateImage } from "@/lib/storage";
 import { encrypt, hashSensitive } from "@/lib/crypto";
@@ -11,8 +11,8 @@ import { enforceRateLimit, RATE_LIMITS } from "@/lib/ratelimit";
 import { appBaseUrl } from "@/lib/urls";
 
 // Estado de verificación del usuario actual
-export async function GET() {
-  const user = await getCurrentUser();
+export async function GET(req: Request) {
+  const user = await getAuthedUser(req);
   if (!user) return NextResponse.json({ error: "No autenticado" }, { status: 401 });
 
   const detail = await prisma.verification.findUnique({
@@ -32,7 +32,7 @@ export async function GET() {
 
 // Envío de documentación de verificación
 export async function POST(req: Request) {
-  const user = await getCurrentUser();
+  const user = await getAuthedUser(req);
   if (!user) return NextResponse.json({ error: "No autenticado" }, { status: 401 });
 
   const limited = await enforceRateLimit(req, "verification", RATE_LIMITS.verification, user.id);

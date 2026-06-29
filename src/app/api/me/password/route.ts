@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
+import { getAuthedUser } from "@/lib/auth-token";
 import { passwordChangeSchema } from "@/lib/validations";
 
 // Cambio de contraseña
 export async function POST(req: Request) {
-  const user = await getCurrentUser();
+  const user = await getAuthedUser(req);
   if (!user) return NextResponse.json({ error: "No autenticado" }, { status: 401 });
 
   const parsed = passwordChangeSchema.safeParse(await req.json().catch(() => null));

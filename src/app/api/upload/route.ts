@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
+import { getAuthedUser } from "@/lib/auth-token";
 import { prisma } from "@/lib/prisma";
 import { uploadImage } from "@/lib/storage";
 import { enforceRateLimit, RATE_LIMITS } from "@/lib/ratelimit";
@@ -7,7 +7,7 @@ import { enforceRateLimit, RATE_LIMITS } from "@/lib/ratelimit";
 // Sube una imagen (data URI) y devuelve { url, publicId }.
 // Para imágenes de publicaciones se requiere identidad verificada.
 export async function POST(req: Request) {
-  const user = await getCurrentUser();
+  const user = await getAuthedUser(req);
   if (!user) return NextResponse.json({ error: "No autenticado" }, { status: 401 });
 
   const limited = await enforceRateLimit(req, "upload", RATE_LIMITS.upload, user.id);

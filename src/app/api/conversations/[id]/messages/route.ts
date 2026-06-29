@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
+import { getAuthedUser } from "@/lib/auth-token";
 import { messageSchema } from "@/lib/validations";
 import { notify } from "@/lib/notifications";
 import { sendNewMessageEmail } from "@/lib/email";
@@ -24,7 +24,7 @@ async function ensureParticipant(conversationId: string, userId: string) {
 
 // Mensajes de una conversación (soporta ?after=ISO para polling)
 export async function GET(req: Request, { params }: Params) {
-  const user = await getCurrentUser();
+  const user = await getAuthedUser(req);
   if (!user) return NextResponse.json({ error: "No autenticado" }, { status: 401 });
 
   const check = await ensureParticipant(params.id, user.id);
@@ -78,7 +78,7 @@ export async function GET(req: Request, { params }: Params) {
 
 // Enviar un mensaje
 export async function POST(req: Request, { params }: Params) {
-  const user = await getCurrentUser();
+  const user = await getAuthedUser(req);
   if (!user) return NextResponse.json({ error: "No autenticado" }, { status: 401 });
 
   const limited = await enforceRateLimit(req, "message", RATE_LIMITS.message, user.id);

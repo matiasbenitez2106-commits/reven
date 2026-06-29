@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
+import { getAuthedUser } from "@/lib/auth-token";
 import { reviewSchema } from "@/lib/validations";
 import { canReviewListing } from "@/lib/listings";
 import { enforceRateLimit, RATE_LIMITS } from "@/lib/ratelimit";
@@ -9,7 +9,7 @@ import { enforceRateLimit, RATE_LIMITS } from "@/lib/ratelimit";
 // Crear una reseña tras una venta, en DOBLE sentido (comprador→vendedor o
 // vendedor→comprador). El target y el rol los decide SIEMPRE el servidor.
 export async function POST(req: Request) {
-  const user = await getCurrentUser();
+  const user = await getAuthedUser(req);
   if (!user) return NextResponse.json({ error: "No autenticado" }, { status: 401 });
 
   const limited = await enforceRateLimit(req, "review", RATE_LIMITS.write, user.id);

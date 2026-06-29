@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
+import { getAuthedUser } from "@/lib/auth-token";
 import { reportSchema } from "@/lib/validations";
 import { REPORT_REASON_LABELS } from "@/lib/constants";
 import { notifyAdmin, escapeHtml } from "@/lib/email";
@@ -9,7 +9,7 @@ import { appBaseUrl } from "@/lib/urls";
 
 // Crear una denuncia sobre una publicación
 export async function POST(req: Request) {
-  const user = await getCurrentUser();
+  const user = await getAuthedUser(req);
   if (!user) return NextResponse.json({ error: "No autenticado" }, { status: 401 });
 
   const limited = await enforceRateLimit(req, "report", RATE_LIMITS.report, user.id);

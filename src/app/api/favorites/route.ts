@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
+import { getAuthedUser } from "@/lib/auth-token";
 
-// IDs de las publicaciones que el usuario guardó (para estado en cliente)
-export async function GET() {
-  const user = await getCurrentUser();
+// IDs de las publicaciones que el usuario guardó (para estado en cliente).
+// Auth OPCIONAL: sin token/cookie devuelve { ids: [] } (no 401).
+export async function GET(req: Request) {
+  const user = await getAuthedUser(req);
   if (!user) return NextResponse.json({ ids: [] });
   const favs = await prisma.favorite.findMany({
     where: { userId: user.id },
@@ -15,7 +16,7 @@ export async function GET() {
 
 // Toggle de favorito
 export async function POST(req: Request) {
-  const user = await getCurrentUser();
+  const user = await getAuthedUser(req);
   if (!user) return NextResponse.json({ error: "No autenticado" }, { status: 401 });
 
   const body = await req.json().catch(() => null);

@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
 import { getAuthedUser } from "@/lib/auth-token";
 import { profileSchema } from "@/lib/validations";
 import { geocode } from "@/lib/geo";
@@ -57,7 +56,7 @@ export async function GET(req: Request) {
 
 // Actualiza el perfil del usuario actual
 export async function PATCH(req: Request) {
-  const user = await getCurrentUser();
+  const user = await getAuthedUser(req);
   if (!user) return NextResponse.json({ error: "No autenticado" }, { status: 401 });
 
   const parsed = profileSchema.safeParse(await req.json().catch(() => null));
@@ -109,7 +108,7 @@ export async function PATCH(req: Request) {
 // Ya no borra al instante: programa el borrado a 90 días (período de gracia) o,
 // si hay una denuncia abierta, deja la cuenta BLOQUEADA (sin borrado programado).
 export async function DELETE(req: Request) {
-  const user = await getCurrentUser();
+  const user = await getAuthedUser(req);
   if (!user) return NextResponse.json({ error: "No autenticado" }, { status: 401 });
 
   // [SE MANTIENE] Límite anti-abuso.

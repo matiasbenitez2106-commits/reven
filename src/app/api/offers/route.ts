@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
 import { offerSchema } from "@/lib/validations";
 import { notify } from "@/lib/notifications";
 import { sendNewOfferEmail } from "@/lib/email";
@@ -78,7 +77,7 @@ export async function GET(req: Request) {
 // Crear una oferta sobre una publicación (la hace el comprador).
 // D4: ofertar NO requiere verificación (a diferencia de mensajear).
 export async function POST(req: Request) {
-  const user = await getCurrentUser();
+  const user = await getAuthedUser(req);
   if (!user) return NextResponse.json({ error: "No autenticado" }, { status: 401 });
 
   const limited = await enforceRateLimit(req, "offer", RATE_LIMITS.write, user.id);

@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
 import { getAuthedUser } from "@/lib/auth-token";
 import { notify } from "@/lib/notifications";
 import { enforceRateLimit, RATE_LIMITS } from "@/lib/ratelimit";
@@ -73,7 +72,7 @@ export async function GET(req: Request) {
 
 // Crear (o recuperar) la conversación de un comprador con el vendedor de una publicación
 export async function POST(req: Request) {
-  const user = await getCurrentUser();
+  const user = await getAuthedUser(req);
   if (!user) return NextResponse.json({ error: "No autenticado" }, { status: 401 });
 
   const limited = await enforceRateLimit(req, "contact", RATE_LIMITS.contact, user.id);

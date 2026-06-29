@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
+import { getAuthedUser } from "@/lib/auth-token";
 
-// Registra una visita a la publicación (no cuenta las del propio dueño)
-export async function POST(_req: Request, { params }: { params: { id: string } }) {
-  const user = await getCurrentUser();
+// Registra una visita a la publicación (no cuenta las del propio dueño).
+// Auth OPCIONAL: si no hay token/cookie, user es null y la visita se cuenta igual.
+export async function POST(req: Request, { params }: { params: { id: string } }) {
+  const user = await getAuthedUser(req);
   const listing = await prisma.listing.findUnique({
     where: { id: params.id },
     select: { sellerId: true, status: true },

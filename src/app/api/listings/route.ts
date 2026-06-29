@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
+import { getAuthedUser } from "@/lib/auth-token";
 import { listingSchema, searchSchema } from "@/lib/validations";
 import { searchListings, findDuplicateActiveListing } from "@/lib/listings";
 import { geocode } from "@/lib/geo";
@@ -20,7 +20,7 @@ export async function GET(req: Request) {
 
 // Crear publicación (requiere identidad verificada)
 export async function POST(req: Request) {
-  const user = await getCurrentUser();
+  const user = await getAuthedUser(req);
   if (!user) return NextResponse.json({ error: "No autenticado" }, { status: 401 });
 
   const limited = await enforceRateLimit(req, "listing", RATE_LIMITS.write, user.id);
