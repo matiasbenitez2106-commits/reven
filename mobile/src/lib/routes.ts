@@ -14,6 +14,7 @@ type Rule = { test: RegExp; to: (id: string) => string };
 // /articulos/[id], aunque la regex de esta última (con $) tampoco matchearía /editar.
 const RULES: Rule[] = [
   { test: /^\/articulos\/([^/?#]+)\/editar\/?$/, to: (id) => `/publicar?id=${encodeURIComponent(id)}` },
+  { test: /^\/articulos\/([^/?#]+)\/destacar\/?$/, to: (id) => `/destacar?id=${encodeURIComponent(id)}` },
   { test: /^\/articulos\/([^/?#]+)\/?$/, to: (id) => `/articulo?id=${encodeURIComponent(id)}` },
   { test: /^\/mensajes\/([^/?#]+)\/?$/, to: (id) => `/chat?id=${encodeURIComponent(id)}` },
   { test: /^\/usuarios\/([^/?#]+)\/?$/, to: (id) => `/perfil?id=${encodeURIComponent(id)}` },

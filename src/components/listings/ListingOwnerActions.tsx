@@ -22,10 +22,16 @@ export function ListingOwnerActions({
   listingId,
   status,
   buyers = [],
+  onDone,
+  onDeleted,
 }: {
   listingId: string;
   status: ListingStatus;
   buyers?: OwnerBuyer[];
+  // App: si se pasan, reemplazan la navegación web. onDone tras cambiar estado
+  // (vendido/reactivar/liberar); onDeleted tras borrar. Sin ellos, comportamiento web.
+  onDone?: () => void;
+  onDeleted?: () => void;
 }) {
   const router = useRouter();
   const [loading, setLoading] = useState<string | null>(null);
@@ -47,7 +53,8 @@ export function ListingOwnerActions({
         return;
       }
       setSellOpen(false);
-      router.refresh();
+      if (onDone) onDone();
+      else router.refresh();
     } finally {
       setLoading(null);
     }
@@ -58,8 +65,12 @@ export function ListingOwnerActions({
     setLoading("del");
     await fetch(`/api/listings/${listingId}`, { method: "DELETE" });
     setLoading(null);
-    router.push("/mis-publicaciones");
-    router.refresh();
+    if (onDeleted) {
+      onDeleted();
+    } else {
+      router.push("/mis-publicaciones");
+      router.refresh();
+    }
   }
 
   const optionCls = (active: boolean) =>

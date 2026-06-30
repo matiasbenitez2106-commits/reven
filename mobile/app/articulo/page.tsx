@@ -4,7 +4,7 @@ import { Suspense, useCallback, useEffect, useState, type ReactNode } from "reac
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Tag, MapPin, CalendarDays } from "lucide-react";
-import type { VerificationStatus } from "@prisma/client";
+import type { VerificationStatus, ListingStatus } from "@prisma/client";
 import { useAuth } from "@mobile/context/AuthProvider";
 import { formatPrice, formatRelative, hideContactInfo } from "@/lib/utils";
 import { CONDITION_LABELS } from "@/lib/constants";
@@ -19,6 +19,7 @@ import { BuyerOfferStatus, type BuyerOffer } from "@/components/listings/BuyerOf
 import { ReviewAction, type MyReview } from "@/components/listings/ReviewAction";
 import { ReportButton } from "@/components/listings/ReportButton";
 import { ViewTracker } from "@/components/listings/ViewTracker";
+import { ListingOwnerActions, type OwnerBuyer } from "@/components/listings/ListingOwnerActions";
 
 type Detail = {
   id: string;
@@ -61,6 +62,7 @@ function DetalleInner() {
   const [d, setD] = useState<Detail | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+  const [buyers, setBuyers] = useState<OwnerBuyer[]>([]);
 
   const load = useCallback(() => {
     if (!id) return;
@@ -82,6 +84,26 @@ function DetalleInner() {
   useEffect(() => {
     load();
   }, [load]);
+
+  // Compradores para "marcar vendido" (solo dueño, y si no está vendida). Usa la MISMA
+  // fuente que valida el PATCH server-side: así el comprador de una oferta aceptada
+  // (aunque nunca haya chateado) aparece en el modal y el server lo acepta.
+  useEffect(() => {
+    if (!d) return;
+    const owner = session?.id === d.sellerId;
+    if (!owner || d.status === "SOLD") {
+      setBuyers([]);
+      return;
+    }
+    let active = true;
+    fetch(`/api/listings/${d.id}/buyers`)
+      .then((r) => (r.ok ? r.json() : { buyers: [] }))
+      .then((res) => active && setBuyers(res.buyers ?? []))
+      .catch(() => active && setBuyers([]));
+    return () => {
+      active = false;
+    };
+  }, [d, session?.id]);
 
   if (!id) return <Msg>Falta la publicación.</Msg>;
   if (loading) return <Msg>Cargando…</Msg>;
@@ -127,9 +149,13 @@ function DetalleInner() {
       {/* Acciones */}
       <div className="mt-6 space-y-3">
         {isOwner ? (
-          <p className="rounded-lg bg-surface-sunken dark:bg-stone-800 p-3 text-sm text-gray-500 dark:text-stone-400">
-            Es tu publicación. La gestión (marcar vendido, etc.) llega en una próxima tanda.
-          </p>
+          <ListingOwnerActions
+            listingId={d.id}
+            status={d.status as ListingStatus}
+            buyers={buyers}
+            onDone={load}
+            onDeleted={() => router.push("/mis-publicaciones")}
+          />
         ) : (
           <>
             {d.status === "ACTIVE" ? (
