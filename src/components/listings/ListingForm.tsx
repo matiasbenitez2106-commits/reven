@@ -14,9 +14,12 @@ interface Props {
   categories: { id: string; name: string }[];
   listingId?: string;
   initial?: Partial<ListingInput> & { images?: UploadedImage[] };
+  // App: si se pasa, reemplaza la navegación web tras guardar (recibe el id de la
+  // publicación creada/editada). Sin onDone, el comportamiento web es idéntico.
+  onDone?: (id: string) => void;
 }
 
-export function ListingForm({ categories, listingId, initial }: Props) {
+export function ListingForm({ categories, listingId, initial, onDone }: Props) {
   const router = useRouter();
   const isEdit = Boolean(listingId);
   const [images, setImages] = useState<UploadedImage[]>(initial?.images ?? []);
@@ -90,8 +93,13 @@ export function ListingForm({ categories, listingId, initial }: Props) {
       return;
     }
     const j = await res.json();
-    router.push(`/articulos/${isEdit ? listingId : j.id}`);
-    router.refresh();
+    const id = isEdit ? (listingId as string) : j.id;
+    if (onDone) {
+      onDone(id);
+    } else {
+      router.push(`/articulos/${id}`);
+      router.refresh();
+    }
   }
 
   return (

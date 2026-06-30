@@ -10,7 +10,10 @@
 type Rule = { test: RegExp; to: (id: string) => string };
 
 // Cada regla matchea una ruta dinámica de la web y devuelve la equivalente de la app.
+// El orden importa: las rutas anidadas (.../editar) van ANTES que la genérica de
+// /articulos/[id], aunque la regex de esta última (con $) tampoco matchearía /editar.
 const RULES: Rule[] = [
+  { test: /^\/articulos\/([^/?#]+)\/editar\/?$/, to: (id) => `/publicar?id=${encodeURIComponent(id)}` },
   { test: /^\/articulos\/([^/?#]+)\/?$/, to: (id) => `/articulo?id=${encodeURIComponent(id)}` },
   { test: /^\/mensajes\/([^/?#]+)\/?$/, to: (id) => `/chat?id=${encodeURIComponent(id)}` },
   { test: /^\/usuarios\/([^/?#]+)\/?$/, to: (id) => `/perfil?id=${encodeURIComponent(id)}` },
