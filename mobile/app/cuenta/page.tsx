@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { Tag, LogOut, ShieldCheck } from "lucide-react";
+import { Tag, LogOut, ShieldCheck, Package } from "lucide-react";
 import type { VerificationStatus } from "@prisma/client";
 import { useAuth } from "@mobile/context/AuthProvider";
 import { Avatar } from "@/components/ui/Avatar";
@@ -82,6 +82,17 @@ export default function CuentaPage() {
           </div>
         </div>
       </div>
+
+      {/* Mis publicaciones (entry point del flujo vendedor) */}
+      <Link
+        href="/mis-publicaciones"
+        className="card flex items-center justify-between p-4 transition hover:bg-surface-hover dark:hover:bg-stone-800"
+      >
+        <span className="flex items-center gap-2 font-medium">
+          <Package className="h-4 w-4 text-brand-600 dark:text-brand-300" /> Mis publicaciones
+        </span>
+        <span className="text-gray-400 dark:text-stone-500">→</span>
+      </Link>
 
       {/* Ofertas recibidas (entry point que faltaba) */}
       <Link
