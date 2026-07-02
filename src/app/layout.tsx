@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Bricolage_Grotesque } from "next/font/google";
+import { Inter, Bricolage_Grotesque, Instrument_Serif, Archivo_Narrow } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { Navbar } from "@/components/Navbar";
@@ -10,7 +10,18 @@ import { ServiceWorkerRegister } from "./sw-register";
 import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+// Bricolage: pendiente de baja (rediseño scrapbook) — el generador /brand/logo
+// carga la suya propia por CDN, no depende de esta. Se retira con OK de Matías.
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
+// Rediseño scrapbook v3: serif solo italic (1-2 palabras por título) y la
+// condensada para datos duros (precios, etiquetas, rótulos).
+const instrument = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
+});
+const archivoNarrow = Archivo_Narrow({ subsets: ["latin"], variable: "--font-archivo-narrow" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.apptrato.com"),
@@ -65,7 +76,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" className={`${inter.variable} ${display.variable}`}>
+    <html
+      lang="es"
+      className={`${inter.variable} ${display.variable} ${instrument.variable} ${archivoNarrow.variable}`}
+    >
       <body className="flex min-h-screen flex-col font-sans">
         <Providers>
           <ServiceWorkerRegister />

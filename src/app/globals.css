@@ -2,8 +2,136 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================
+   Tokens del rediseño "editorial / photo-dump scrapbook" (v3).
+   Copiados 1:1 de trato-diseno/css/tokens.css (fuente de verdad).
+   El modo oscuro del prototipo (.oscuro) se mapea al mecanismo
+   que YA usa la app: prefers-color-scheme (darkMode: "media").
+   ============================================================ */
+:root {
+  /* ---- Color: modo claro (papel) ---- */
+  --papel: #f4f0e6;            /* fondo de página — crema cálido, nunca blanco puro */
+  --superficie: #fcfaf4;       /* tarjetas, paneles, navbar */
+  --superficie-2: #ece7d9;     /* hundido: placeholders, badges, inputs deshabilitados */
+  --tinta: #22251e;            /* texto principal — carbón verdoso profundo */
+  --tinta-2: #585c50;          /* texto secundario */
+  --tinta-3: #7e8175;          /* SOLO decorativo o texto grande (nunca texto chico) */
+  --linea: #e0dbcb;            /* hairlines entre superficies */
+  --linea-fuerte: #22251e;     /* reglas editoriales gruesas */
+
+  --verde: #457347;            /* verde sticker — acciones primarias, sello */
+  --verde-profundo: #35593a;   /* hover de acciones, texto chico sobre crema */
+  --verde-texto: #3a6140;      /* links y texto verde AA sobre papel */
+  --verde-tinte: #e3ebdc;      /* fondo de chips de confianza */
+
+  --oxido: #b25a36;            /* acento editorial ESCASO — nunca acciones */
+  --oxido-texto: #9c4e2e;      /* óxido apto texto sobre papel */
+  --oxido-tinte: #f3e3d8;      /* fondo suave para stickers oferta/reservado */
+
+  /* ---- Materiales scrapbook ---- */
+  --blanco-recorte: #fdfcf8;   /* cartulina de fotos recortadas, polaroids y stickers */
+  --cinta: rgba(226, 214, 178, 0.85);      /* cinta washi crema */
+  --cinta-verde: rgba(154, 178, 142, 0.72); /* cinta washi verde */
+  --cinta-oxido: rgba(200, 141, 110, 0.6);  /* cinta washi óxido */
+  --cinta-negra: rgba(26, 25, 19, 0.92);   /* cinta gaffer negra (piezas v3) */
+  --pelicula: #26251f;                     /* tira de película (siempre oscura) */
+  --cuadricula: rgba(34, 37, 30, 0.10);    /* líneas de papel cuadriculado */
+  --kraft: #d8c69e;            /* papel madera (se mantiene en oscuro: es papel real) */
+  --tinta-kraft: #4d4433;      /* texto sobre kraft */
+  --papel-nota: #f2e7b4;       /* nota adhesiva (se mantiene clara en oscuro) */
+  --tinta-nota: #3b3d2e;       /* texto sobre la nota */
+  --tinta-cartulina: #4a4d42;  /* texto sobre cartulina clara (pie de polaroid) */
+
+  /* ---- Tipografía ---- */
+  --fuente-serif: var(--font-instrument), Georgia, serif;             /* solo italic, 1–2 palabras */
+  --fuente-etiqueta: var(--font-archivo-narrow), "Arial Narrow", sans-serif; /* etiquetas, precios, datos */
+
+  /* Escala tipográfica (fluida en display) */
+  --texto-display-xl: clamp(2.6rem, 6.5vw, 5rem);
+  --texto-display: clamp(1.9rem, 4vw, 3rem);
+  --texto-titulo: 1.5rem;
+  --texto-subtitulo: 1.125rem;
+  --texto-cuerpo: 1rem;
+  --texto-chico: 0.875rem;
+  --texto-mini: 0.8125rem;
+  --texto-etiqueta: 0.75rem;
+
+  --tracking-display: -0.045em;
+  --tracking-etiqueta: 0.07em;
+
+  /* ---- Radios ---- */
+  --radio-s: 3px;      /* fotos recortadas, etiquetas */
+  --radio-m: 6px;      /* tarjetas, inputs */
+  --radio-pastilla: 999px; /* botones, chips, stickers */
+
+  /* ---- Sombras (papel, no "SaaS") ---- */
+  --sombra-tarjeta: 0 1px 2px rgba(34, 37, 30, 0.05), 0 6px 20px rgba(34, 37, 30, 0.07);
+  --sombra-tarjeta-hover: 0 2px 4px rgba(34, 37, 30, 0.07), 0 14px 32px rgba(34, 37, 30, 0.11);
+  --sombra-recorte: 1px 4px 12px rgba(34, 37, 30, 0.18);
+  --sombra-sticker: 1px 3px 6px rgba(34, 37, 30, 0.22);
+  --sombra-flotante: 0 8px 32px rgba(34, 37, 30, 0.16);
+
+  /* ---- Motion ---- */
+  --transicion: 160ms cubic-bezier(0.3, 0.7, 0.4, 1);
+
+  color-scheme: light;
+}
+
+/* ---- Modo oscuro (tinta) — valores de .oscuro del prototipo ---- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papel: #191813;
+    --superficie: #211f18;
+    --superficie-2: #2b2920;
+    --tinta: #f0ebdd;
+    --tinta-2: #b8b3a3;
+    --tinta-3: #8b877a;
+    --linea: #343228;
+    --linea-fuerte: #f0ebdd;
+
+    --verde: #457347;            /* botones mantienen el verde marca */
+    --verde-profundo: #57895a;   /* hover se aclara en oscuro */
+    --verde-texto: #93c295;      /* links AA sobre fondo tinta */
+    --verde-tinte: #242f1e;
+
+    --oxido: #d27952;
+    --oxido-texto: #dc8f6d;
+    --oxido-tinte: #322219;
+
+    --blanco-recorte: #efe9da;   /* la cartulina sigue clara: es papel pegado */
+    --cinta: rgba(214, 199, 160, 0.38);
+    --cinta-verde: rgba(154, 178, 142, 0.32);
+    --cinta-oxido: rgba(200, 141, 110, 0.30);
+    --cinta-negra: rgba(9, 9, 7, 0.9);       /* sigue negra: es cinta física */
+    --pelicula: #100f0c;                     /* más oscura que el papel tinta */
+    --cuadricula: rgba(240, 235, 221, 0.09);
+    /* --papel-nota, --tinta-nota, --kraft y --tinta-kraft NO cambian: son papel real */
+
+    --sombra-tarjeta: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.35);
+    --sombra-tarjeta-hover: 0 2px 4px rgba(0, 0, 0, 0.4), 0 14px 32px rgba(0, 0, 0, 0.5);
+    --sombra-recorte: 1px 4px 14px rgba(0, 0, 0, 0.5);
+    --sombra-sticker: 1px 3px 6px rgba(0, 0, 0, 0.55);
+    --sombra-flotante: 0 8px 32px rgba(0, 0, 0, 0.55);
+
+    color-scheme: dark;
+  }
+}
+
 body {
-  @apply bg-cream text-ink antialiased dark:bg-stone-950 dark:text-stone-100;
+  /* Los tokens papel/tinta ya cambian solos en oscuro (variables de arriba). */
+  @apply bg-papel text-tinta antialiased;
+}
+
+/* Grano de papel sutil sobre toda la página (claro y oscuro) — copiado exacto
+   del prototipo (base.css). z-999: queda por debajo de los modales (z-[1000]). */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 @layer components {
