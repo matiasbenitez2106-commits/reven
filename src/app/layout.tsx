@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Bricolage_Grotesque, Instrument_Serif, Archivo_Narrow } from "next/font/google";
+import { Inter, Instrument_Serif, Archivo_Narrow } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { Navbar } from "@/components/Navbar";
@@ -10,11 +10,10 @@ import { ServiceWorkerRegister } from "./sw-register";
 import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-// Bricolage: pendiente de baja (rediseño scrapbook) — el generador /brand/logo
-// carga la suya propia por CDN, no depende de esta. Se retira con OK de Matías.
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
 // Rediseño scrapbook v3: serif solo italic (1-2 palabras por título) y la
-// condensada para datos duros (precios, etiquetas, rótulos).
+// condensada para datos duros (precios, etiquetas, rótulos). El display es
+// Inter 900 (Bricolage quedó solo en el generador /brand/logo, que carga la
+// suya propia por CDN).
 const instrument = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
@@ -78,7 +77,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${inter.variable} ${display.variable} ${instrument.variable} ${archivoNarrow.variable}`}
+      className={`${inter.variable} ${instrument.variable} ${archivoNarrow.variable}`}
     >
       <body className="flex min-h-screen flex-col font-sans">
         <Providers>

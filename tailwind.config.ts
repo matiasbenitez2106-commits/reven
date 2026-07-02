@@ -70,8 +70,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        // Display del rediseño = Inter peso 900 (usar con font-black). Ya no
-        // apunta a Bricolage (--font-display), pendiente de baja.
+        // Display del rediseño = Inter peso 900 (usar con font-black).
         display: ["var(--font-inter)", "system-ui", "sans-serif"],
         serif: ["var(--font-instrument)", "Georgia", "serif"], // solo italic, 1-2 palabras
         etiqueta: ["var(--font-archivo-narrow)", "Arial Narrow", "sans-serif"], // datos, precios, rótulos
