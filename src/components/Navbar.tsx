@@ -105,37 +105,37 @@ export function Navbar() {
   const lastName = user?.name?.split(" ").slice(1).join(" ");
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line dark:border-stone-800 bg-surface/95 dark:bg-stone-900/95 backdrop-blur">
+    <header className="navbar-papel sticky top-0 z-40 border-b border-linea">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
         <Link href="/" className="flex items-center" aria-label="trato — inicio">
           <Logo size="md" />
         </Link>
 
-        <form onSubmit={onSearch} className="relative ml-2 hidden flex-1 sm:block">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-stone-500" />
+        <form onSubmit={onSearch} className="relative ml-2 hidden max-w-[30rem] flex-1 sm:block">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-tinta-3" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar productos..."
-            className="input pl-9"
+            className="input rounded-pastilla pl-10"
             aria-label="Buscar"
           />
         </form>
 
         <div className="ml-auto flex items-center gap-2">
           {status === "loading" ? (
-            <div className="h-9 w-24 animate-pulse rounded-lg bg-surface-sunken dark:bg-stone-800" />
+            <div className="h-9 w-24 animate-pulse rounded-pastilla bg-superficie-2" />
           ) : user ? (
             <>
               <Link
                 href="/publicar"
-                className="hidden items-center gap-1 rounded-lg bg-brand-600 px-3 py-2 text-sm font-medium text-white hover:bg-brand-700 sm:inline-flex"
+                className="hidden items-center gap-1 rounded-pastilla bg-verde px-4 py-2 text-sm font-semibold text-white transition hover:bg-verde-profundo active:scale-[0.97] sm:inline-flex"
               >
                 <Plus className="h-4 w-4" /> Publicar
               </Link>
               <Link
                 href="/favoritos"
-                className="hidden rounded-lg p-2 text-gray-600 dark:text-stone-300 hover:bg-surface-hover dark:hover:bg-stone-800 sm:block"
+                className="hidden rounded-pastilla p-2 text-tinta-2 transition hover:bg-superficie-2 hover:text-tinta sm:block"
                 aria-label="Favoritos"
               >
                 <Heart className="h-5 w-5" />
@@ -143,12 +143,12 @@ export function Navbar() {
               <NotificationBell />
               <Link
                 href="/mensajes"
-                className="relative rounded-lg p-2 text-gray-600 dark:text-stone-300 hover:bg-surface-hover dark:hover:bg-stone-800"
+                className="relative rounded-pastilla p-2 text-tinta-2 transition hover:bg-superficie-2 hover:text-tinta"
                 aria-label="Mensajes"
               >
                 <MessageCircle className="h-5 w-5" />
                 {unread > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-semibold text-white">
+                  <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[1rem] items-center justify-center rounded-pastilla bg-oxido px-1 font-etiqueta text-[10px] font-bold text-white">
                     {unread > 9 ? "9+" : unread}
                   </span>
                 )}
@@ -157,19 +157,19 @@ export function Navbar() {
               <div className="relative" ref={menuRef}>
                 <button
                   onClick={() => setMenuOpen((v) => !v)}
-                  className="relative flex items-center gap-2 rounded-full p-0.5 hover:ring-2 hover:ring-gray-200 dark:hover:ring-stone-700"
+                  className="relative flex items-center gap-2 rounded-full p-0.5 hover:ring-2 hover:ring-linea-fuerte/30"
                 >
                   <Avatar firstName={firstName} lastName={lastName} src={user.image} />
                   {isAdmin && adminPending > 0 && (
-                    <span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-surface dark:ring-stone-900" />
+                    <span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full bg-oxido ring-2 ring-superficie" />
                   )}
                 </button>
 
                 {menuOpen && (
-                  <div className="absolute right-0 mt-2 w-60 rounded-xl border border-line dark:border-stone-800 bg-surface dark:bg-stone-900 py-1 shadow-lg">
-                    <div className="border-b border-line dark:border-stone-800 px-4 py-3">
+                  <div className="absolute right-0 mt-2 w-60 rounded-m border border-linea bg-superficie py-1 shadow-flotante">
+                    <div className="border-b border-linea px-4 py-3">
                       <p className="truncate text-sm font-medium">{user.name}</p>
-                      <p className="truncate text-xs text-gray-500 dark:text-stone-400">{user.email}</p>
+                      <p className="truncate text-xs text-tinta-2">{user.email}</p>
                       <div className="mt-1">
                         <VerificationBadge status={user.verification} />
                       </div>
@@ -209,7 +209,7 @@ export function Navbar() {
                     )}
                     <button
                       onClick={() => signOut({ callbackUrl: "/" })}
-                      className="flex w-full items-center gap-2 px-4 py-2 text-left text-sm text-red-600 dark:text-red-400 hover:bg-surface-hover dark:hover:bg-stone-800"
+                      className="flex w-full items-center gap-2 px-4 py-2 text-left text-sm text-red-600 hover:bg-superficie-2 dark:text-red-400"
                     >
                       <LogOut className="h-4 w-4" /> Cerrar sesión
                     </button>
@@ -221,13 +221,13 @@ export function Navbar() {
             <>
               <Link
                 href="/ingresar"
-                className="rounded-lg px-3 py-2 text-sm font-medium text-gray-700 dark:text-stone-200 hover:bg-surface-hover dark:hover:bg-stone-800"
+                className="rounded-pastilla px-4 py-2 text-sm font-medium text-tinta-2 transition hover:bg-superficie-2 hover:text-tinta"
               >
                 Ingresar
               </Link>
               <Link
                 href="/registrarse"
-                className="rounded-lg bg-brand-600 px-3 py-2 text-sm font-medium text-white hover:bg-brand-700"
+                className="rounded-pastilla bg-verde px-4 py-2 text-sm font-semibold text-white transition hover:bg-verde-profundo active:scale-[0.97]"
               >
                 Crear cuenta
               </Link>
@@ -254,9 +254,9 @@ function MenuLink({
     <Link
       href={href}
       onClick={onClick}
-      className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 dark:text-stone-200 hover:bg-surface-hover dark:hover:bg-stone-800"
+      className="flex items-center gap-2 px-4 py-2 text-sm text-tinta hover:bg-superficie-2"
     >
-      <Icon className="h-4 w-4 text-gray-500 dark:text-stone-400" /> {children}
+      <Icon className="h-4 w-4 text-tinta-2" /> {children}
     </Link>
   );
 }

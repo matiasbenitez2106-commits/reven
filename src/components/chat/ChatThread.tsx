@@ -226,10 +226,10 @@ export function ChatThread({
             <div key={m.id} className={cn("flex", mine ? "justify-end" : "justify-start")}>
               <div
                 className={cn(
-                  "max-w-[75%] rounded-2xl px-3 py-2 text-sm",
+                  "max-w-[75%] rounded-2xl px-3.5 py-2 text-sm leading-relaxed",
                   mine
-                    ? "rounded-br-sm bg-brand-600 text-white"
-                    : "rounded-bl-sm bg-surface-sunken dark:bg-stone-800 text-gray-800 dark:text-stone-100"
+                    ? "rounded-br-s bg-tinta text-papel"
+                    : "rounded-bl-s border border-linea bg-superficie text-tinta"
                 )}
               >
                 {/* Enmascaramos AL MOSTRAR salvo que el trato esté acordado (unlocked).
@@ -237,7 +237,12 @@ export function ChatThread({
                 <p className="whitespace-pre-wrap break-words">
                   {unlocked ? m.body : hideContactInfo(m.body)}
                 </p>
-                <p className={cn("mt-0.5 text-[10px]", mine ? "text-brand-100" : "text-gray-400 dark:text-stone-500")}>
+                <p
+                  className={cn(
+                    "mt-0.5 font-etiqueta text-[10px]",
+                    mine ? "text-papel opacity-70" : "text-tinta-2"
+                  )}
+                >
                   {time}
                 </p>
               </div>
@@ -294,7 +299,7 @@ export function ChatThread({
         <button
           type="submit"
           disabled={disabled || sending || !text.trim()}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-600 text-white hover:bg-brand-700 disabled:opacity-50"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-pastilla bg-verde text-white transition hover:bg-verde-profundo active:scale-[0.97] disabled:opacity-45"
           aria-label="Enviar"
         >
           <Send className="h-4 w-4" />

@@ -9,8 +9,8 @@
 | Fase | Estado |
 |---|---|
 | 0 — Reconocimiento | ✅ Hecha (plan de mapeo aprobado por Matías) |
-| 1 — Tokens y fuentes | ✅ Hecha — esperando review |
-| 2 — Componentes base | ⏳ |
+| 1 — Tokens y fuentes | ✅ Aprobada (+ baja de Bricolage confirmada con captura) |
+| 2 — Componentes base | ✅ Hecha — esperando review |
 | 3 — Kit scrapbook (~30 piezas) | ⏳ |
 | 4 — Home | ⏳ |
 | 5 — Detalle | ⏳ |
@@ -46,6 +46,39 @@
   (6 destacados + estadísticas), boosts $490/3d, $990/7d, $2.490/14d. Los del
   prototipo ($4.900/$9.900) son placeholder y NO se usan. Los textos legales
   aprobados no se reescriben: solo cambia la piel visual.
+
+## Fase 2 — decisiones y aproximaciones (donde el prototipo no mapea 1:1)
+
+- **Button `danger`:** el prototipo no tiene botón de peligro (y el óxido "nunca
+  es acción"). Se mantiene ROJO (semántica de borrar/peligro) con la forma nueva
+  (pastilla). Mejor aproximación; revisar en QA si molesta.
+- **Badge:** misma API de colores; `green`/`brand` → verde-tinte, `yellow` →
+  óxido-tinte (cálido, para RESERVADO/PAUSADO), `red`/`blue` quedan semánticos
+  (errores/info) con sus tintes de Tailwind.
+- **`.grilla-productos`:** la clase global aporta SOLO las rotaciones nth-child
+  + enderezado al hover (con `prefers-reduced-motion` respetado); el layout de
+  columnas sigue siendo el de cada página (la grilla completa del prototipo se
+  adopta en Fase 4). Ojo paginación: el patrón depende del orden del DOM.
+- **Sticker "Destacado"** (solo vistas del dueño): no existe en el prototipo →
+  se hizo en papel kraft (tokens kraft), rotado, estilo etiqueta.
+- **Errores de formulario:** pasan de rojo a `óxido-texto` (como el prototipo,
+  `.campo-error`). El rojo queda solo para acciones destructivas.
+
+## Qué queda MEZCLADO después de Fase 2 (componentes nuevos sobre páginas viejas)
+
+- **Páginas enteras sin migrar** (usan los componentes nuevos donde los importan,
+  pero su markup propio sigue viejo): home (hero/CTA/chips de categoría con
+  clases propias — Fase 4), detalle (Fase 5), perfil/publicar/mensajes/pro/
+  verificación (Fase 6), cuenta, ofertas, mis-publicaciones, admin.
+- Botones/links escritos a mano en páginas (no usan `<Button>`): siguen con
+  el estilo viejo hasta que su página se migre (ej. hero de home, cards de
+  ofertas, navbar ya migrada).
+- Tarjetas de oferta del chat y de /ofertas: piel vieja hasta Fase 6 (las
+  burbujas del chat SÍ están migradas).
+- El emoji 🇦🇷 en footer/hero: el prototipo prohíbe emojis en UI; es copy
+  existente → se decide en la fase de cada página (no lo toca Fase 2).
+- Clases viejas (`bg-cream`, `bg-surface*`, `dark:stone-*`) siguen vivas en
+  todas las páginas sin migrar — se dan de baja al final (Fase 8).
 
 ## Pendientes que pidió Matías (para fases futuras)
 
@@ -88,6 +121,29 @@
   (Bricolage + check salvia): actualizar a futuro (ya estaba diferido).
 
 ## Archivos tocados por fase
+
+### Fase 2 (componentes base)
+- `src/app/globals.css` — ::selection y :focus-visible verdes; `.input/.label/
+  .card/.field-error` re-skineados a tokens; `.aviso(--neutro)`, `.pestanas/
+  .pestana`, rotaciones `.grilla-productos`, helpers `.navbar-papel/.barra-papel`
+  (color-mix + blur).
+- `src/components/ui/Button.tsx` — piel pastilla (primario verde, secundario
+  tinta-outline, fantasma, danger rojo); variante nueva aditiva `tinta`; squish
+  al click; disabled 45%. Comportamiento intacto.
+- `src/components/ui/Badge.tsx` — piel chip (condensada mayúsculas + tokens).
+- `src/components/ui/Sticker.tsx` — NUEVO (vinilo die-cut: nuevo/oferta/vendido/
+  reservado/pro/pro-plus).
+- `src/components/ui/Aviso.tsx` — NUEVO (aviso verde/neutro).
+- `src/components/listings/ListingCard.tsx` — tarjeta-producto (marco cartulina
+  4:5, precio condensado, pie editorial). ⚠️ compartida con iOS.
+- `src/components/Navbar.tsx` — papel translúcido + blur, buscador pastilla,
+  CTA verde, dropdown superficie, no-leídos en óxido.
+- `src/components/Footer.tsx` — regla editorial 2px, rótulos condensados.
+- `src/components/BottomNav.tsx` — barra papel + botón publicar sticker verde
+  rotado con anillo cartulina. ⚠️ compartida con iOS.
+- `src/components/chat/ChatThread.tsx` — burbujas (propia=tinta, otro=superficie)
+  y botón enviar; SOLO clases. ⚠️ compartida con iOS.
+- Grillas con `grilla-productos`: home, buscar, favoritos, usuarios/[id].
 
 ### Fase 1 (tokens y fuentes)
 - `src/app/globals.css` — tokens claro/oscuro copiados 1:1 de

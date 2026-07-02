@@ -134,17 +134,94 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
+/* Selección y foco del prototipo: verde marca (claro y oscuro). */
+::selection {
+  background: var(--verde);
+  color: #fff;
+}
+:focus-visible {
+  outline: 2px solid var(--verde);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 @layer components {
+  /* .input = la ".entrada" del prototipo: superficie + borde línea + foco verde
+     con anillo suave. Los tokens ya resuelven claro/oscuro. */
   .input {
-    @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm shadow-sm outline-none transition placeholder:text-gray-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 disabled:bg-surface-sunken dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 dark:placeholder:text-stone-500 dark:focus:ring-brand-800/40 dark:disabled:bg-stone-800;
+    @apply w-full rounded-m border border-linea bg-superficie px-3.5 py-2.5 text-sm text-tinta outline-none transition placeholder:text-tinta-3 focus:border-verde disabled:bg-superficie-2;
   }
+  .input:focus {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--verde) 20%, transparent);
+  }
+  /* Etiqueta de campo del prototipo: condensada, mayúsculas, tracking abierto. */
   .label {
-    @apply mb-1 block text-sm font-medium text-gray-700 dark:text-stone-300;
+    @apply mb-1 block font-etiqueta text-xs uppercase tracking-etiqueta text-tinta-2;
   }
+  /* .card = la ".tarjeta" del prototipo. */
   .card {
-    @apply rounded-xl border border-line bg-surface shadow-sm dark:border-stone-800 dark:bg-stone-900 dark:shadow-none;
+    @apply rounded-m border border-linea bg-superficie shadow-tarjeta;
   }
   .field-error {
-    @apply mt-1 text-xs text-red-600 dark:text-red-400;
+    @apply mt-1 text-xs text-oxido-texto;
   }
+
+  /* Aviso (verde por defecto, --neutro gris). SVG/ícono lo colorea el markup. */
+  .aviso {
+    @apply flex items-start gap-3 rounded-m bg-verde-tinte p-3 text-sm text-tinta;
+    border: 1px solid color-mix(in srgb, var(--verde) 25%, transparent);
+  }
+  .aviso--neutro {
+    @apply border-linea bg-superficie-2;
+  }
+
+  /* Pestañas editoriales (subrayado 2px sobre la línea). */
+  .pestanas {
+    @apply flex gap-6 overflow-x-auto border-b border-linea;
+  }
+  .pestana {
+    @apply -mb-px whitespace-nowrap border-b-2 border-transparent px-0.5 py-3 font-etiqueta text-xs uppercase tracking-etiqueta text-tinta-2 hover:text-tinta;
+  }
+  .pestana--activa {
+    @apply border-linea-fuerte text-tinta;
+  }
+}
+
+/* Grilla de productos "álbum": cada tarjeta apenas rotada distinto, se endereza
+   al hover (rotaciones del prototipo; el layout de la grilla lo pone cada página). */
+.grilla-productos > * {
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+.grilla-productos > *:nth-child(4n + 1) {
+  transform: rotate(-0.8deg);
+}
+.grilla-productos > *:nth-child(4n + 2) {
+  transform: rotate(0.6deg);
+}
+.grilla-productos > *:nth-child(4n + 3) {
+  transform: rotate(-0.5deg);
+}
+.grilla-productos > *:nth-child(4n + 4) {
+  transform: rotate(0.9deg);
+}
+.grilla-productos > *:hover {
+  transform: rotate(0deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .grilla-productos > * {
+    transform: none !important;
+    transition: none;
+  }
+}
+
+/* Navbar y barra mobile: papel semitransparente + blur (color-mix no sale de Tailwind). */
+.navbar-papel {
+  background: color-mix(in srgb, var(--papel) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.barra-papel {
+  background: color-mix(in srgb, var(--papel) 94%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
