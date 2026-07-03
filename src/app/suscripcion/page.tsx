@@ -1,13 +1,15 @@
 import { redirect } from "next/navigation";
-import { CheckCircle, Info, Crown, Clock, AlertCircle } from "lucide-react";
+import { CheckCircle, Info, Clock, AlertCircle } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getCurrentDbUser } from "@/lib/auth";
 import { activePlan } from "@/lib/subscriptions";
 import { isMpConfigured } from "@/lib/mercadopago";
-import { SUBSCRIPTION_PLANS } from "@/lib/constants";
+import { SUBSCRIPTION_PLANS, BOOST_PLANS } from "@/lib/constants";
 import { PlanCards } from "@/components/subscription/PlanCards";
 import { CancelButton } from "@/components/subscription/CancelButton";
 import { ProBadge } from "@/components/ProBadge";
+import { Aviso } from "@/components/ui/Aviso";
+import { Ticket } from "@/components/scrapbook";
 import { formatDate, formatRelative } from "@/lib/utils";
 
 export const metadata = { title: "Suscripción de vendedor" };
@@ -23,41 +25,51 @@ export default async function SubscriptionPage({
   const sub = await prisma.subscription.findUnique({ where: { userId: user.id } });
   const plan = activePlan(user.proPlan, user.proUntil);
   const status = searchParams?.status;
+  const anio = new Date().getFullYear();
+
+  // Duraciones REALES de los boosts (para el talón del ticket ilustrativo).
+  const diasBoosts = Object.values(BOOST_PLANS)
+    .map((b) => b.days)
+    .sort((a, b) => a - b)
+    .join(" · ");
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="flex items-center gap-2 text-2xl font-bold">
-        <Crown className="h-6 w-6 text-indigo-600 dark:text-indigo-400" /> Suscripción de vendedor
-      </h1>
-      <p className="mt-1 text-sm text-gray-500 dark:text-stone-400">
-        Más visibilidad y destacados incluidos para vender más rápido.
-      </p>
+    <div className="mx-auto max-w-4xl px-4 pb-12">
+      <header className="cabecera-publicar">
+        <p className="antetitulo">planes — {anio}</p>
+        <h1 className="display">
+          vendé más, vendé <em className="acento acento--verde">pro</em>.
+        </h1>
+        <p className="mt-4 max-w-[46ch] text-sm text-tinta-2">
+          Más visibilidad y destacados incluidos para vender más rápido.
+        </p>
+      </header>
 
       {status === "success" && plan && (
-        <div className="mt-4 flex items-center gap-2 rounded-lg bg-green-50 dark:bg-green-950/40 p-3 text-sm text-green-700 dark:text-green-300">
-          <CheckCircle className="h-4 w-4 shrink-0" /> ¡Suscripción activada! Ya tenés tus beneficios PRO.
-        </div>
+        <Aviso className="mt-2" icon={<CheckCircle className="h-4 w-4" />}>
+          ¡Suscripción activada! Ya tenés tus beneficios PRO.
+        </Aviso>
       )}
       {status === "pending" && (
-        <div className="mt-4 flex items-center gap-2 rounded-lg bg-amber-50 dark:bg-amber-950/40 p-3 text-sm text-amber-800 dark:text-amber-300">
-          <Clock className="h-4 w-4 shrink-0" /> Estamos confirmando tu pago. Apenas se acredite vas a
-          tener los beneficios PRO (puede tardar unos minutos).
-        </div>
+        <Aviso neutro className="mt-2" icon={<Clock className="h-4 w-4" />}>
+          Estamos confirmando tu pago. Apenas se acredite vas a tener los beneficios PRO (puede
+          tardar unos minutos).
+        </Aviso>
       )}
       {status === "failure" && (
-        <div className="mt-4 flex items-center gap-2 rounded-lg bg-red-50 dark:bg-red-950/40 p-3 text-sm text-red-700 dark:text-red-300">
-          <AlertCircle className="h-4 w-4 shrink-0" /> No se pudo completar el pago. Probá de nuevo o
-          usá otro medio de pago.
+        <div className="aviso mt-2" style={{ background: "var(--oxido-tinte)", borderColor: "color-mix(in srgb, var(--oxido) 30%, transparent)" }}>
+          <AlertCircle className="h-4 w-4 shrink-0 text-oxido-texto" aria-hidden="true" />
+          <span>No se pudo completar el pago. Probá de nuevo o usá otro medio de pago.</span>
         </div>
       )}
 
       {/* Suscripción pendiente de confirmación del pago */}
       {sub && sub.status === "PENDING" && !plan && (
-        <div className="card mt-6 flex items-start gap-2 p-5">
-          <Clock className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
+        <div className="card mt-6 flex items-start gap-3 p-5">
+          <Clock className="mt-0.5 h-5 w-5 shrink-0 text-oxido" />
           <div>
-            <p className="font-medium">Suscripción pendiente</p>
-            <p className="text-sm text-gray-600 dark:text-stone-300">
+            <p className="font-semibold">Suscripción pendiente</p>
+            <p className="text-sm text-tinta-2">
               Estamos esperando la confirmación del pago de MercadoPago. Apenas se acredite, se
               activan tus beneficios PRO automáticamente.
             </p>
@@ -68,32 +80,32 @@ export default async function SubscriptionPage({
       {plan && sub && (
         <div className="card mt-6 p-5">
           <div className="flex items-center gap-2">
-            <span className="text-sm text-gray-500 dark:text-stone-400">Tu plan:</span>
+            <span className="etiqueta">tu plan</span>
             <ProBadge plan={plan} />
             {sub.status === "CANCELLED" && (
-              <span className="rounded-full bg-yellow-100 dark:bg-yellow-900/40 px-2 py-0.5 text-xs font-medium text-yellow-800 dark:text-yellow-300">
+              <span className="rounded-pastilla bg-oxido-tinte px-2.5 py-1 font-etiqueta text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-oxido-texto">
                 Cancelada
               </span>
             )}
           </div>
-          <dl className="mt-3 space-y-1 text-sm text-gray-600 dark:text-stone-300">
+          <dl className="mt-3 space-y-1 text-sm text-tinta-2">
             <div>
               {sub.status === "CANCELLED" ? "Activa hasta el " : "Se renueva el "}
-              <strong>{formatDate(sub.currentPeriodEnd)}</strong>{" "}
-              <span className="text-gray-400 dark:text-stone-500">({formatRelative(sub.currentPeriodEnd)})</span>.
+              <strong className="text-tinta">{formatDate(sub.currentPeriodEnd)}</strong>{" "}
+              <span className="text-tinta-3">({formatRelative(sub.currentPeriodEnd)})</span>.
             </div>
             {sub.status === "CANCELLED" && (
-              <div className="text-gray-500 dark:text-stone-400">
+              <div>
                 Cancelaste la renovación: no se harán más cobros y luego de esa fecha volvés al plan
                 gratuito.
               </div>
             )}
             <div>
-              Destacados incluidos: <strong>{sub.boostsUsed}</strong> de{" "}
-              <strong>{sub.boostsIncluded}</strong> usados este mes.
+              Destacados incluidos: <strong className="text-tinta">{sub.boostsUsed}</strong> de{" "}
+              <strong className="text-tinta">{sub.boostsIncluded}</strong> usados este mes.
             </div>
             {sub.pendingPlan && sub.status !== "CANCELLED" && (
-              <div className="text-brand-700 dark:text-brand-300">
+              <div className="text-verde-texto">
                 Cambio programado a <strong>{SUBSCRIPTION_PLANS[sub.pendingPlan].label}</strong> a
                 partir del <strong>{formatDate(sub.currentPeriodEnd)}</strong> (no se te cobra ahora).
               </div>
@@ -107,19 +119,24 @@ export default async function SubscriptionPage({
         </div>
       )}
 
-      <div className="mt-6">
+      <div className="mt-8">
         <PlanCards currentPlan={plan} />
       </div>
 
+      {/* Ticket ilustrativo: así marca trato los destacados (duraciones REALES) */}
+      <div className="mt-10 flex flex-wrap items-center gap-4">
+        <Ticket titulo="publicación destacada" detalle={`${diasBoosts} días`} />
+        <span className="etiqueta">así marca trato tus destacados en el feed</span>
+      </div>
+
       {!isMpConfigured() && (
-        <div className="mt-6 flex items-start gap-2 rounded-lg bg-blue-50 dark:bg-blue-950/40 p-3 text-xs text-blue-800 dark:text-blue-300">
-          <Info className="mt-0.5 h-4 w-4 shrink-0" />
+        <Aviso neutro className="mt-8" icon={<Info className="h-4 w-4" />}>
           <span>
             <strong>Modo demo:</strong> MercadoPago no está configurado, así que la suscripción se
             activa automáticamente para que pruebes el flujo. Con <code>MP_ACCESS_TOKEN</code> se usa
             cobro recurrente real.
           </span>
-        </div>
+        </Aviso>
       )}
     </div>
   );

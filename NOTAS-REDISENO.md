@@ -14,8 +14,8 @@
 | 3 — Kit scrapbook (~30 piezas) | ✅ Aprobada |
 | 4 — Home | ✅ Aprobada (tarjeta-invitación = patrón permanente) |
 | 5 — Detalle | ✅ Aprobada |
-| 6a — Perfil + publicar | ✅ Hecha — esperando review |
-| 6b — Mensajes + pro | ⏳ |
+| 6a — Perfil + publicar | ✅ Aprobada |
+| 6b — Mensajes + pro | ✅ Hecha — esperando review |
 | 7 — Funcionalidades scrapbook | ⏳ |
 | 8 — QA final | ⏳ |
 
@@ -122,6 +122,37 @@
   (Bricolage + check salvia): actualizar a futuro (ya estaba diferido).
 
 ## Archivos tocados por fase
+
+### Fase 6b (mensajes + pro) — decisiones
+- **Mensajes = pantalla tipo app:** marco .app-caja (el hilo scrollea, la página
+  no), SIN footer (condicional por pathname en Footer — única pantalla).
+  /mensajes = bandeja (filas .conv, cabecera "bandeja — NN" real, punto óxido
+  de no-leídos); /mensajes/[id] = panel bandeja (desktop ≥900px, query real)
+  + chat con ESTAMPILLA en la cabecera + contexto de la publicación.
+- **Bandeja vacía:** Sobre + lacre, "todavía no hay cartas".
+- **Estados de oferta TODOS mapeados** (ChatThread, solo clases): pendiente =
+  papel pegado con cinta, borde 2px, rotado, precio XL, botones reales;
+  aceptada = borde verde "aceptada · trato hecho"; rechazada / vencida (48hs) /
+  cancelada / contraofertada = papel punteado atenuado con precio tachado.
+  El cálculo de vencimiento, canActOnOffer y OfferActionButtons: INTACTOS.
+- ⚠️ **Quirk PRE-EXISTENTE (no lo introduje ni lo toqué):** una oferta PENDING
+  ya vencida muestra los botones de acción (el estado EXPIRED se marca
+  perezosamente; el server rechaza con 409 "la oferta venció" si se clickea).
+  Arreglo de 1 línea si Matías lo quiere (ocultar botones si expired) — es
+  cambio de COMPORTAMIENTO, así que queda a su decisión.
+- **Pro:** precios y BENEFICIOS reales de constants.ts (PRO $1.990 con 2
+  destacados; PRO+ $2.990 con 6 + estadísticas; el prototipo decía $4.900/
+  $9.900 → NO se usaron). Card "trato $0" (real: el plan de arranque) con
+  estado "tu plan actual" cuando no hay plan; con plan activo, chip + botón
+  deshabilitado "Tu plan actual" (estado contemplado). subscribe()/MercadoPago/
+  CancelButton INTACTOS. Ticket ilustrativo con duraciones REALES de
+  BOOST_PLANS ("3 · 7 · 14 días" derivado del código, no "7 días" fijo).
+  BoostPlans: piel a tokens, "el más elegido" en el de 7 días, CTA con días
+  reales. Los claims de marketing del mockup (4x visitas, caso "cami") NO van.
+- **/dev/mensajes y /dev/pro** (guard NODE_ENV): muestrarios con datos
+  sintéticos/props para review sin sesión (mensajes reales exigen login).
+  ChatThread demo ejercita el cálculo REAL de vencimiento y permisos.
+- FAQ del mockup de pro: no existe contenido aprobado → no se inventó.
 
 ### Fase 6a (perfil + publicar) — decisiones
 - **Pasaporte 100% real** (usuarios/[id]): sello 1 = verificación (estampado

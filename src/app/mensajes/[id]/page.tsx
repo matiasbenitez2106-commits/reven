@@ -5,8 +5,9 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { ChatThread } from "@/components/chat/ChatThread";
 import { Avatar } from "@/components/ui/Avatar";
+import { Estampilla } from "@/components/scrapbook";
 import { VerificationBadge } from "@/components/VerificationBadge";
-import { formatPrice } from "@/lib/utils";
+import { formatPrice, formatRelative } from "@/lib/utils";
 import { resolveConversationUnlocked } from "@/lib/conversation-unlock";
 import { getBuyerRatings } from "@/lib/listings";
 
@@ -86,50 +87,105 @@ export default async function ConversationPage({ params }: { params: { id: strin
   const br = (await getBuyerRatings([convo.buyerId])).get(convo.buyerId);
   const buyerRating = br && br.count > 0 ? { rating: br.rating ?? 0, count: br.count } : null;
 
+  // Bandeja para el panel izquierdo (solo desktop ≥900px), como el prototipo.
+  const convos = await prisma.conversation.findMany({
+    where: { OR: [{ buyerId: user.id }, { sellerId: user.id }] },
+    include: {
+      listing: { select: { title: true, images: { orderBy: { position: "asc" }, take: 1 } } },
+      buyer: { select: { id: true, firstName: true, lastName: true, avatarUrl: true } },
+      seller: { select: { id: true, firstName: true, lastName: true, avatarUrl: true } },
+      messages: { orderBy: { createdAt: "desc" }, take: 1 },
+    },
+    orderBy: { updatedAt: "desc" },
+    take: 30,
+  });
+
   return (
-    <div className="mx-auto flex h-[calc(100vh-4rem)] max-w-3xl flex-col px-4 py-4">
-      {/* Encabezado */}
-      <div className="mb-3 flex items-center gap-3 border-b border-line dark:border-stone-800 pb-3">
-        <Link href="/mensajes" className="rounded-lg p-1.5 text-gray-500 dark:text-stone-400 hover:bg-surface-hover dark:hover:bg-stone-800">
-          <ArrowLeft className="h-5 w-5" />
-        </Link>
-        <Avatar firstName={other.firstName} lastName={other.lastName} src={other.avatarUrl} size={40} />
-        <div className="min-w-0 flex-1">
-          <p className="truncate font-medium">
-            {other.firstName} {other.lastName}
-          </p>
-          <VerificationBadge status={other.verification} />
-        </div>
-        <Link
-          href={`/articulos/${convo.listing.id}`}
-          className="flex items-center gap-2 rounded-lg border border-line dark:border-stone-800 p-1.5 hover:bg-surface-hover dark:hover:bg-stone-800"
-        >
-          <div className="h-9 w-9 overflow-hidden rounded bg-surface-sunken dark:bg-stone-800">
+    <div className="mx-auto flex h-[calc(100dvh-4rem)] w-full max-w-6xl flex-col pb-16 sm:pb-0 md:px-6 md:py-5">
+      <div className="app-caja">
+        {/* ── Panel bandeja (desktop) ── */}
+        <aside className="panel-lista" aria-label="Tus conversaciones">
+          <div className="lista-cabecera">
+            <p className="antetitulo">bandeja — {String(convos.length).padStart(2, "0")}</p>
+            <h2 className="titulo mt-1.5">mensajes</h2>
+          </div>
+          <div className="lista-scroll">
+            {convos.map((c) => {
+              const o = c.buyerId === user.id ? c.seller : c.buyer;
+              const last = c.messages[0];
+              const t = c.listing.images[0]?.url ?? null;
+              return (
+                <Link key={c.id} href={`/mensajes/${c.id}`} className={`conv ${c.id === convo.id ? "conv--activa" : ""}`}>
+                  <Avatar firstName={o.firstName} lastName={o.lastName} src={o.avatarUrl} size={40} />
+                  <div className="conv-medio">
+                    <div className="conv-fila">
+                      <p className="conv-nombre truncate">
+                        {o.firstName} {o.lastName}
+                      </p>
+                      {last && <span className="conv-hora">{formatRelative(last.createdAt)}</span>}
+                    </div>
+                    <div className="conv-ultimo">
+                      <p>{last ? last.body : c.listing.title}</p>
+                    </div>
+                  </div>
+                  {t && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={t} alt="" className="conv-thumb !h-9 !w-9" />
+                  )}
+                </Link>
+              );
+            })}
+          </div>
+        </aside>
+
+        {/* ── Panel chat ── */}
+        <section className="panel-chat">
+          <div className="chat-cabecera">
+            <Link
+              href="/mensajes"
+              className="shrink-0 rounded-pastilla p-1.5 text-tinta-2 transition hover:bg-superficie-2 hover:text-tinta md:hidden"
+              aria-label="Volver a mensajes"
+            >
+              <ArrowLeft className="h-5 w-5" />
+            </Link>
+            <Estampilla rot="-2deg" className="shrink-0">
+              <Avatar firstName={other.firstName} lastName={other.lastName} src={other.avatarUrl} size={38} />
+            </Estampilla>
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-bold tracking-[-0.02em]">
+                {other.firstName} {other.lastName}
+              </p>
+              <VerificationBadge status={other.verification} />
+            </div>
+          </div>
+
+          <Link href={`/articulos/${convo.listing.id}`} className="chat-contexto group">
             {thumb ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={thumb} alt="" className="h-full w-full object-cover" />
+              <img src={thumb} alt="" className="contexto-thumb" />
             ) : (
-              <div className="flex h-full w-full items-center justify-center text-gray-300 dark:text-stone-600">
+              <span className="contexto-thumb grid place-items-center text-tinta-3">
                 <ImageOff className="h-4 w-4" />
-              </div>
+              </span>
             )}
-          </div>
-          <div className="hidden sm:block">
-            <p className="max-w-[140px] truncate text-xs font-medium">{convo.listing.title}</p>
-            <p className="text-xs text-gray-500 dark:text-stone-400">{formatPrice(Number(convo.listing.price))}</p>
-          </div>
-        </Link>
-      </div>
+            <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-0.5">
+              <p className="truncate text-sm font-semibold">{convo.listing.title}</p>
+              <span className="font-etiqueta text-sm font-bold">{formatPrice(Number(convo.listing.price))}</span>
+            </div>
+            <span className="ver-publicacion">ver publicación →</span>
+          </Link>
 
-      <ChatThread
-        conversationId={convo.id}
-        meId={user.id}
-        initialMessages={initialMessages}
-        unlocked={unlocked}
-        buyerRating={buyerRating}
-        disabled={convo.listing.status === "DELETED"}
-        className="min-h-0 flex-1"
-      />
+          <ChatThread
+            conversationId={convo.id}
+            meId={user.id}
+            initialMessages={initialMessages}
+            unlocked={unlocked}
+            buyerRating={buyerRating}
+            disabled={convo.listing.status === "DELETED"}
+            className="min-h-0 flex-1 px-3 pb-3 md:px-5"
+          />
+        </section>
+      </div>
     </div>
   );
 }

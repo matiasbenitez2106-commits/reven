@@ -1,14 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { Logo } from "./Logo";
 
 // Piel ".pie" del prototipo: regla editorial gruesa arriba, fondo papel (el del
 // body), rótulos condensados en mayúsculas y links que subrayan al hover.
+// Mensajes es la única pantalla tipo app (full-height, scrollea el hilo): sin footer.
 export function Footer() {
+  const pathname = usePathname();
   const { data: session } = useSession();
   const loggedIn = !!session?.user;
+
+  if (pathname?.startsWith("/mensajes")) return null;
 
   return (
     <footer className="mt-16 border-t-2 border-linea-fuerte">

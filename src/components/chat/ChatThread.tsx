@@ -30,23 +30,25 @@ interface Msg {
 
 const POLL_MS = 4000;
 
-// Etiqueta + color del estado de la oferta para el card. Una PENDING vencida se
-// muestra como "Vencida".
+// Estado de la oferta → piel del prototipo. Una PENDING vencida a las 48hs se
+// muestra como "Vencida" (misma regla de siempre; el cálculo no cambia).
+// variante: "vigente" (borde 2px + cinta), "aceptada" (borde verde),
+// "atenuada" (papel punteado: rechazada/vencida/cancelada/contraofertada).
 function offerStatusMeta(status: OfferStatus, expired: boolean) {
   const s = status === "PENDING" && expired ? "EXPIRED" : status;
   switch (s) {
     case "PENDING":
-      return { label: "Pendiente", cls: "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400" };
+      return { label: "pendiente", variante: "vigente" as const, cls: "bg-verde-tinte text-verde-texto" };
     case "ACCEPTED":
-      return { label: "Aceptada", cls: "bg-green-100 text-green-700 dark:bg-green-500/15 dark:text-green-400" };
+      return { label: "aceptada · trato hecho", variante: "aceptada" as const, cls: "bg-verde text-white" };
     case "REJECTED":
-      return { label: "Rechazada", cls: "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-400" };
+      return { label: "rechazada", variante: "atenuada" as const, cls: "bg-oxido-tinte text-oxido-texto" };
     case "COUNTERED":
-      return { label: "Contraofertada", cls: "bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400" };
+      return { label: "contraofertada", variante: "atenuada" as const, cls: "bg-superficie-2 text-tinta-2" };
     case "CANCELLED":
-      return { label: "Cancelada", cls: "bg-gray-100 text-gray-600 dark:bg-stone-700 dark:text-stone-300" };
+      return { label: "cancelada", variante: "atenuada" as const, cls: "bg-superficie-2 text-tinta-2" };
     default:
-      return { label: "Vencida", cls: "bg-gray-100 text-gray-600 dark:bg-stone-700 dark:text-stone-300" };
+      return { label: "vencida (48 hs)", variante: "atenuada" as const, cls: "bg-superficie-2 text-tinta-2" };
   }
 }
 
@@ -170,40 +172,61 @@ export function ChatThread({
             const canCancel = can("cancel");
             const showButtons = canAccept || canReject || canCounter || canCancel;
 
+            const atenuada = meta.variante === "atenuada";
             return (
-              <div key={m.id} className="flex justify-center py-1">
-                <div className="w-full max-w-[88%] rounded-xl border border-line dark:border-stone-700 bg-surface dark:bg-stone-900 p-3 shadow-sm">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600 dark:bg-brand-500/15">
-                        <Tag className="h-4 w-4" />
-                      </span>
-                      <div>
-                        <p className="text-[11px] text-gray-500 dark:text-stone-400">
-                          {mine ? "Tu oferta" : "Oferta"}
-                        </p>
-                        {/* El monto NUNCA pasa por hideContactInfo (I4 solo enmascara TEXT). */}
-                        <p className="text-lg font-bold leading-tight">{formatPrice(offer.amount)}</p>
-                        {/* Reputación del comprador, solo para el vendedor y si tiene reseñas. */}
-                        {viewerIsSeller && buyerRating && (
-                          <span className="mt-0.5 inline-flex items-center gap-0.5 text-[11px] text-gray-600 dark:text-stone-300">
-                            <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                            {buyerRating.rating.toLocaleString("es-AR", {
-                              minimumFractionDigits: 1,
-                              maximumFractionDigits: 1,
-                            })}
-                            <span className="text-gray-400 dark:text-stone-500">({buyerRating.count})</span>
-                          </span>
+              <div key={m.id} className={cn("flex py-1", mine ? "justify-end" : "justify-start")}>
+                <div
+                  className={cn(
+                    "oferta-chat",
+                    meta.variante === "vigente" && "oferta-chat--vigente",
+                    meta.variante === "aceptada" && "oferta-chat--aceptada",
+                    atenuada && "oferta-chat--atenuada"
+                  )}
+                >
+                  {/* La oferta vigente es un papel pegado con cinta (prototipo) */}
+                  {meta.variante === "vigente" && (
+                    <span className="cinta pointer-events-none" aria-hidden="true" />
+                  )}
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-etiqueta text-[0.6875rem] uppercase tracking-[0.06em] text-tinta-2">
+                        <Tag className="mr-1 inline h-3 w-3" aria-hidden="true" />
+                        {mine ? "tu oferta" : "oferta"}
+                      </p>
+                      {/* El monto NUNCA pasa por hideContactInfo (I4 solo enmascara TEXT). */}
+                      <p
+                        className={cn(
+                          "font-etiqueta font-bold leading-tight",
+                          meta.variante === "vigente" ? "my-1 text-[2rem]" : "text-lg",
+                          atenuada && "text-tinta-2 line-through"
                         )}
-                      </div>
+                      >
+                        {formatPrice(offer.amount)}
+                      </p>
+                      {/* Reputación del comprador, solo para el vendedor y si tiene reseñas. */}
+                      {viewerIsSeller && buyerRating && (
+                        <span className="mt-0.5 inline-flex items-center gap-0.5 font-etiqueta text-[11px] text-tinta-2">
+                          <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                          {buyerRating.rating.toLocaleString("es-AR", {
+                            minimumFractionDigits: 1,
+                            maximumFractionDigits: 1,
+                          })}
+                          <span>({buyerRating.count})</span>
+                        </span>
+                      )}
                     </div>
-                    <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium", meta.cls)}>
+                    <span
+                      className={cn(
+                        "shrink-0 rounded-pastilla px-2 py-0.5 font-etiqueta text-[0.6875rem] font-semibold uppercase tracking-[0.06em]",
+                        meta.cls
+                      )}
+                    >
                       {meta.label}
                     </span>
                   </div>
 
                   {showButtons && (
-                    <div className="mt-3">
+                    <div className="oferta-estado">
                       <OfferActionButtons
                         offerId={offer.id}
                         canAccept={canAccept}
@@ -215,7 +238,9 @@ export function ChatThread({
                     </div>
                   )}
 
-                  <p className="mt-1.5 text-[10px] text-gray-400 dark:text-stone-500">{time}</p>
+                  <p className="mt-1.5 font-etiqueta text-[10px] uppercase tracking-[0.05em] text-tinta-2">
+                    {time}
+                  </p>
                 </div>
               </div>
             );

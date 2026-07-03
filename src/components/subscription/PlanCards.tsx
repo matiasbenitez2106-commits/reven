@@ -3,12 +3,17 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { SubscriptionPlan } from "@prisma/client";
-import { Crown, Check, Loader2, AlertCircle, CalendarClock } from "lucide-react";
+import { Check, Loader2, AlertCircle, CalendarClock } from "lucide-react";
 import { SUBSCRIPTION_PLANS } from "@/lib/constants";
-import { formatPrice } from "@/lib/utils";
+import { formatPrice, cn } from "@/lib/utils";
+import { Sticker } from "@/components/ui/Sticker";
+import { Colgante } from "@/components/scrapbook";
 
 const ORDER: SubscriptionPlan[] = ["PRO", "PRO_PLUS"];
 
+// Piel "planes" del prototipo: precios como colgantes, stickers de plan y el
+// PRO+ como protagonista. Los PRECIOS y BENEFICIOS salen de constants.ts
+// (los reales) y el flujo de suscripción/MercadoPago no se toca.
 export function PlanCards({ currentPlan }: { currentPlan: SubscriptionPlan | null }) {
   const router = useRouter();
   const [loading, setLoading] = useState<SubscriptionPlan | null>(null);
@@ -48,16 +53,47 @@ export function PlanCards({ currentPlan }: { currentPlan: SubscriptionPlan | nul
   return (
     <div>
       {error && (
-        <div className="mb-4 flex items-center gap-2 rounded-lg bg-red-50 dark:bg-red-950/40 p-3 text-sm text-red-700 dark:text-red-300">
-          <AlertCircle className="h-4 w-4 shrink-0" /> {error}
+        <div className="aviso mb-4" style={{ background: "var(--oxido-tinte)", borderColor: "color-mix(in srgb, var(--oxido) 30%, transparent)" }}>
+          <AlertCircle className="h-4 w-4 shrink-0 text-oxido-texto" aria-hidden="true" />
+          <span>{error}</span>
         </div>
       )}
       {notice && (
-        <div className="mb-4 flex items-center gap-2 rounded-lg bg-brand-50 dark:bg-brand-900/30 p-3 text-sm text-brand-800 dark:text-brand-200">
-          <CalendarClock className="h-4 w-4 shrink-0" /> {notice}
+        <div className="aviso mb-4">
+          <CalendarClock className="h-4 w-4 shrink-0 text-verde-texto" aria-hidden="true" />
+          <span>{notice}</span>
         </div>
       )}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 items-start gap-5 pt-3 sm:grid-cols-3">
+        {/* Plan gratuito: existe de verdad — es el punto de partida de todos */}
+        <div className="card relative flex flex-col p-5">
+          <h3 className="titulo lowercase">trato</h3>
+          <div className="mt-4 pl-6">
+            <Colgante rot="-3deg">
+              <span className="font-etiqueta text-lg font-bold">$ 0</span>
+            </Colgante>
+          </div>
+          <p className="mt-1 text-right font-etiqueta text-xs uppercase tracking-[0.06em] text-tinta-2">
+            para siempre
+          </p>
+          <ul className="mt-4 flex-1 space-y-2 text-sm text-tinta-2">
+            <li className="flex items-start gap-2">
+              <Check className="mt-0.5 h-4 w-4 shrink-0 text-verde-texto" /> Publicá y vendé gratis, sin comisiones
+            </li>
+            <li className="flex items-start gap-2">
+              <Check className="mt-0.5 h-4 w-4 shrink-0 text-verde-texto" /> Chat y ofertas con gente verificada
+            </li>
+          </ul>
+          <div
+            className={cn(
+              "mt-5 inline-flex h-10 items-center justify-center rounded-pastilla border border-linea px-4 font-etiqueta text-xs font-semibold uppercase tracking-[0.06em]",
+              currentPlan === null ? "text-verde-texto" : "text-tinta-3"
+            )}
+          >
+            {currentPlan === null ? "tu plan actual" : "el plan de arranque"}
+          </div>
+        </div>
+
         {ORDER.map((plan) => {
           const cfg = SUBSCRIPTION_PLANS[plan];
           const isCurrent = currentPlan === plan;
@@ -65,36 +101,42 @@ export function PlanCards({ currentPlan }: { currentPlan: SubscriptionPlan | nul
           return (
             <div
               key={plan}
-              className={`relative flex flex-col rounded-xl border p-5 ${
-                highlight ? "border-indigo-300 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/40" : "border-line dark:border-stone-800 bg-surface dark:bg-stone-900"
-              }`}
+              className={cn(
+                "card relative flex flex-col p-5",
+                highlight && "border-2 border-tinta sm:-mt-3"
+              )}
             >
-              <div className="flex items-center gap-2">
-                <Crown className={highlight ? "h-5 w-5 text-indigo-600 dark:text-indigo-400" : "h-5 w-5 text-gray-500 dark:text-stone-400"} />
-                <h3 className="text-lg font-bold">{cfg.label}</h3>
-                {isCurrent && (
-                  <span className="ml-auto rounded-full bg-green-100 dark:bg-green-900/40 px-2 py-0.5 text-xs font-medium text-green-700 dark:text-green-300">
-                    Plan actual
-                  </span>
-                )}
+              <div className="absolute -top-3 left-4">
+                <Sticker kind={highlight ? "pro-plus" : "pro"}>{cfg.label.toLowerCase()}</Sticker>
               </div>
-              <p className="mt-2 text-2xl font-extrabold">
-                {formatPrice(cfg.price)}
-                <span className="text-sm font-normal text-gray-500 dark:text-stone-400">/mes</span>
+              {isCurrent && (
+                <span className="absolute -top-2.5 right-4 rounded-pastilla bg-verde-tinte px-2.5 py-1 font-etiqueta text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-verde-texto">
+                  tu plan actual
+                </span>
+              )}
+              <h3 className="titulo lowercase">{cfg.label.toLowerCase()}</h3>
+              <div className="mt-4 pl-6">
+                <Colgante rot={highlight ? "2.5deg" : "-3deg"}>
+                  <span className="font-etiqueta text-lg font-bold">{formatPrice(cfg.price)}</span>
+                </Colgante>
+              </div>
+              <p className="mt-1 text-right font-etiqueta text-xs uppercase tracking-[0.06em] text-tinta-2">
+                por mes
               </p>
-              <ul className="mt-4 flex-1 space-y-2 text-sm text-gray-600 dark:text-stone-300">
+              <ul className="mt-4 flex-1 space-y-2 text-sm text-tinta-2">
                 {cfg.perks.map((perk) => (
                   <li key={perk} className="flex items-start gap-2">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-green-600 dark:text-green-400" /> {perk}
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-verde-texto" /> {perk}
                   </li>
                 ))}
               </ul>
               <button
                 onClick={() => subscribe(plan)}
                 disabled={loading !== null || isCurrent}
-                className={`mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium text-white disabled:opacity-50 ${
-                  highlight ? "bg-indigo-600 hover:bg-indigo-700" : "bg-brand-600 hover:bg-brand-700"
-                }`}
+                className={cn(
+                  "mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-pastilla px-4 text-sm font-semibold text-white transition active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45",
+                  highlight ? "bg-tinta text-papel hover:shadow-tarjeta-hover" : "bg-verde hover:bg-verde-profundo"
+                )}
               >
                 {loading === plan ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                 {isCurrent ? "Tu plan actual" : currentPlan ? `Cambiar a ${cfg.label}` : "Suscribirme"}

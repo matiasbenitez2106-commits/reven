@@ -36,10 +36,12 @@ export function BoostPlans({ listingId }: { listingId: string }) {
   return (
     <div>
       {error && (
-        <div className="mb-4 flex items-center gap-2 rounded-lg bg-red-50 dark:bg-red-950/40 p-3 text-sm text-red-700 dark:text-red-300">
-          <AlertCircle className="h-4 w-4 shrink-0" /> {error}
+        <div className="aviso mb-4" style={{ background: "var(--oxido-tinte)", borderColor: "color-mix(in srgb, var(--oxido) 30%, transparent)" }}>
+          <AlertCircle className="h-4 w-4 shrink-0 text-oxido-texto" aria-hidden="true" />
+          <span>{error}</span>
         </div>
       )}
+      {/* Piel "boosts" (precios y días REALES de constants.ts; pago intacto) */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {ORDER.map((type) => {
           const plan = BOOST_PLANS[type];
@@ -47,25 +49,23 @@ export function BoostPlans({ listingId }: { listingId: string }) {
           return (
             <div
               key={type}
-              className={`relative flex flex-col rounded-xl border p-5 ${
-                highlight ? "border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40" : "border-line dark:border-stone-800 bg-surface dark:bg-stone-900"
-              }`}
+              className={`card relative flex flex-col p-5 ${highlight ? "border-2 border-tinta" : ""}`}
             >
               {highlight && (
-                <span className="absolute -top-2 right-4 rounded-full bg-amber-400 px-2 py-0.5 text-[11px] font-semibold text-amber-950">
-                  Popular
+                <span className="absolute -top-2.5 right-4 rounded-pastilla bg-verde-tinte px-2.5 py-1 font-etiqueta text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-verde-texto">
+                  el más elegido
                 </span>
               )}
               <div className="flex items-center gap-2">
-                <Sparkles className="h-5 w-5 text-amber-500" />
-                <h3 className="font-semibold">{plan.label}</h3>
+                <Sparkles className="h-5 w-5 text-oxido" />
+                <h3 className="font-semibold lowercase">{plan.label.toLowerCase()}</h3>
               </div>
-              <p className="mt-2 text-2xl font-extrabold">{formatPrice(plan.price)}</p>
-              <p className="mt-1 flex-1 text-sm text-gray-500 dark:text-stone-400">{plan.description}</p>
+              <p className="mt-2 font-etiqueta text-2xl font-bold">{formatPrice(plan.price)}</p>
+              <p className="mt-1 flex-1 text-sm text-tinta-2">{plan.description}</p>
               <button
                 onClick={() => choose(type)}
                 disabled={loading !== null}
-                className="mt-4 inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-50"
+                className="mt-4 inline-flex h-10 items-center justify-center gap-2 rounded-pastilla bg-verde px-4 text-sm font-semibold text-white transition hover:bg-verde-profundo active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45"
               >
                 {loading === type ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                 Destacar {plan.days} días

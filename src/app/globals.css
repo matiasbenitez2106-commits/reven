@@ -486,6 +486,55 @@ body::after {
 .previa-marco { position: relative; background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio-m); box-shadow: var(--sombra-tarjeta); padding: var(--esp-4) var(--esp-4) var(--esp-5); z-index: 1; }
 .previa-marco .cinta { top: -0.85rem; left: 50%; margin-left: -3rem; }
 
+/* ============================================================
+   Mensajes (Fase 6b) — marco tipo app de pantallas/mensajes.html.
+   La página no scrollea: scrollea el hilo.
+   ============================================================ */
+.app-caja { display: flex; width: 100%; min-height: 0; flex: 1; background: var(--superficie); }
+@media (min-width: 900px) {
+  .app-caja { border: 1px solid var(--linea); border-radius: var(--radio-m); box-shadow: var(--sombra-tarjeta); overflow: hidden; }
+}
+.panel-lista { display: none; }
+@media (min-width: 900px) {
+  .panel-lista { display: flex; flex-direction: column; width: 340px; flex-shrink: 0; min-height: 0; border-right: 1px solid var(--linea); }
+}
+.lista-cabecera { padding: var(--esp-5) var(--esp-5) var(--esp-4); border-bottom: 1px solid var(--linea); }
+.lista-scroll { flex: 1; min-height: 0; overflow-y: auto; }
+.conv { display: flex; align-items: center; gap: var(--esp-3); padding: var(--esp-4) var(--esp-5); border-bottom: 1px solid var(--linea); transition: background var(--transicion); }
+.conv:hover { background: var(--superficie-2); }
+.conv--activa { background: var(--papel); box-shadow: inset 3px 0 0 var(--verde); }
+.conv-medio { flex: 1; min-width: 0; }
+.conv-fila { display: flex; align-items: baseline; justify-content: space-between; gap: var(--esp-2); }
+.conv-nombre { display: inline-flex; align-items: center; gap: 0.3rem; font-size: var(--texto-chico); font-weight: 700; letter-spacing: -0.01em; }
+.conv-hora { font-family: var(--fuente-etiqueta); font-size: 0.625rem; color: var(--tinta-2); text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+.conv-ultimo { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.1rem; }
+.conv-ultimo p { flex: 1; min-width: 0; font-size: var(--texto-mini); color: var(--tinta-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.conv--noleido .conv-ultimo p { color: var(--tinta); font-weight: 600; }
+.punto-noleido { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--oxido); flex-shrink: 0; }
+.conv-thumb { width: 2.75rem; height: 2.75rem; object-fit: cover; border-radius: var(--radio-s); border: 2px solid var(--blanco-recorte); box-shadow: var(--sombra-tarjeta); flex-shrink: 0; }
+
+.panel-chat { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+.chat-cabecera { display: flex; align-items: center; gap: var(--esp-3); padding: var(--esp-3) var(--esp-4); border-bottom: 1px solid var(--linea); background: var(--superficie); }
+.chat-contexto { display: flex; align-items: center; gap: var(--esp-3); padding: var(--esp-2) var(--esp-4); border-bottom: 1px solid var(--linea); background: var(--papel); }
+.contexto-thumb { width: 2.5rem; height: 2.5rem; object-fit: cover; border-radius: var(--radio-s); border: 2px solid var(--blanco-recorte); box-shadow: var(--sombra-tarjeta); flex-shrink: 0; }
+.ver-publicacion { font-family: var(--fuente-etiqueta); font-weight: 600; font-size: var(--texto-etiqueta); text-transform: uppercase; letter-spacing: var(--tracking-etiqueta); color: var(--tinta-2); white-space: nowrap; }
+.ver-publicacion:hover { color: var(--tinta); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Ofertas dentro del chat (base de la sección 12 del prototipo + variantes) */
+.oferta-chat {
+  width: min(21rem, 88%);
+  background: var(--superficie);
+  border: 1.5px solid var(--tinta);
+  border-radius: var(--radio-m);
+  padding: var(--esp-4);
+  box-shadow: var(--sombra-tarjeta);
+}
+.oferta-chat--vigente { position: relative; border-width: 2px; transform: rotate(-0.6deg); }
+.oferta-chat--vigente .cinta { top: -0.85rem; left: calc(50% - 3rem); --rot-cinta: -4deg; }
+.oferta-chat--aceptada { position: relative; border-width: 2px; border-color: var(--verde); }
+.oferta-chat--atenuada { border: 1px dashed var(--tinta-3); background: transparent; box-shadow: none; }
+.oferta-estado { display: flex; align-items: center; gap: var(--esp-2); margin-top: var(--esp-3); padding-top: 0.6rem; border-top: 1px solid var(--linea); }
+
 /* Grilla de productos "álbum": cada tarjeta apenas rotada distinto, se endereza
    al hover (rotaciones del prototipo; el layout de la grilla lo pone cada página). */
 .grilla-productos > * {
