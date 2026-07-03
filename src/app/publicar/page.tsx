@@ -8,6 +8,7 @@ import { ListingForm } from "@/components/listings/ListingForm";
 export const metadata = { title: "Publicar artículo" };
 
 export default async function PublishPage() {
+  // Gate real INTACTO: logueado + verificado (el server re-valida igual).
   const user = await getCurrentDbUser();
   if (!user) redirect("/ingresar?callbackUrl=/publicar");
 
@@ -15,15 +16,15 @@ export default async function PublishPage() {
     return (
       <div className="mx-auto max-w-xl px-4 py-16">
         <div className="card flex flex-col items-center gap-3 p-8 text-center">
-          <ShieldAlert className="h-12 w-12 text-yellow-500" />
-          <h1 className="text-xl font-bold">Verificá tu identidad para publicar</h1>
-          <p className="text-sm text-gray-500 dark:text-stone-400">
-            Para mantener la comunidad segura, solo las personas verificadas pueden
-            publicar artículos. Es rápido.
+          <ShieldAlert className="h-12 w-12 text-oxido" />
+          <h1 className="titulo">verificá tu identidad para publicar</h1>
+          <p className="text-sm text-tinta-2">
+            Para mantener la comunidad segura, solo las personas verificadas pueden publicar
+            artículos. Es rápido.
           </p>
           <Link
             href="/verificacion"
-            className="mt-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+            className="mt-2 rounded-pastilla bg-verde px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-verde-profundo active:scale-[0.97]"
           >
             Verificar mi identidad
           </Link>
@@ -38,12 +39,22 @@ export default async function PublishPage() {
   });
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="text-2xl font-bold">Publicar artículo</h1>
-      <p className="mt-1 text-sm text-gray-500 dark:text-stone-400">Es gratis y sin comisiones por venta.</p>
-      <div className="mt-6">
-        <ListingForm categories={categories} />
-      </div>
+    <div className="mx-auto max-w-6xl px-4">
+      <header className="cabecera-publicar">
+        <p className="antetitulo">publicá gratis</p>
+        <h1 className="display">
+          vendé eso que no <em className="acento acento--verde">usás</em>.
+        </h1>
+        <div className="cabecera-chips">
+          <span className="rounded-pastilla bg-superficie-2 px-3 py-1.5 font-etiqueta text-xs font-semibold uppercase tracking-[0.06em] text-tinta-2">
+            0% comisión
+          </span>
+          <span className="rounded-pastilla bg-superficie-2 px-3 py-1.5 font-etiqueta text-xs font-semibold uppercase tracking-[0.06em] text-tinta-2">
+            lo ve gente verificada
+          </span>
+        </div>
+      </header>
+      <ListingForm categories={categories} />
     </div>
   );
 }

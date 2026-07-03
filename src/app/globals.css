@@ -394,6 +394,98 @@ body::after {
 .barra-compra { position: fixed; left: 0; right: 0; bottom: 3.9rem; z-index: 39; display: flex; align-items: center; justify-content: space-between; gap: var(--esp-3); padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--papel) 94%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--linea); }
 @media (min-width: 640px) { .barra-compra { display: none; } }
 
+/* ============================================================
+   Perfil público (Fase 6a) — de pantallas/perfil.html.
+   ============================================================ */
+.perfil-cabecera { position: relative; padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem); overflow: hidden; }
+.perfil-cabecera .halftone { position: absolute; top: 4%; right: -6%; width: 36%; height: 72%; z-index: 0; }
+.perfil-hero { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--esp-5); }
+.perfil-nombre { display: flex; align-items: flex-start; gap: var(--esp-4); flex-wrap: wrap; margin-top: var(--esp-3); }
+.perfil-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2); margin-top: var(--esp-4); }
+@media (min-width: 700px) { .perfil-hero { flex-direction: row; gap: var(--esp-7); align-items: flex-start; } }
+
+.perfil-ficha { display: grid; margin-top: clamp(2rem, 4vw, 3rem); border-top: 2px solid var(--linea-fuerte); }
+.perfil-ficha > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--esp-4); padding-block: var(--esp-3); border-bottom: 1px solid var(--linea); }
+.perfil-ficha dt { font-family: var(--fuente-etiqueta); font-weight: 600; font-size: var(--texto-etiqueta); text-transform: uppercase; letter-spacing: var(--tracking-etiqueta); color: var(--tinta-2); }
+.perfil-ficha dd { font-family: var(--fuente-etiqueta); font-weight: 700; font-size: var(--texto-cuerpo); white-space: nowrap; }
+@media (min-width: 700px) {
+  .perfil-ficha { grid-template-columns: repeat(3, 1fr); }
+  .perfil-ficha > div { flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: var(--esp-1); padding: var(--esp-4) var(--esp-5) var(--esp-4) 0; border-bottom: 1px solid var(--linea); }
+  .perfil-ficha > div + div { border-left: 1px solid var(--linea); padding-left: var(--esp-5); }
+  .perfil-ficha dd { font-size: 1.125rem; }
+}
+
+.pasaporte { padding-block: var(--esp-5) var(--esp-2); }
+.pasaporte-fila { display: flex; flex-wrap: wrap; gap: clamp(1.2rem, 4vw, 3rem); align-items: center; margin-top: var(--esp-4); }
+.pasaporte-fila .sello-goma { width: clamp(6.2rem, 12vw, 7.5rem); }
+.pasaporte-fila .sello-goma:nth-child(2) { transform: rotate(6deg); }
+.pasaporte-fila .sello-goma:nth-child(3) { transform: rotate(-5deg); }
+.pasaporte-fila .sello-goma:nth-child(4) { transform: rotate(9deg); }
+.pasaporte-ayuda { margin-top: var(--esp-3); max-width: 44ch; }
+
+.grilla-resenas { display: grid; gap: var(--esp-4); }
+@media (min-width: 800px) { .grilla-resenas { grid-template-columns: repeat(3, 1fr); gap: var(--esp-5); } }
+.resena { position: relative; display: flex; flex-direction: column; gap: var(--esp-3); }
+.resena-cabeza { display: flex; align-items: center; gap: var(--esp-2); }
+.resena-nombre { font-weight: 600; font-size: var(--texto-chico); }
+.resena-texto { font-size: var(--texto-chico); color: var(--tinta); line-height: 1.65; }
+.resena-pie { margin-top: auto; padding-top: var(--esp-2); border-top: 1px solid var(--linea); }
+.resena .cinta { top: -0.85rem; left: 14%; }
+
+/* ============================================================
+   Publicar (Fase 6a) — de pantallas/publicar.html.
+   ============================================================ */
+.cabecera-publicar { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 3vw, 1.5rem); }
+.cabecera-publicar h1 { margin-top: var(--esp-4); max-width: 18ch; }
+.cabecera-chips { display: flex; flex-wrap: wrap; gap: var(--esp-2); margin-top: var(--esp-5); }
+
+.publicar-grilla { display: grid; gap: var(--esp-7); align-items: start; padding-bottom: var(--esp-8); }
+.form-publicar { max-width: 40rem; min-width: 0; }
+.vista-previa { display: none; }
+@media (min-width: 1000px) {
+  .publicar-grilla { grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); gap: var(--esp-8); }
+  .vista-previa { display: block; position: sticky; top: 5.5rem; justify-self: center; width: min(19.5rem, 100%); margin-top: var(--esp-6); }
+}
+
+.paso { padding-block: var(--esp-6); }
+.paso:first-of-type { padding-top: var(--esp-4); }
+.paso + .paso { border-top: 1px solid var(--linea); }
+.paso-cabeza { margin-bottom: var(--esp-5); }
+.paso-cabeza .titulo { margin-top: 0.55rem; }
+.paso-campos { display: grid; gap: var(--esp-5); }
+
+.zona-carga {
+  display: grid; place-items: center; gap: var(--esp-2); text-align: center;
+  padding: var(--esp-6) var(--esp-4);
+  background: var(--superficie);
+  border: 1.5px dashed var(--tinta-3);
+  border-radius: var(--radio-m);
+  color: var(--tinta-2);
+  cursor: pointer;
+  transition: border-color var(--transicion), background var(--transicion);
+}
+.zona-carga:hover { border-color: var(--verde); color: var(--verde-texto); }
+
+.campo-precio { display: flex; align-items: baseline; gap: var(--esp-2); background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio-m); padding: 0.7rem 1.1rem; transition: border-color var(--transicion), box-shadow var(--transicion); }
+.campo-precio:focus-within { border-color: var(--verde); box-shadow: 0 0 0 3px color-mix(in srgb, var(--verde) 20%, transparent); }
+.campo-precio .prefijo { font-family: var(--fuente-etiqueta); font-weight: 700; font-size: 1.7rem; letter-spacing: -0.02em; color: var(--tinta-2); }
+.campo-precio input { border: 0; background: transparent; width: 100%; font-family: var(--fuente-etiqueta); font-weight: 700; font-size: 1.7rem; letter-spacing: -0.02em; color: var(--tinta); padding: 0; }
+.campo-precio input:focus { outline: none; }
+
+.fila-stickers { display: flex; flex-wrap: wrap; gap: var(--esp-4); align-items: center; }
+.opcion-sticker { padding: 0.6rem 0.75rem; border-radius: var(--radio-m); border: 1.5px dashed transparent; transition: border-color var(--transicion); cursor: pointer; }
+.opcion-sticker:hover { border-color: var(--tinta-3); }
+.opcion-sticker--activa { border-color: var(--tinta); }
+.titulo .opcional { font-family: var(--fuente-etiqueta); font-weight: 600; font-size: var(--texto-etiqueta); text-transform: uppercase; letter-spacing: 0.06em; color: var(--tinta-2); margin-left: 0.4rem; }
+
+.cta-publicar { margin-top: var(--esp-2); padding-top: var(--esp-6); border-top: 2px solid var(--linea-fuerte); }
+.cta-fila { display: flex; align-items: center; gap: var(--esp-4); flex-wrap: wrap; }
+.cta-publicar .aviso { margin-top: var(--esp-5); }
+
+.vista-previa .halftone { position: absolute; top: -1.5rem; right: -3rem; width: 11rem; height: 15rem; z-index: 0; }
+.previa-marco { position: relative; background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio-m); box-shadow: var(--sombra-tarjeta); padding: var(--esp-4) var(--esp-4) var(--esp-5); z-index: 1; }
+.previa-marco .cinta { top: -0.85rem; left: 50%; margin-left: -3rem; }
+
 /* Grilla de productos "álbum": cada tarjeta apenas rotada distinto, se endereza
    al hover (rotaciones del prototipo; el layout de la grilla lo pone cada página). */
 .grilla-productos > * {

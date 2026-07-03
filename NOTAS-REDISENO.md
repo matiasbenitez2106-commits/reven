@@ -13,8 +13,9 @@
 | 2 — Componentes base | ✅ Aprobada (verificación claro/mobile saldada con capturas) |
 | 3 — Kit scrapbook (~30 piezas) | ✅ Aprobada |
 | 4 — Home | ✅ Aprobada (tarjeta-invitación = patrón permanente) |
-| 5 — Detalle | ✅ Hecha — esperando review |
-| 6 — Perfil, publicar, mensajes, pro | ⏳ |
+| 5 — Detalle | ✅ Aprobada |
+| 6a — Perfil + publicar | ✅ Hecha — esperando review |
+| 6b — Mensajes + pro | ⏳ |
 | 7 — Funcionalidades scrapbook | ⏳ |
 | 8 — QA final | ⏳ |
 
@@ -121,6 +122,38 @@
   (Bricolage + check salvia): actualizar a futuro (ya estaba diferido).
 
 ## Archivos tocados por fase
+
+### Fase 6a (perfil + publicar) — decisiones
+- **Pasaporte 100% real** (usuarios/[id]): sello 1 = verificación (estampado
+  si VERIFIED, punteado si no); sello 2 = ventas reales (punteado "primera
+  venta" con 0); sello 3 = antigüedad — estampado "miembro desde {año}" recién
+  al AÑO de antigüedad; antes va punteado "primer año en trato" (así el
+  usuario nuevo queda: verificación estampada + TODO lo demás punteado, el
+  acuerdo de Fase 0 al pie de la letra); sello 4 = próximo hito de ventas
+  (5→10→25→50→100→250→500), siempre punteado. Matasellos con ciudad/provincia
+  REALES + "DESDE {año real}".
+- **Sin datos inventados en perfil:** chips "responde rápido" y la bio del
+  mockup NO van (no hay métrica de respuesta ni campo bio). Ficha con 3 datos
+  reales: activas / ventas / desde. ("última venta" del mockup es computable
+  con max(soldAt) — se puede sumar después si se quiere.)
+- **Acciones del mockup que NO existen como feature** (seguir, compartir,
+  chatear desde el perfil): no se inventaron.
+- **Vista propia:** /cuenta no se tocó (sus componentes ya migraron en fases
+  anteriores); una pasada de página propia queda anotada para QA (mezclado).
+- **Publicar:** pasos editoriales 01-04, gate de verificado y submit INTACTOS.
+  Lacre decorativo junto al submit. Vista previa viva (lee el form con watch,
+  solo lectura) — sin ★ inventadas: muestra "vos" + check (el que publica
+  está verificado, gate real). Verificada tipeando: título/precio/ciudad se
+  reflejan al instante.
+- **Paso sticker (flag):** `NEXT_PUBLIC_UI_SCRAPBOOK=1` — apagado por defecto
+  (verificado: el paso no existe); prendido: 3 opciones decorativas que se
+  pegan a la vista previa; estado FUERA del form (no valida, no bloquea, no
+  se persiste). El flag NO está seteado en Vercel → prod queda sin el paso.
+- **/dev/publicar** (guard NODE_ENV): muestrario del form sin sesión, para
+  review — el gate real de /publicar quedó intacto.
+- Editar publicación: contenedor 6xl + header editorial (misma piel).
+- ⚠️ QA (Fase 8): contraste de las iniciales del Avatar dentro de la
+  estampilla (fallback un poco pálido en tamaños grandes).
 
 ### Fase 5 (detalle) — decisiones
 - **Fotos reales sin deformar:** la polaroid usa proporción FIJA 4/5 con
