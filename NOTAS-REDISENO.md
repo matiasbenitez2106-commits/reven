@@ -12,8 +12,8 @@
 | 1 — Tokens y fuentes | ✅ Aprobada (+ baja de Bricolage confirmada con captura) |
 | 2 — Componentes base | ✅ Aprobada (verificación claro/mobile saldada con capturas) |
 | 3 — Kit scrapbook (~30 piezas) | ✅ Aprobada |
-| 4 — Home | ✅ Hecha — esperando review |
-| 5 — Detalle | ⏳ |
+| 4 — Home | ✅ Aprobada (tarjeta-invitación = patrón permanente) |
+| 5 — Detalle | ✅ Hecha — esperando review |
 | 6 — Perfil, publicar, mensajes, pro | ⏳ |
 | 7 — Funcionalidades scrapbook | ⏳ |
 | 8 — QA final | ⏳ |
@@ -121,6 +121,35 @@
   (Bricolage + check salvia): actualizar a futuro (ya estaba diferido).
 
 ## Archivos tocados por fase
+
+### Fase 5 (detalle) — decisiones
+- **Fotos reales sin deformar:** la polaroid usa proporción FIJA 4/5 con
+  object-cover (recorta, no estira); el lightbox muestra la foto completa
+  (object-contain). Lógica de Gallery.tsx INTACTA (estado activo, teclado,
+  zoom); solo cambió la piel + 2 props aditivas (`pie`, `rotulo`).
+- **TACHADO A MANO: NO se shippeó** — la app no guarda historial de precios
+  (no hay campo previousPrice en Listing). El componente TachadoGarabato quedó
+  listo desde Fase 3. ⚠️ PENDIENTE DE BACKEND: si se quiere "precio anterior
+  tachado", agregar campo + setearlo al editar precio (decisión aparte).
+- **Colgante de precio:** verificado con `$ 12.500.000` inyectado al DOM —
+  el clip-path es porcentual, la etiqueta estira sin overflow (128→171px).
+  Usa `formatPrice` (el formateador real).
+- **Estampilla del vendedor:** envuelve el `<Avatar>` real de la app — con
+  foto usa la foto; sin foto cae al fallback de iniciales DENTRO del marco
+  (verificado con el caso real "MB").
+- **Estados reales → stickers:** SOLD→"vendido", RESERVED→"reservada",
+  PAUSED→"pausada" (variante reservado, no existe en el prototipo). El árbol
+  de acciones quedó EXACTO (dueño→OwnerActions; ACTIVE→Contactar+Ofertar;
+  otro estado→aviso). Orden/variantes de Contactar y Ofertar sin tocar
+  (internos compartidos con iOS).
+- **Sin datos inventados:** el chip "responde rápido" del mockup NO va (no
+  hay métrica de tiempo de respuesta); el rótulo dice "fotos de {nombre}"
+  (más suave que "fotos reales de", aunque el consent del publicar lo
+  respaldaría). "más de {nombre}" = query real de activas del vendedor.
+- **Barra de compra mobile:** solo navegación (ancla #acciones) — cero
+  lógica nueva; aparece solo para no-dueños con publicación ACTIVA.
+- Se mantienen features reales que el prototipo no tenía: mapa de zona
+  aproximada, estadísticas PRO+, calificaciones, denuncia.
 
 ### Fase 4 (home) — decisiones de DATOS REALES
 - **Chip "12.400 tratos cerrados" del mockup: EXCLUIDO** (regla: nada de

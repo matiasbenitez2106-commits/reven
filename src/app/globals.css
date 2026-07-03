@@ -340,6 +340,60 @@ body::after {
 @media (min-width: 900px) { .cta-nota-papel { display: block; } }
 .recorte-planta { position: absolute; right: -2.9rem; bottom: -1.8rem; width: 5rem; z-index: 2; --rot: 4deg; }
 
+/* ============================================================
+   Detalle de producto (Fase 5) — composición copiada del <style>
+   de pantallas/producto.html.
+   ============================================================ */
+.miga { padding-block: var(--esp-5) var(--esp-2); }
+.miga ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2); }
+.miga li { display: flex; align-items: center; gap: var(--esp-2); font-family: var(--fuente-etiqueta); font-weight: 600; font-size: var(--texto-etiqueta); text-transform: uppercase; letter-spacing: var(--tracking-etiqueta); color: var(--tinta-2); }
+.miga li + li::before { content: "/"; color: var(--tinta-3); }
+.miga a:hover { color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; }
+.miga [aria-current] { color: var(--tinta); }
+
+.detalle { display: grid; gap: var(--esp-6); padding-block: var(--esp-4) var(--esp-8); }
+@media (min-width: 900px) {
+  .detalle { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .detalle-acciones { position: sticky; top: 5.5rem; }
+}
+
+.galeria { position: relative; }
+.galeria .halftone { position: absolute; left: -8%; bottom: -6%; width: 52%; height: 38%; z-index: 0; }
+.galeria-principal { position: relative; z-index: 1; }
+.galeria-pie { display: flex; justify-content: space-between; align-items: baseline; gap: var(--esp-3); margin-top: var(--esp-4); }
+.miniaturas { display: flex; gap: var(--esp-3); margin-top: var(--esp-4); position: relative; z-index: 1; overflow-x: auto; padding-bottom: 0.25rem; }
+.miniatura { width: 4.75rem; height: 4.75rem; padding: 0; border-radius: var(--radio-s); border: 3px solid var(--blanco-recorte); box-shadow: var(--sombra-tarjeta); overflow: hidden; background: var(--superficie-2); opacity: 0.75; transition: opacity var(--transicion), outline-color var(--transicion); flex-shrink: 0; }
+.miniatura img { width: 100%; height: 100%; object-fit: cover; }
+.miniatura:hover { opacity: 1; }
+.miniatura--activa { opacity: 1; outline: 2px solid var(--tinta); outline-offset: 2px; }
+
+.detalle-acciones h1 { margin-block: var(--esp-3) var(--esp-4); }
+.fila-precio { display: flex; align-items: baseline; gap: var(--esp-4); flex-wrap: wrap; }
+.chips-datos { display: flex; flex-wrap: wrap; gap: var(--esp-2); margin-top: var(--esp-4); }
+.acciones { display: grid; gap: var(--esp-3); margin-top: var(--esp-5); }
+.acciones-fila { display: flex; gap: var(--esp-3); }
+.acciones-fila > :first-child { flex: 1; }
+.detalle-acciones .aviso { margin-top: var(--esp-4); }
+
+.vendedora { margin-top: var(--esp-5); }
+.vendedora-cabecera { display: flex; align-items: center; gap: var(--esp-4); }
+.vendedora-nombre { font-size: var(--texto-subtitulo); font-weight: 800; letter-spacing: -0.02em; text-transform: lowercase; line-height: 1.2; }
+.vendedora-meta { font-family: var(--fuente-etiqueta); font-weight: 600; font-size: var(--texto-etiqueta); text-transform: uppercase; letter-spacing: 0.06em; color: var(--tinta-2); margin-top: 0.2rem; }
+.vendedora-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2); margin-top: var(--esp-4); }
+.vendedora-pie { display: flex; justify-content: space-between; align-items: baseline; gap: var(--esp-3); margin-top: var(--esp-4); padding-top: var(--esp-4); border-top: 1px solid var(--linea); }
+
+.detalle-cuerpo { margin-top: var(--esp-2); display: grid; gap: var(--esp-7); }
+@media (min-width: 900px) { .detalle-cuerpo { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: clamp(2rem, 5vw, 4.5rem); } }
+.descripcion p { max-width: 52ch; color: var(--tinta-2); }
+.descripcion .titulo, .ficha .titulo { margin-block: var(--esp-3) var(--esp-4); }
+.ficha table { width: 100%; border-collapse: collapse; }
+.ficha th, .ficha td { padding-block: 0.65rem; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: baseline; }
+.ficha th { font-family: var(--fuente-etiqueta); font-size: var(--texto-etiqueta); font-weight: 600; text-transform: uppercase; letter-spacing: var(--tracking-etiqueta); color: var(--tinta-2); width: 42%; }
+.ficha td { font-family: var(--fuente-etiqueta); font-size: var(--texto-chico); color: var(--tinta); }
+
+.barra-compra { position: fixed; left: 0; right: 0; bottom: 3.9rem; z-index: 39; display: flex; align-items: center; justify-content: space-between; gap: var(--esp-3); padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--papel) 94%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--linea); }
+@media (min-width: 640px) { .barra-compra { display: none; } }
+
 /* Grilla de productos "álbum": cada tarjeta apenas rotada distinto, se endereza
    al hover (rotaciones del prototipo; el layout de la grilla lo pone cada página). */
 .grilla-productos > * {
