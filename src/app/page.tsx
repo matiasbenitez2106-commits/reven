@@ -1,12 +1,29 @@
 import Link from "next/link";
+import Image from "next/image";
 import { redirect } from "next/navigation";
-import { ShieldCheck, Tag, Lock, ArrowRight, UserPlus, ShoppingBag, Plus } from "lucide-react";
+import { ShieldCheck, Tag, Lock, Plus } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { searchListings } from "@/lib/listings";
 import { searchSchema } from "@/lib/validations";
 import { ListingCard } from "@/components/listings/ListingCard";
 import { HomeSearch } from "@/components/search/HomeSearch";
+import {
+  CintaWashi,
+  CintaEsquina,
+  Broche,
+  Chinche,
+  Colgante,
+  Destello,
+  Estrella,
+  Estampilla,
+  Flor,
+  FrasePegada,
+  Garabato,
+  Nota,
+  RecortePalabra,
+} from "@/components/scrapbook";
+import { Matasellos } from "@/components/scrapbook/sellos";
 
 // Contenido dependiente de la DB: render por request (listings siempre frescos)
 export const dynamic = "force-dynamic";
@@ -22,171 +39,382 @@ export default async function Home() {
     prisma.category.findMany({ orderBy: { order: "asc" }, select: { slug: true, name: true } }),
   ]);
 
-  const items = result.items.slice(0, 12);
+  // Destacados REALES (featuredUntil vigente). La sección solo existe si hay.
+  const destacados = result.items.filter((i) => i.featured).slice(0, 4);
+  const recientes = result.items.filter((i) => !destacados.some((d) => d.id === i.id)).slice(0, 8);
   const firstName = user?.name?.split(" ")[0];
+  const anio = new Date().getFullYear();
 
   return (
     <div>
-      {/* Hero: completo para visitantes, compacto para usuarios logueados */}
-      <section className="border-b border-brand-100 dark:border-stone-800 bg-gradient-to-b from-brand-100/60 to-cream dark:from-stone-900 dark:to-stone-950">
-        <div className={`mx-auto max-w-4xl px-4 text-center ${user ? "py-10" : "py-16"}`}>
-          {user ? (
-            <>
-              <h1 className="text-2xl font-bold tracking-tight text-ink dark:text-stone-100 sm:text-3xl">
-                {firstName ? `Hola, ${firstName} 👋` : "Hola 👋"} ¿Qué estás buscando hoy?
-              </h1>
-              <HomeSearch />
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  href="/publicar"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700"
-                >
-                  <Plus className="h-4 w-4" /> Publicar
-                </Link>
-                <Link
-                  href="/buscar"
-                  className="rounded-xl border border-brand-300 dark:border-brand-700 bg-surface/70 dark:bg-stone-900/70 px-5 py-2.5 text-sm font-semibold text-brand-800 dark:text-brand-200 transition hover:bg-surface-hover dark:hover:bg-stone-800"
-                >
-                  Explorar
-                </Link>
-              </div>
-            </>
-          ) : (
-            <>
-              <p className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-brand-200 dark:border-brand-700 bg-surface/70 dark:bg-stone-900/70 px-3.5 py-1 text-xs font-medium text-brand-700 dark:text-brand-300">
-                <ShieldCheck className="h-3.5 w-3.5" /> Hecho en Argentina 🇦🇷
-              </p>
-              <h1 className="text-4xl font-extrabold tracking-tight text-ink dark:text-stone-100 sm:text-5xl">
-                Comprá y vendé lo que quieras,{" "}
-                <span className="text-brand-600 dark:text-brand-300">entre personas reales</span>
-              </h1>
-              <p className="mx-auto mt-4 max-w-2xl text-gray-600 dark:text-stone-300">
-                Encontrá de todo cerca tuyo: gente verificada, precios justos y cero vueltas.
-                Publicá y vendé gratis, sin comisiones.
-              </p>
-              <HomeSearch />
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  href="/registrarse"
-                  className="rounded-xl bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-700"
-                >
-                  Crear cuenta gratis
-                </Link>
-                <Link
-                  href="/buscar"
-                  className="rounded-xl border border-brand-300 dark:border-brand-700 bg-surface/70 dark:bg-stone-900/70 px-6 py-3 text-sm font-semibold text-brand-800 dark:text-brand-200 transition hover:bg-surface-hover dark:hover:bg-stone-800"
-                >
-                  Explorar publicaciones
-                </Link>
-              </div>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-gray-600 dark:text-stone-300">
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 text-brand-600 dark:text-brand-300" /> Identidad verificada
+      {/* ===== hero editorial ===== */}
+      <section className="hero">
+        <div className="hero-grilla mx-auto max-w-6xl px-4">
+          <div className="hero-texto">
+            {user ? (
+              <>
+                <span className="etiqueta etiqueta-rotulo">tu feria de todos los días</span>
+                <h1 className="display-xl mt-4">
+                  hola, <em className="acento acento--verde">{firstName ?? "hola"}</em>. ¿qué
+                  buscás hoy?
+                </h1>
+                <HomeSearch />
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/publicar"
+                    className="inline-flex items-center gap-1.5 rounded-pastilla bg-verde px-6 py-3 text-sm font-semibold text-white transition hover:bg-verde-profundo active:scale-[0.97]"
+                  >
+                    <Plus className="h-4 w-4" /> Publicar
+                  </Link>
+                  <Link
+                    href="/buscar"
+                    className="rounded-pastilla border-[1.5px] border-tinta px-6 py-3 text-sm font-semibold text-tinta transition hover:bg-tinta hover:text-papel active:scale-[0.97]"
+                  >
+                    Explorar
+                  </Link>
+                </div>
+              </>
+            ) : (
+              <>
+                <span className="etiqueta etiqueta-rotulo">
+                  marketplace verificado — hecho en argentina
                 </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Tag className="h-4 w-4 text-brand-600 dark:text-brand-300" /> Sin comisiones
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Lock className="h-4 w-4 text-brand-600 dark:text-brand-300" /> Datos encriptados
-                </span>
+                <h1 className="display-xl">
+                  comprá y vendé lo que quieras, entre personas{" "}
+                  <em className="acento acento--verde rodeado">
+                    reales
+                    <svg
+                      className="garabato-ovalo"
+                      viewBox="0 0 120 52"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M10 28 C14 10 66 4 94 11 C114 17 112 36 86 42 C56 48 14 45 9 31 C6 22 22 13 46 9"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.6"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </em>
+                  .
+                </h1>
+                <p className="hero-sub">
+                  Encontrá de todo cerca tuyo: gente verificada, precios justos y cero vueltas.
+                  Publicá y vendé gratis, sin comisiones.
+                </p>
+                <HomeSearch />
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/registrarse"
+                    className="rounded-pastilla bg-verde px-6 py-3 text-sm font-semibold text-white transition hover:bg-verde-profundo active:scale-[0.97]"
+                  >
+                    Crear cuenta gratis
+                  </Link>
+                  <Link
+                    href="/buscar"
+                    className="rounded-pastilla border-[1.5px] border-tinta px-6 py-3 text-sm font-semibold text-tinta transition hover:bg-tinta hover:text-papel active:scale-[0.97]"
+                  >
+                    Explorar publicaciones
+                  </Link>
+                </div>
+                {/* Claims REALES (sin números inventados) */}
+                <div className="hero-chips">
+                  <span className="inline-flex items-center gap-1.5 rounded-pastilla bg-verde-tinte px-3 py-1.5 font-etiqueta text-xs font-semibold uppercase tracking-[0.06em] text-verde-texto">
+                    <ShieldCheck className="h-3.5 w-3.5" /> vendedores con dni
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-pastilla bg-superficie-2 px-3 py-1.5 font-etiqueta text-xs font-semibold uppercase tracking-[0.06em] text-tinta-2">
+                    <Tag className="h-3.5 w-3.5" /> 0% comisión
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-pastilla bg-superficie-2 px-3 py-1.5 font-etiqueta text-xs font-semibold uppercase tracking-[0.06em] text-tinta-2">
+                    <Lock className="h-3.5 w-3.5" /> datos encriptados
+                  </span>
+                </div>
+                <Garabato tipo="flecha" className="hero-flecha" />
+                <Destello className="hero-flecha" style={{ transform: "none", marginLeft: "0.6rem" }} />
+                <Destello tam="chico" color="verde" className="hero-flecha" style={{ transform: "none" }} />
+                {/* Foto editorial mobile (decoración curada, no una publicación) */}
+                <div className="hero-foto-mobile" aria-hidden="true">
+                  <div className="polaroid pila" style={{ ["--rot" as string]: "-2deg" }}>
+                    <Broche color="verde" />
+                    <Image
+                      src="/recortes/planta.png"
+                      alt=""
+                      width={440}
+                      height={550}
+                      priority
+                      sizes="(max-width: 899px) 70vw, 1px"
+                      style={{ aspectRatio: "4/5", objectFit: "contain", background: "var(--superficie-2)" }}
+                    />
+                    <span className="polaroid-pie">lo que no usás, acá</span>
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+
+          {/* Collage editorial CURADO: decoración estática, no publicaciones vivas */}
+          <div className="hero-collage" aria-hidden="true">
+            <div className="halftone" />
+            <Flor tipo="ramita" style={{ position: "absolute", left: "1%", bottom: "24%", zIndex: 0 }} rot="-18deg" />
+            <Destello tam="chico" style={{ position: "absolute", left: "8%", bottom: "20%", zIndex: 0 }} />
+            <div className="pieza pieza-c">
+              <Chinche style={{ top: "-0.4rem", left: "44%" }} />
+              <Image
+                src="/recortes/mochila.png"
+                alt=""
+                width={340}
+                height={453}
+                className="foto-recorte"
+                sizes="(min-width: 900px) 8.5rem, 1px"
+                style={{ aspectRatio: "3/4", objectFit: "contain", background: "var(--superficie-2)" }}
+              />
+            </div>
+            <div className="pieza pieza-a">
+              <div className="polaroid pila" style={{ ["--rot" as string]: "-2.5deg" }}>
+                <Broche color="oxido" rot="3deg" />
+                <Image
+                  src="/recortes/silla.png"
+                  alt=""
+                  width={608}
+                  height={760}
+                  priority
+                  sizes="(min-width: 900px) 19rem, 1px"
+                  style={{ aspectRatio: "4/5", objectFit: "contain", background: "var(--superficie-2)" }}
+                />
+                <span className="polaroid-pie">lo que no usás, acá</span>
               </div>
-            </>
-          )}
+              <Image src="/brand/o-check-sticker.png" alt="" width={109} height={109} className="sticker-o" />
+            </div>
+            <div className="pieza pieza-b">
+              <CintaWashi variante="vichy-verde" corta style={{ top: "-0.7rem", right: "10%", left: "auto" }} rot="7deg" />
+              <Image
+                src="/recortes/lampara.png"
+                alt=""
+                width={400}
+                height={400}
+                className="foto-recorte"
+                sizes="(min-width: 900px) 12.5rem, 1px"
+                style={{ aspectRatio: "1/1", objectFit: "contain", background: "var(--superficie-2)" }}
+              />
+            </div>
+            <div className="pieza pieza-d">
+              <Image
+                src="/recortes/zapas-jordan.png"
+                alt=""
+                width={352}
+                height={352}
+                className="recorte-producto"
+                sizes="(min-width: 900px) 11rem, 1px"
+                style={{ width: "100%", height: "auto" }}
+              />
+              <Colgante>
+                <span className="font-etiqueta text-sm font-bold">0% comisión</span>
+              </Colgante>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Categorías */}
-      <section className="mx-auto max-w-6xl px-4 pb-2 pt-5">
-        <div className="flex flex-wrap gap-2">
-          {categories.map((c) => (
+      {/* ===== categorías (reales, numeradas) ===== */}
+      <section className="mx-auto max-w-6xl px-4" aria-label="Categorías">
+        <div className="fila-categorias">
+          <Link
+            href="/buscar"
+            className="inline-flex shrink-0 items-center gap-2 rounded-pastilla bg-tinta px-4 py-2 font-etiqueta text-xs font-semibold uppercase tracking-[0.06em] text-papel"
+          >
+            <b className="font-normal opacity-60">00</b>todo
+          </Link>
+          {categories.map((c, i) => (
             <Link
               key={c.slug}
               href={`/buscar?category=${c.slug}`}
-              className="rounded-full border border-line dark:border-stone-800 bg-surface dark:bg-stone-900 px-4 py-1.5 text-sm text-gray-700 dark:text-stone-200 transition hover:border-brand-300 dark:hover:border-brand-600 hover:text-brand-700 dark:hover:text-brand-200"
+              className="inline-flex shrink-0 items-center gap-2 rounded-pastilla bg-superficie-2 px-4 py-2 font-etiqueta text-xs font-semibold uppercase tracking-[0.06em] text-tinta-2 transition hover:text-tinta"
             >
+              <b className="font-normal text-tinta-3">{String(i + 1).padStart(2, "0")}</b>
               {c.name}
             </Link>
           ))}
         </div>
       </section>
 
-      {/* Cómo funciona: solo para visitantes (onboarding) */}
-      {!user && (
-        <section className="border-y border-line dark:border-stone-800 bg-surface dark:bg-stone-900">
-          <div className="mx-auto max-w-5xl px-4 py-10">
-            <h2 className="text-center text-xl font-bold">Cómo funciona</h2>
-            <p className="mt-1 text-center text-sm text-gray-500 dark:text-stone-400">
-              Empezá a comprar y vender en 3 pasos.
-            </p>
-            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
-              {[
-                {
-                  n: 1,
-                  icon: UserPlus,
-                  title: "Creá tu cuenta",
-                  text: "Registrate gratis con tu email en menos de un minuto.",
-                },
-                {
-                  n: 2,
-                  icon: ShieldCheck,
-                  title: "Verificá tu identidad",
-                  text: "Subí tu DNI y una selfie. Así generamos una comunidad de confianza.",
-                },
-                {
-                  n: 3,
-                  icon: ShoppingBag,
-                  title: "Publicá o comprá",
-                  text: "Publicá y vendé gratis, sin comisiones, o contactá vendedores por el chat.",
-                },
-              ].map((s) => {
-                const Icon = s.icon;
-                return (
-                  <div key={s.n} className="flex flex-col items-center text-center">
-                    <div className="relative">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-100 dark:bg-brand-800/40 text-brand-700 dark:text-brand-300">
-                        <Icon className="h-6 w-6" />
-                      </div>
-                      <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white">
-                        {s.n}
-                      </span>
-                    </div>
-                    <h3 className="mt-3 font-semibold">{s.title}</h3>
-                    <p className="mt-1 max-w-xs text-sm text-gray-500 dark:text-stone-400">{s.text}</p>
+      {/* ===== recién publicado (datos REALES) ===== */}
+      <section className="mx-auto max-w-6xl px-4 pb-12 pt-8">
+        <div className="cabecera-seccion">
+          <div>
+            <p className="antetitulo">recién publicado</p>
+            <h2 className="titulo mt-1.5">lo nuevo en trato</h2>
+          </div>
+          <Link href="/buscar" className="ver-todo">
+            ver todo →
+          </Link>
+        </div>
+
+        {recientes.length === 0 ? (
+          <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+            <Nota className="max-w-[16rem]" rot="-1.5deg">
+              <p className="etiqueta mb-1" style={{ color: "var(--tinta-nota)" }}>
+                página en blanco
+              </p>
+              <p className="font-semibold leading-snug">
+                el álbum recién empieza: lo primero que se publique va a aparecer acá.
+              </p>
+            </Nota>
+            <Link
+              href="/publicar"
+              className="rounded-pastilla bg-verde px-6 py-3 text-sm font-semibold text-white transition hover:bg-verde-profundo active:scale-[0.97]"
+            >
+              Publicá lo primero
+            </Link>
+          </div>
+        ) : (
+          <div className="grilla-productos grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {recientes.map((item, i) => (
+              <div key={item.id} className="relative">
+                {/* Dosis scrapbook: 2-3 toques repartidos en la grilla */}
+                {i === 1 && <CintaEsquina der />}
+                {i === 4 && <Chinche style={{ top: "-0.45rem", left: "46%" }} />}
+                {i === 6 && <CintaEsquina />}
+                <ListingCard item={item} />
+              </div>
+            ))}
+            {/* Pre-lanzamiento: con pocas publicaciones la grilla invita, no queda rala */}
+            {recientes.length < 4 && (
+              <Link
+                href="/publicar"
+                className="group relative block"
+                aria-label="Publicá gratis: tu lugar en el álbum"
+              >
+                <div className="grid aspect-[4/5] w-full place-items-center rounded-s border-[1.5px] border-dashed border-tinta-3 bg-superficie p-4 text-center transition group-hover:border-verde">
+                  <div>
+                    <span className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-verde-tinte text-verde-texto transition group-hover:bg-verde group-hover:text-white">
+                      <Plus className="h-5 w-5" />
+                    </span>
+                    <p className="mt-3 font-semibold text-tinta">tu lugar en el álbum</p>
+                    <p className="mt-1 text-sm text-tinta-2">publicá gratis, sin comisiones</p>
                   </div>
-                );
-              })}
+                </div>
+                <p className="px-0.5 pt-3 font-etiqueta text-[11px] uppercase tracking-[0.06em] text-tinta-3">
+                  se está armando la feria
+                </p>
+              </Link>
+            )}
+          </div>
+        )}
+      </section>
+
+      {/* ===== banda de confianza (claims verdaderos + mensaje de marca) ===== */}
+      <BandaConfianza anio={anio} />
+
+      {/* ===== destacados: SOLO si hay destacados reales vigentes ===== */}
+      {destacados.length > 0 && (
+        <section className="seccion-destacados mx-auto max-w-6xl px-4 pb-12 pt-4">
+          <div className="cabecera-seccion">
+            <div>
+              <p className="antetitulo">selección destacada</p>
+              <h2 className="titulo mt-1.5">
+                destacados de la <em className="acento acento--oxido">semana</em>
+              </h2>
             </div>
+            <Link href="/buscar" className="ver-todo">
+              ver todo →
+            </Link>
+          </div>
+          <div className="grilla-productos grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {destacados.map((item, i) => (
+              <div key={item.id} className="relative">
+                {i === 0 && <CintaWashi corta style={{ top: "-0.55rem", left: "30%" }} rot="-4deg" />}
+                {i === 2 && (
+                  <CintaWashi variante="verde" corta style={{ top: "-0.55rem", right: "26%", left: "auto" }} rot="5deg" />
+                )}
+                <ListingCard item={item} />
+              </div>
+            ))}
           </div>
         </section>
       )}
 
-      {/* Recientes */}
-      <section className="mx-auto max-w-6xl px-4 pb-12 pt-6">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-xl font-bold">Publicaciones recientes</h2>
-          <Link href="/buscar" className="inline-flex items-center gap-1 text-sm font-medium text-brand-700 dark:text-brand-300 hover:underline">
-            Ver todas <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        {items.length === 0 ? (
-          <div className="card p-12 text-center text-gray-500 dark:text-stone-400">
-            <p>Todavía no hay publicaciones. ¡Sé el primero!</p>
+      {/* ===== cta final ===== */}
+      <section className="cta-final">
+        <div className="cta-grilla mx-auto max-w-6xl px-4">
+          <div className="cta-caja">
+            <p className="etiqueta">gratis, siempre</p>
+            <h2 className="display mt-3 flex flex-wrap items-baseline gap-[0.32em]">
+              ¿tenés algo dando vueltas? <RecortePalabra palabra="vendelo" />
+            </h2>
             <Link
               href="/publicar"
-              className="mt-4 inline-block rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+              className="inline-block rounded-pastilla bg-verde px-8 py-3.5 text-base font-semibold text-white transition hover:bg-verde-profundo active:scale-[0.97]"
             >
-              Publicar un artículo
+              Publicá gratis
             </Link>
+            <p className="etiqueta cta-nota">sin comisiones · publicás en minutos</p>
           </div>
-        ) : (
-          <div className="grilla-productos grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
-            {items.map((item) => (
-              <ListingCard key={item.id} item={item} />
-            ))}
-          </div>
-        )}
+          <aside className="cta-composicion" aria-hidden="true">
+            <Image
+              src="/recortes/planta.png"
+              alt=""
+              width={160}
+              height={200}
+              className="recorte-producto recorte-planta"
+              sizes="5rem"
+              style={{ height: "auto" }}
+            />
+            <Nota className="cta-nota-papel" style={{ display: "block" }}>
+              <p className="etiqueta mb-1" style={{ color: "var(--tinta-nota)" }}>
+                regla de la casa
+              </p>
+              <p className="font-semibold leading-snug">lo que no usaste en un año, va a trato.</p>
+            </Nota>
+          </aside>
+        </div>
       </section>
     </div>
+  );
+}
+
+function BandaConfianza({ anio }: { anio: number }) {
+  return (
+    <section className="banda-papel banda-confianza">
+      <div className="banda-confianza-grilla mx-auto max-w-6xl px-4">
+        <div className="confianza-item">
+          <p className="antetitulo">01</p>
+          <h3>gente verificada con dni</h3>
+          <p>cada persona que vende validó su identidad con documento y selfie. sabés quién está del otro lado.</p>
+        </div>
+        <div className="confianza-item">
+          <p className="antetitulo">02</p>
+          <h3>ofertá en el chat</h3>
+          <p>negociá el precio directo con la otra persona: ofertá, contraofertá y cerrá el trato.</p>
+        </div>
+        <div className="confianza-item">
+          <p className="antetitulo">03</p>
+          <h3>sin comisiones</h3>
+          <p>publicá y vendé gratis. lo que pactás es lo que recibís, siempre.</p>
+        </div>
+        <div className="banda-extra" style={{ gridColumn: "1 / -1" }}>
+          {/* Mensaje de MARCA (no hay testimonios reales todavía — nada trucho) */}
+          <FrasePegada firma="— la regla de la casa">
+            acá no hay perfiles truchos: <b>todas las personas están verificadas con su dni</b>. de
+            trato a trato.
+          </FrasePegada>
+          <span className="relative inline-block" aria-hidden="true">
+            <Estampilla avatar rot="3deg">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/o-check-sticker.png" alt="" style={{ background: "var(--superficie-2)", padding: "0.5rem" }} />
+            </Estampilla>
+            <Matasellos
+              arco="TRATO · HECHO EN ARGENTINA · CORREO DEL ÁLBUM"
+              fecha={`EST. ${anio}`}
+              oxido
+              className="absolute"
+              style={{ left: "1.9rem", top: "-0.5rem" }}
+            />
+          </span>
+          <Estrella variante="cosida" style={{ marginLeft: "0.5rem" }} />
+        </div>
+      </div>
+    </section>
   );
 }

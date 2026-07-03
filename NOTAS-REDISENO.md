@@ -11,8 +11,8 @@
 | 0 — Reconocimiento | ✅ Hecha (plan de mapeo aprobado por Matías) |
 | 1 — Tokens y fuentes | ✅ Aprobada (+ baja de Bricolage confirmada con captura) |
 | 2 — Componentes base | ✅ Aprobada (verificación claro/mobile saldada con capturas) |
-| 3 — Kit scrapbook (~30 piezas) | ✅ Hecha — esperando review |
-| 4 — Home | ⏳ |
+| 3 — Kit scrapbook (~30 piezas) | ✅ Aprobada |
+| 4 — Home | ✅ Hecha — esperando review |
 | 5 — Detalle | ⏳ |
 | 6 — Perfil, publicar, mensajes, pro | ⏳ |
 | 7 — Funcionalidades scrapbook | ⏳ |
@@ -121,6 +121,39 @@
   (Bricolage + check salvia): actualizar a futuro (ya estaba diferido).
 
 ## Archivos tocados por fase
+
+### Fase 4 (home) — decisiones de DATOS REALES
+- **Chip "12.400 tratos cerrados" del mockup: EXCLUIDO** (regla: nada de
+  números inventados). En su lugar, claims verdaderos: "vendedores con dni",
+  "0% comisión", "datos encriptados". Cuando haya volumen real, se puede
+  reintroducir con `count()` de tratos SOLD reales.
+- **Testimonio de "cami": EXCLUIDO** (utilería del mockup). La frase pegada
+  lleva un mensaje de MARCA ("acá no hay perfiles truchos…") firmado
+  "— la regla de la casa", con la estampilla del sticker-o + matasellos
+  "TRATO · HECHO EN ARGENTINA · EST. {año real}". Cuando exista una reseña
+  real y linda, se puede reemplazar por un testimonio verdadero.
+- **Colgante del collage:** el mockup colgaba un precio fake ($ 260.000) →
+  acá dice "0% comisión" (claim verdadero; un precio inventado en el hero
+  parecería una publicación falsa).
+- **Collage del hero = decoración editorial curada** (aria-hidden, estática):
+  recortes de public/recortes/ + el sticker-o. NO son publicaciones vivas.
+  Con next/image (+priority en la pieza grande y en la polaroid mobile);
+  las rotaciones son transform puro → sin saltos de layout.
+- **Pre-lanzamiento (grilla rala):** si hay <4 publicaciones, la grilla suma
+  una tarjeta-invitación "tu lugar en el álbum" (borde punteado → /publicar)
+  con el pie "se está armando la feria". El estado 100% vacío usa una Nota
+  ("página en blanco"). Verificado con la base real (1 publicación).
+- **"Cómo funciona" fue reemplazado** por la banda de confianza del prototipo
+  (3 claims verdaderos: dni / ofertá en el chat / sin comisiones — las tres
+  features existen). El copy de pasos vive igual en /registrarse y el flujo.
+- **Destacados:** la sección solo se renderiza si hay `featuredUntil` vigente
+  real (hoy no hay → no aparece; es lo esperado).
+- **Emojis** 👋 y 🇦🇷 removidos del hero (regla del prototipo). El 🇦🇷 del
+  footer queda para la fase del footer/QA.
+- **Fix de cascada:** `.hero-flecha` necesitó especificidad `.hero .hero-flecha`
+  porque scrapbook.css (importado después) le ganaba el display.
+- HomeSearch re-skineado a tokens (solo piel — lo comparte la app iOS).
+- Pendiente Fase 7: botón-corazón sobre las tarjetas de la grilla.
 
 ### Fase 3 (kit scrapbook + /dev/piezas)
 - `src/app/scrapbook.css` — secciones 15/15b/15c/15d de base.css copiadas
