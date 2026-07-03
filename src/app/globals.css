@@ -43,8 +43,11 @@
   --tinta-cartulina: #4a4d42;  /* texto sobre cartulina clara (pie de polaroid) */
 
   /* ---- Tipografía ---- */
+  --fuente-ui: var(--font-inter), system-ui, sans-serif;
+  --fuente-display: var(--font-inter), system-ui, sans-serif;         /* usar weight 900 */
   --fuente-serif: var(--font-instrument), Georgia, serif;             /* solo italic, 1–2 palabras */
   --fuente-etiqueta: var(--font-archivo-narrow), "Arial Narrow", sans-serif; /* etiquetas, precios, datos */
+  --fuente-mono: var(--fuente-etiqueta); /* alias de compatibilidad — ya no usamos monoespaciada */
 
   /* Escala tipográfica (fluida en display) */
   --texto-display-xl: clamp(2.6rem, 6.5vw, 5rem);
@@ -58,6 +61,17 @@
 
   --tracking-display: -0.045em;
   --tracking-etiqueta: 0.07em;
+
+  /* ---- Espaciado (base 4px) ---- */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+  --esp-8: 4rem;
+  --esp-9: 6rem;
 
   /* ---- Radios ---- */
   --radio-s: 3px;      /* fotos recortadas, etiquetas */

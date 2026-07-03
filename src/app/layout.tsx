@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Instrument_Serif, Archivo_Narrow } from "next/font/google";
 import "./globals.css";
+// Kit scrapbook v3: secciones 15/15b/15c/15d de trato-diseno/css/base.css,
+// copiadas EXACTAS (máscaras data-URI y clip-paths no se tocan).
+import "./scrapbook.css";
 import { Providers } from "./providers";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";

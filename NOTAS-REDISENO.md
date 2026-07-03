@@ -10,8 +10,8 @@
 |---|---|
 | 0 — Reconocimiento | ✅ Hecha (plan de mapeo aprobado por Matías) |
 | 1 — Tokens y fuentes | ✅ Aprobada (+ baja de Bricolage confirmada con captura) |
-| 2 — Componentes base | ✅ Hecha — esperando review |
-| 3 — Kit scrapbook (~30 piezas) | ⏳ |
+| 2 — Componentes base | ✅ Aprobada (verificación claro/mobile saldada con capturas) |
+| 3 — Kit scrapbook (~30 piezas) | ✅ Hecha — esperando review |
 | 4 — Home | ⏳ |
 | 5 — Detalle | ⏳ |
 | 6 — Perfil, publicar, mensajes, pro | ⏳ |
@@ -121,6 +121,28 @@
   (Bricolage + check salvia): actualizar a futuro (ya estaba diferido).
 
 ## Archivos tocados por fase
+
+### Fase 3 (kit scrapbook + /dev/piezas)
+- `src/app/scrapbook.css` — secciones 15/15b/15c/15d de base.css copiadas
+  EXACTAS (verificado con diff byte a byte). Importado en el layout.
+- `src/app/globals.css` — se completaron tokens que faltaban del prototipo:
+  bloque `--esp-1..9` y aliases de fuente (`--fuente-ui/display/mono`).
+- `src/components/scrapbook/piezas.tsx` — ~30 componentes CSS puros (cintas,
+  polaroid, papeles, sujetadores, lacre, flores, destellos, estrellas, ransom,
+  garabatos, correo, colgante, ticket, recorte die-cut...). Decorativos con
+  aria-hidden + pointer-events-none; piezas con CONTENIDO (colgante, nota,
+  frase pegada, tachado) accesibles.
+- `src/components/scrapbook/sellos.tsx` — SelloGoma / Matasellos / MonoVichy
+  ("use client"): SVG canónicos del prototipo con ids únicos por instancia
+  vía useId() (deuda de Fase 0 SALDADA — 4 sellos conviven sin colisión).
+  API con `etiqueta` → role="img" (contenido) o aria-hidden (decorativo).
+- `src/app/dev/piezas/page.tsx` — muestrario interno. SOLO DEV: en producción
+  `notFound()` (guard por NODE_ENV) + robots noindex. (La página compila en
+  el build pero devuelve 404 en prod — es el guard de entorno estándar.)
+- `public/recortes/*.png` — los 6 die-cut del prototipo (bici, lámpara,
+  mochila, planta, silla, zapas-jordan).
+- Nota: los sellos de lacre siguen el flip de tokens del prototipo en oscuro
+  (variante "tinta" se aclara) — comportamiento EXACTO al prototipo.
 
 ### Fase 2 (componentes base)
 - `src/app/globals.css` — ::selection y :focus-visible verdes; `.input/.label/

@@ -1,0 +1,650 @@
+/* ---------- 15. Motivos editoriales ---------- */
+/* Foto recortada y pegada */
+.foto-recorte {
+  border: 6px solid var(--blanco-recorte);
+  border-radius: 2px;
+  box-shadow: var(--sombra-recorte);
+  transform: rotate(var(--rot, -2deg));
+}
+
+/* Cinta washi — pegá las fotos con confianza (2-3 por composición está bien) */
+.cinta {
+  position: absolute;
+  width: 6.5rem; height: 1.7rem;
+  background-color: var(--cinta);
+  background-image: repeating-linear-gradient(115deg, transparent 0 6px, rgba(255, 255, 255, 0.16) 6px 7px);
+  transform: rotate(var(--rot-cinta, -5deg));
+  clip-path: polygon(2% 0, 98% 4%, 100% 86%, 97% 100%, 3% 96%, 0 14%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  z-index: 3;
+  pointer-events: none;
+}
+.cinta--verde { background-color: var(--cinta-verde); }
+.cinta--oxido { background-color: var(--cinta-oxido); }
+.cinta--corta { width: 4.2rem; }
+
+/* Cinta cruzando una esquina (para fotos/tarjetas pegadas al bies) */
+.cinta-esquina {
+  position: absolute; top: 0.5rem; left: -1.5rem; z-index: 3;
+  width: 4.8rem; height: 1.35rem;
+  background-color: var(--cinta);
+  background-image: repeating-linear-gradient(115deg, transparent 0 6px, rgba(255, 255, 255, 0.16) 6px 7px);
+  clip-path: polygon(2% 0, 98% 4%, 100% 86%, 97% 100%, 3% 96%, 0 14%);
+  transform: rotate(-45deg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+}
+.cinta-esquina--der { left: auto; right: -1.5rem; transform: rotate(45deg); }
+
+/* Banda de papel rasgado (sección que es otra hoja pegada) */
+.banda-papel { position: relative; background: var(--superficie); }
+.banda-papel::before, .banda-papel::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 13px;
+  background: var(--superficie);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H90 L86 6 L80 3 L74 9 L67 4 L60 11 L53 5 L46 12 L39 5 L32 9 L25 3 L18 8 L11 4 L5 10 Z' fill='black'/%3E%3C/svg%3E") repeat-x top / 90px 14px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H90 L86 6 L80 3 L74 9 L67 4 L60 11 L53 5 L46 12 L39 5 L32 9 L25 3 L18 8 L11 4 L5 10 Z' fill='black'/%3E%3C/svg%3E") repeat-x top / 90px 14px;
+  pointer-events: none;
+}
+.banda-papel::before { top: -12px; transform: scaleY(-1); }
+.banda-papel::after { bottom: -12px; }
+
+/* Hoja de papel cuadriculado pegada detrás del collage (decoración, aria-hidden).
+   (.halftone queda como alias de compatibilidad — ya no usamos puntos) */
+.halftone,
+.papel-cuadriculado {
+  background-color: color-mix(in srgb, var(--superficie) 60%, transparent);
+  background-image:
+    linear-gradient(var(--cuadricula) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px);
+  background-size: 17px 17px;
+  transform: rotate(var(--rot, -1deg));
+  box-shadow: var(--sombra-tarjeta);
+  pointer-events: none;
+}
+
+/* Polaroid: foto con marco de cartulina y pie escrito */
+.polaroid {
+  display: inline-block;
+  background: var(--blanco-recorte);
+  padding: 0.55rem 0.55rem 0;
+  border-radius: 2px;
+  box-shadow: var(--sombra-recorte);
+  transform: rotate(var(--rot, -2deg));
+}
+.polaroid img { width: 100%; border-radius: 1px; }
+.polaroid-pie {
+  display: block;
+  font-family: var(--fuente-etiqueta);
+  font-weight: 600;
+  font-size: var(--texto-etiqueta);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tinta-cartulina); /* la cartulina es clara en ambos modos */
+  padding: 0.55rem 0.2rem 0.65rem;
+  text-align: center;
+}
+
+/* Nota adhesiva pegada con cinta */
+.nota {
+  position: relative;
+  background: var(--papel-nota);
+  color: var(--tinta-nota);
+  padding: var(--esp-5) var(--esp-4) var(--esp-4);
+  border-radius: 2px;
+  transform: rotate(var(--rot, -1.5deg));
+  box-shadow: var(--sombra-recorte);
+}
+.nota::before {
+  content: "";
+  position: absolute; top: -0.75rem; left: 50%; margin-left: -2.6rem;
+  width: 5.2rem; height: 1.4rem;
+  background-color: var(--cinta);
+  background-image: repeating-linear-gradient(115deg, transparent 0 6px, rgba(255, 255, 255, 0.16) 6px 7px);
+  clip-path: polygon(2% 0, 98% 4%, 100% 86%, 97% 100%, 3% 96%, 0 14%);
+  transform: rotate(1.6deg);
+}
+.nota .etiqueta { color: var(--tinta-nota); opacity: 0.75; }
+
+/* Corazón que se vuelve sticker de vinilo al guardarse en "tu álbum" */
+.boton-corazon {
+  position: absolute; top: 0.55rem; right: 0.55rem; z-index: 4;
+  width: 2.1rem; height: 2.1rem; border-radius: var(--radio-pastilla);
+  display: grid; place-items: center;
+  background: color-mix(in srgb, var(--superficie) 85%, transparent);
+  border: 1px solid var(--linea);
+  color: var(--tinta-2);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  transition: color var(--transicion), border-color var(--transicion), background var(--transicion);
+}
+.boton-corazon svg { width: 1.05rem; height: 1.05rem; }
+.boton-corazon:hover { color: var(--oxido-texto); border-color: var(--oxido); }
+.boton-corazon.pegado {
+  background: var(--oxido); border-color: transparent; color: #fff;
+  transform: rotate(8deg);
+  box-shadow: 0 0 0 3px var(--blanco-recorte), var(--sombra-sticker);
+  animation: pegar-sticker 320ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.boton-corazon.pegado svg path { fill: currentColor; }
+@keyframes pegar-sticker {
+  0% { transform: scale(1.6) rotate(-8deg); }
+  100% { transform: scale(1) rotate(8deg); }
+}
+/* Variante para el botón redondo del detalle de producto */
+.boton-icono.pegado {
+  background: var(--oxido); border-color: transparent; color: #fff;
+  transform: rotate(8deg);
+  box-shadow: 0 0 0 3px var(--blanco-recorte), var(--sombra-sticker);
+  animation: pegar-sticker 320ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.boton-icono.pegado svg path { fill: currentColor; }
+
+/* Tostada: confirmación como papelito que aparece abajo */
+.tostada {
+  position: fixed; left: 50%; bottom: 1.3rem; z-index: 120;
+  transform: translateX(-50%) rotate(-1deg);
+  background: var(--papel-nota); color: var(--tinta-nota);
+  padding: 0.6rem 1.1rem; border-radius: 2px;
+  box-shadow: var(--sombra-flotante);
+  font-family: var(--fuente-etiqueta); font-weight: 600;
+  font-size: var(--texto-etiqueta); text-transform: uppercase; letter-spacing: 0.06em;
+  opacity: 0; pointer-events: none;
+  transition: opacity 250ms ease;
+}
+.tostada.visible { opacity: 1; }
+@media (max-width: 899px) { .tostada { bottom: 6rem; } }
+
+/* Sello de goma (dimensionar y colorear por contexto) */
+.sello-goma { width: 7rem; height: auto; color: var(--verde-texto); transform: rotate(-12deg); opacity: 0.92; }
+.sello-goma--tinta { color: var(--tinta-2); }
+.sello-goma--oxido { color: var(--oxido-texto); }
+.sello-goma--pendiente { opacity: 0.32; }
+
+/* ---------- 15b. Mercería y recortes (piezas v3) ----------
+   Del moodboard: broches, chinches, clips, botones, lacre, letras de
+   revista, garabatos, estampillas y cintas nuevas. Decoración SIEMPRE
+   con aria-hidden="true". Dosis: 1–2 piezas de mercería por vista. */
+
+/* Broche metálico (binder clip) — sujeta polaroids, notas y tarjetas.
+   Va absoluto arriba del elemento, apenas rotado. */
+.broche {
+  position: absolute; top: -1.35rem; left: 50%; z-index: 4;
+  width: 2.9rem; height: 2.15rem;
+  background: var(--tinta);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath d='M23 11 C22 5 27 4.5 26.5 10' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M37 11 C38 5 33 4.5 33.5 10' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3Crect x='5' y='10' width='50' height='7' rx='3'/%3E%3Cpath d='M8 17 h44 l-11 14.5 a3 3 0 0 1 -2.8 1.9 H21.8 a3 3 0 0 1 -2.8 -1.9 Z'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath d='M23 11 C22 5 27 4.5 26.5 10' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M37 11 C38 5 33 4.5 33.5 10' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3Crect x='5' y='10' width='50' height='7' rx='3'/%3E%3Cpath d='M8 17 h44 l-11 14.5 a3 3 0 0 1 -2.8 1.9 H21.8 a3 3 0 0 1 -2.8 -1.9 Z'/%3E%3C/svg%3E") no-repeat center / contain;
+  transform: translateX(-50%) rotate(var(--rot, -2deg));
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.28));
+  pointer-events: none;
+}
+.broche--verde { background: var(--verde); }
+.broche--oxido { background: var(--oxido); }
+
+/* Chinche (push pin) — clava notas y papeles al tablero */
+.chinche {
+  position: absolute; z-index: 4;
+  width: 1.05rem; height: 1.05rem; border-radius: 50%;
+  background: var(--oxido);
+  box-shadow:
+    inset 1.5px 2px 2px rgba(255, 255, 255, 0.32),
+    inset -1.5px -2.5px 3px rgba(0, 0, 0, 0.28),
+    1px 2.5px 3px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+.chinche::after {
+  content: ""; position: absolute; top: 92%; left: 54%;
+  width: 1.5px; height: 0.5rem;
+  background: var(--tinta-3);
+  transform: rotate(9deg); transform-origin: top;
+}
+.chinche--verde { background: var(--verde); }
+.chinche--tinta { background: var(--tinta); }
+
+/* Clip de papel — sujeta tickets y papelitos por una esquina */
+.clip-papel {
+  position: absolute; top: -0.7rem; z-index: 4;
+  width: 1.05rem; height: 2.3rem;
+  background: var(--tinta-2);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 46'%3E%3Cpath d='M8 13 v21 a6.5 6.5 0 0 0 13 0 V9 a5 5 0 0 0 -10 0 v24 a2.6 2.6 0 0 0 5.2 0 V13' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 46'%3E%3Cpath d='M8 13 v21 a6.5 6.5 0 0 0 13 0 V9 a5 5 0 0 0 -10 0 v24 a2.6 2.6 0 0 0 5.2 0 V13' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain;
+  transform: rotate(var(--rot, 8deg));
+  filter: drop-shadow(0.5px 1px 1px rgba(0, 0, 0, 0.25));
+  pointer-events: none;
+}
+.clip-papel--verde { background: var(--verde); }
+.clip-papel--oxido { background: var(--oxido); }
+
+/* Botón de costura (logros, adornos de tarjeta) */
+.boton-costura {
+  display: inline-block; position: relative;
+  width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  background: var(--verde);
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.14),
+    inset 1px 2px 2px rgba(255, 255, 255, 0.25),
+    1px 2px 3px rgba(0, 0, 0, 0.25);
+}
+.boton-costura::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background-image:
+    radial-gradient(circle 1.5px at 37% 40%, rgba(0, 0, 0, 0.42) 98%, transparent),
+    radial-gradient(circle 1.5px at 63% 40%, rgba(0, 0, 0, 0.42) 98%, transparent),
+    radial-gradient(circle 1.5px at 37% 64%, rgba(0, 0, 0, 0.42) 98%, transparent),
+    radial-gradient(circle 1.5px at 63% 64%, rgba(0, 0, 0, 0.42) 98%, transparent);
+}
+.boton-costura--oxido { background: var(--oxido); }
+.boton-costura--crema { background: var(--blanco-recorte); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.1), 1px 2px 3px rgba(0, 0, 0, 0.22); }
+
+/* Moño de tela vichy (SVG inline — ver snippet en la guía). Acá solo tamaño/color. */
+.mono-vichy { width: 4.4rem; height: auto; color: var(--oxido-texto); filter: drop-shadow(1px 2px 2.5px rgba(0, 0, 0, 0.22)); transform: rotate(var(--rot, -3deg)); }
+.mono-vichy--verde { color: var(--verde-texto); }
+.mono-vichy--chico { width: 3rem; }
+
+/* Sello de lacre — hito ceremonial: "trato hecho", verificación.
+   Usar poquísimo: es la pieza más solemne del álbum. */
+.sello-lacre {
+  display: inline-grid; place-items: center; position: relative;
+  width: 3.4rem; height: 3.4rem;
+  background: var(--verde);
+  border-radius: 43% 57% 52% 48% / 55% 44% 56% 45%;
+  box-shadow:
+    inset 2px 3px 4px rgba(255, 255, 255, 0.22),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.3),
+    1px 3px 6px rgba(0, 0, 0, 0.28);
+  transform: rotate(var(--rot, -6deg));
+}
+.sello-lacre::before {
+  content: ""; position: absolute; z-index: -1;
+  width: 117%; height: 111%;
+  background: inherit;
+  border-radius: 60% 40% 45% 55% / 42% 58% 43% 57%;
+  transform: rotate(27deg) translate(-2%, 2%);
+  box-shadow: inset -2px -3px 4px rgba(0, 0, 0, 0.2);
+}
+.sello-lacre::after {
+  content: ""; width: 56%; height: 56%;
+  background: rgba(0, 0, 0, 0.32);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 13 4 4 L19 7' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 13 4 4 L19 7' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+.sello-lacre--oxido { background: var(--oxido); }
+.sello-lacre--tinta { background: var(--tinta); }
+.sello-lacre--tinta::after { background: rgba(255, 255, 255, 0.3); }
+.sello-lacre--grande { width: 4.4rem; height: 4.4rem; }
+
+/* Palabra recortada de revista (ransom) — máx. UNA por pantalla,
+   para la palabra que más importa. Uso:
+   <span class="recorte-palabra" role="text" aria-label="gratis">
+     <b aria-hidden="true">g</b><b aria-hidden="true">r</b>…</span> */
+.recorte-palabra { display: inline-flex; align-items: baseline; gap: 0.13em; transform: rotate(-0.8deg); }
+.recorte-palabra b {
+  display: inline-block;
+  font-family: var(--fuente-display); font-weight: 900; line-height: 1;
+  text-transform: lowercase;
+  background: var(--blanco-recorte); color: var(--tinta-cartulina);
+  padding: 0.16em 0.24em 0.12em;
+  border-radius: 2px;
+  box-shadow: 1px 2px 4px rgba(34, 37, 30, 0.22);
+}
+.recorte-palabra b:nth-child(3n)    { background: var(--verde-tinte); color: var(--verde-profundo); }
+.recorte-palabra b:nth-child(4n+1)  { transform: rotate(-2.5deg); }
+.recorte-palabra b:nth-child(4n+2)  { transform: rotate(1.8deg) translateY(-0.05em); background: var(--tinta); color: var(--papel); }
+.recorte-palabra b:nth-child(4n+3)  { transform: rotate(-1.2deg) translateY(0.06em); font-family: var(--fuente-etiqueta); text-transform: uppercase; font-size: 0.9em; padding-inline: 0.3em; }
+.recorte-palabra b:nth-child(4n+4)  { transform: rotate(2.6deg); font-family: var(--fuente-serif); font-style: italic; font-weight: 400; font-size: 1.05em; }
+
+/* Garabatos de marcador (mask + currentColor). Color por defecto: óxido. */
+.garabato { display: inline-block; background: currentColor; color: var(--oxido-texto); pointer-events: none; }
+.garabato--tinta { color: var(--tinta-2); }
+.garabato--verde { color: var(--verde-texto); }
+.garabato--flecha {
+  width: 4rem; height: 2.5rem;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40'%3E%3Cpath d='M4 35 C20 32 36 26 53 13' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M41 10 l13 -3 -3.5 13' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40'%3E%3Cpath d='M4 35 C20 32 36 26 53 13' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M41 10 l13 -3 -3.5 13' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+.garabato--espiral {
+  width: 2.2rem; height: 2.2rem;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 19 c2.4 -2.6 6.4 -0.4 5.2 2.6 c-1.6 4 -8 3.6 -8.8 -1 c-1.1 -6 5.6 -9.4 10 -6.2 c5.4 3.8 4.2 12.4 -3 14.4 c-8.4 2.3 -14.4 -5.4 -12 -12.6' fill='none' stroke='black' stroke-width='2.7' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 19 c2.4 -2.6 6.4 -0.4 5.2 2.6 c-1.6 4 -8 3.6 -8.8 -1 c-1.1 -6 5.6 -9.4 10 -6.2 c5.4 3.8 4.2 12.4 -3 14.4 c-8.4 2.3 -14.4 -5.4 -12 -12.6' fill='none' stroke='black' stroke-width='2.7' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+.garabato--estallido {
+  width: 1.9rem; height: 1.9rem;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M18 3 v7'/%3E%3Cpath d='M18 26 v7'/%3E%3Cpath d='M3 18 h7'/%3E%3Cpath d='M26 18 h7'/%3E%3Cpath d='M7.5 7.5 l5 5'/%3E%3Cpath d='M23.5 23.5 l5 5'/%3E%3Cpath d='M28.5 7.5 l-5 5'/%3E%3Cpath d='M12.5 23.5 l-5 5'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M18 3 v7'/%3E%3Cpath d='M18 26 v7'/%3E%3Cpath d='M3 18 h7'/%3E%3Cpath d='M26 18 h7'/%3E%3Cpath d='M7.5 7.5 l5 5'/%3E%3Cpath d='M23.5 23.5 l5 5'/%3E%3Cpath d='M28.5 7.5 l-5 5'/%3E%3Cpath d='M12.5 23.5 l-5 5'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* Precio viejo tachado a mano (reemplaza el line-through en momentos editoriales) */
+.tachado-garabato { position: relative; display: inline-block; }
+.tachado-garabato::after {
+  content: ""; position: absolute; inset: -18% -8%;
+  background: var(--oxido-texto);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 26' preserveAspectRatio='none'%3E%3Cpath d='M3 17 C22 9 58 7 77 11' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M5 21 C28 17 55 19 75 7' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 26' preserveAspectRatio='none'%3E%3Cpath d='M3 17 C22 9 58 7 77 11' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M5 21 C28 17 55 19 75 7' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  pointer-events: none;
+}
+
+/* Estampilla postal — marco dentado para avatares o fotos chicas.
+   El papel perforado vive en el ::before; la imagen va adentro. */
+.estampilla { position: relative; display: inline-block; padding: 7px; transform: rotate(var(--rot, -2deg)); }
+.estampilla::before {
+  content: ""; position: absolute; inset: 0;
+  background: var(--blanco-recorte);
+  -webkit-mask: radial-gradient(circle 3.5px at 6.5px 6.5px, transparent 3.4px, #000 3.6px);
+  -webkit-mask-size: 13px 13px;
+  -webkit-mask-position: -6.5px -6.5px;
+  mask: radial-gradient(circle 3.5px at 6.5px 6.5px, transparent 3.4px, #000 3.6px);
+  mask-size: 13px 13px;
+  mask-position: -6.5px -6.5px;
+  filter: drop-shadow(1px 2px 4px rgba(0, 0, 0, 0.25));
+}
+.estampilla img { position: relative; display: block; object-fit: cover; }
+.estampilla--avatar img { width: 3.3rem; height: 3.9rem; }
+
+/* Ticket de entrada — destacados, boosts, hitos. Cartulina clara en ambos modos. */
+.ticket {
+  position: relative; display: inline-flex; align-items: stretch;
+  font-family: var(--fuente-etiqueta); font-size: var(--texto-etiqueta);
+  text-transform: uppercase; letter-spacing: 0.07em;
+  background: var(--blanco-recorte); color: var(--tinta-cartulina);
+  border: 1.5px solid color-mix(in srgb, var(--tinta-cartulina) 55%, transparent);
+  border-radius: 4px;
+  box-shadow: var(--sombra-sticker);
+  transform: rotate(var(--rot, -2deg));
+}
+.ticket b { font-weight: 700; display: flex; align-items: center; gap: 0.4rem; padding: 0.42rem 0.85rem; }
+.ticket i {
+  font-style: normal; font-weight: 600; display: flex; align-items: center;
+  padding: 0.42rem 0.7rem; position: relative;
+  border-left: 2px dashed color-mix(in srgb, var(--tinta-cartulina) 50%, transparent);
+}
+.ticket i::before, .ticket i::after {
+  content: ""; position: absolute; left: -5.5px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--papel);
+}
+.ticket i::before { top: -6.5px; }
+.ticket i::after { bottom: -6.5px; }
+.ticket--verde { background: var(--verde); color: #fff; border-color: transparent; }
+.ticket--verde i { border-left-color: rgba(255, 255, 255, 0.55); }
+
+/* Cintas nuevas: vichy (tela cuadrillé) y gaffer negra */
+.cinta--vichy {
+  background-color: color-mix(in srgb, var(--oxido) 18%, transparent);
+  background-image:
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--oxido) 26%, transparent) 0 5px, transparent 5px 10px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--oxido) 26%, transparent) 0 5px, transparent 5px 10px);
+}
+.cinta--vichy-verde {
+  background-color: color-mix(in srgb, var(--verde) 16%, transparent);
+  background-image:
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--verde) 24%, transparent) 0 5px, transparent 5px 10px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--verde) 24%, transparent) 0 5px, transparent 5px 10px);
+}
+.cinta--negra {
+  width: 7rem; height: 1.9rem;
+  background-color: var(--cinta-negra);
+  background-image: repeating-linear-gradient(115deg, transparent 0 9px, rgba(255, 255, 255, 0.05) 9px 10px);
+  box-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.35), inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- 15c. Piezas v3 — tanda 2 ---------- */
+
+/* Esquineros de álbum: triangulitos que montan las fotos por las puntas.
+   Usar de a 2 (diagonal) o 4. El padre necesita position:relative. */
+.esquinero {
+  position: absolute; z-index: 4;
+  width: 1.15rem; height: 1.15rem;
+  background: var(--blanco-recorte);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  filter: drop-shadow(1px 1px 1.5px rgba(0, 0, 0, 0.22));
+  pointer-events: none;
+}
+.esquinero--tl { top: -3px; left: -3px; }
+.esquinero--tr { top: -3px; right: -3px; transform: rotate(90deg); }
+.esquinero--br { bottom: -3px; right: -3px; transform: rotate(180deg); }
+.esquinero--bl { bottom: -3px; left: -3px; transform: rotate(270deg); }
+.esquinero--tinta { background: var(--tinta); }
+
+/* Etiqueta colgante de cartón (precio de feria que cuelga de un hilo) */
+.colgante {
+  position: relative; display: inline-block;
+  font-family: var(--fuente-etiqueta); font-weight: 700;
+  font-size: 1.15rem; letter-spacing: 0.02em; white-space: nowrap;
+  background: var(--blanco-recorte); color: var(--tinta-cartulina);
+  padding: 0.45rem 0.9rem 0.42rem 1.6rem;
+  clip-path: polygon(0 50%, 11% 6%, 100% 0, 100% 100%, 11% 94%);
+  box-shadow: var(--sombra-sticker);
+  transform: rotate(var(--rot, -4deg));
+}
+.colgante::before {
+  content: ""; position: absolute; left: 0.62rem; top: 50%;
+  width: 0.5rem; height: 0.5rem; margin-top: -0.25rem;
+  border-radius: 50%;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.28);
+}
+.colgante::after {
+  content: ""; position: absolute; left: -2rem; top: -1.4rem;
+  width: 2.6rem; height: 2rem;
+  background: var(--tinta-3);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cpath d='M36 28 C18 26 6 18 10 9 C13 3 22 4 21 10 C20 15 12 14 12 9' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cpath d='M36 28 C18 26 6 18 10 9 C13 3 22 4 21 10 C20 15 12 14 12 9' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain;
+  pointer-events: none;
+}
+.colgante--grande { font-size: 1.6rem; }
+
+/* Tira de película: fila de fotos con perforaciones (galerías, "lo nuevo") */
+.tira-pelicula {
+  position: relative; display: inline-flex; gap: 0.55rem;
+  background: var(--pelicula);
+  padding: 1.2rem 0.65rem;
+  border-radius: 2px;
+  box-shadow: var(--sombra-recorte);
+  transform: rotate(var(--rot, -1.5deg));
+}
+.tira-pelicula::before, .tira-pelicula::after {
+  content: ""; position: absolute; left: 0.5rem; right: 0.5rem; height: 0.48rem;
+  background: repeating-linear-gradient(90deg, var(--papel) 0 0.5rem, transparent 0.5rem 1.05rem);
+  pointer-events: none;
+}
+.tira-pelicula::before { top: 0.34rem; }
+.tira-pelicula::after { bottom: 0.34rem; }
+.tira-pelicula img { height: 6.2rem; width: 5rem; object-fit: cover; border-radius: 1px; }
+
+/* Matasellos (SVG inline, ver guía). Combina con .estampilla. */
+.matasellos { width: 5.2rem; height: auto; color: var(--tinta-2); opacity: 0.8; transform: rotate(var(--rot, 8deg)); pointer-events: none; }
+.matasellos--oxido { color: var(--oxido-texto); }
+
+/* Frase recortada y pegada (testimonios, microcopy editorial) */
+.frase-pegada {
+  position: relative; display: inline-block;
+  max-width: 24rem;
+  background: var(--blanco-recorte); color: var(--tinta-cartulina);
+  font-family: var(--fuente-serif);
+  font-size: 1.08rem; line-height: 1.45;
+  padding: 0.85rem 1.1rem 0.9rem;
+  clip-path: polygon(0.8% 6%, 4% 0.5%, 30% 2.5%, 55% 0, 78% 3%, 99% 1%, 100% 30%, 98.6% 62%, 100% 94%, 96% 100%, 70% 97.5%, 45% 100%, 18% 97%, 1.5% 99%, 0 70%, 1.2% 34%);
+  box-shadow: var(--sombra-recorte);
+  transform: rotate(var(--rot, -1.2deg));
+}
+.frase-pegada::before {
+  content: "";
+  position: absolute; top: -0.7rem; left: 50%; margin-left: -2.1rem;
+  width: 4.2rem; height: 1.3rem;
+  background-color: var(--cinta);
+  background-image: repeating-linear-gradient(115deg, transparent 0 6px, rgba(255, 255, 255, 0.16) 6px 7px);
+  clip-path: polygon(2% 0, 98% 4%, 100% 86%, 97% 100%, 3% 96%, 0 14%);
+  transform: rotate(-2deg);
+}
+.frase-pegada b { font-weight: 400; color: var(--verde-profundo); }
+.frase-pegada .firma {
+  display: block; margin-top: 0.4rem;
+  font-family: var(--fuente-etiqueta); font-style: normal; font-weight: 600;
+  font-size: var(--texto-etiqueta); text-transform: uppercase; letter-spacing: 0.07em;
+  color: var(--tinta-cartulina); opacity: 0.75;
+}
+
+/* Sobre de carta (vacíos de mensajes, invitaciones). Combina con .sello-lacre. */
+.sobre {
+  position: relative; display: inline-block;
+  width: 13rem; aspect-ratio: 13 / 8.6;
+  background: var(--blanco-recorte);
+  border-radius: 3px;
+  box-shadow: var(--sombra-recorte);
+  transform: rotate(var(--rot, -2.5deg));
+}
+.sobre::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 56%;
+  background: color-mix(in srgb, var(--blanco-recorte) 88%, var(--tinta) 12%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-radius: 3px 3px 0 0;
+}
+.sobre .sello-lacre { position: absolute; left: 50%; top: 42%; margin-left: -1.1rem; width: 2.2rem; height: 2.2rem; }
+
+/* Pila de papeles: hojas sueltas detrás de cualquier pieza (densidad collage) */
+.pila { position: relative; }
+.pila::before, .pila::after {
+  content: ""; position: absolute; z-index: -1;
+  border-radius: 2px;
+  box-shadow: var(--sombra-tarjeta);
+  pointer-events: none;
+}
+.pila::before { inset: 3% -3% -4% 4%; background: var(--blanco-recorte); transform: rotate(2.4deg); }
+.pila::after { inset: -3% 4% 5% -3%; background: var(--superficie-2); transform: rotate(-2deg); }
+
+/* Producto recortado sin fondo, pegado como sticker die-cut
+   (PNG con alfa en assets/recortes/) */
+.recorte-producto {
+  display: inline-block;
+  filter:
+    drop-shadow(2.5px 0 0 var(--blanco-recorte))
+    drop-shadow(-2.5px 0 0 var(--blanco-recorte))
+    drop-shadow(0 2.5px 0 var(--blanco-recorte))
+    drop-shadow(0 -2.5px 0 var(--blanco-recorte))
+    drop-shadow(2px 5px 7px rgba(34, 37, 30, 0.32));
+  transform: rotate(var(--rot, -3deg));
+}
+
+/* ---------- 15d. Piezas v3 — tanda 3 (texturas, rasgados, jardín) ---------- */
+
+/* Fibras de papel: textura extra para superficies puntuales (heros, bandas).
+   Es más marcada que el grano global del body. El padre necesita position. */
+.papel-fibras { position: relative; }
+.papel-fibras::after {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  pointer-events: none; opacity: 0.05; border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06 0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+
+/* Papel kraft (papel madera) */
+.papel-kraft { background: var(--kraft); color: var(--tinta-kraft); }
+.papel-kraft .etiqueta, .papel-kraft .polaroid-pie { color: var(--tinta-kraft); }
+
+/* Trozo de papel rasgado por los cuatro bordes (contenedor genérico) */
+.trozo-papel {
+  position: relative; display: inline-block;
+  background: var(--blanco-recorte); color: var(--tinta-cartulina);
+  padding: 0.9rem 1.15rem;
+  clip-path: polygon(2% 3%, 12% 0.5%, 32% 3.5%, 51% 0.8%, 70% 3%, 88% 0.6%, 99% 4%, 98% 22%, 100% 45%, 98.4% 68%, 99.6% 88%, 96% 99%, 78% 96.8%, 58% 99.5%, 38% 96.5%, 17% 99%, 3% 97%, 0.6% 78%, 2% 52%, 0.4% 28%);
+  box-shadow: var(--sombra-recorte);
+  transform: rotate(var(--rot, -1deg));
+}
+.trozo-papel--kraft { background: var(--kraft); color: var(--tinta-kraft); }
+.trozo-papel--crema { background: var(--superficie); color: var(--tinta); }
+
+/* Borde rasgado de un solo lado, aplicable a cualquier bloque */
+.rasgado-abajo {
+  -webkit-mask:
+    linear-gradient(#000, #000) 0 0 / 100% calc(100% - 11px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H90 L86 6 L80 3 L74 9 L67 4 L60 11 L53 5 L46 12 L39 5 L32 9 L25 3 L18 8 L11 4 L5 10 Z' fill='black'/%3E%3C/svg%3E") left bottom / 90px 12px repeat-x;
+  mask:
+    linear-gradient(#000, #000) 0 0 / 100% calc(100% - 11px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H90 L86 6 L80 3 L74 9 L67 4 L60 11 L53 5 L46 12 L39 5 L32 9 L25 3 L18 8 L11 4 L5 10 Z' fill='black'/%3E%3C/svg%3E") left bottom / 90px 12px repeat-x;
+}
+.rasgado-arriba {
+  -webkit-mask:
+    linear-gradient(#000, #000) 0 11px / 100% calc(100% - 11px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 14' preserveAspectRatio='none'%3E%3Cpath d='M0 14 H90 L86 8 L80 11 L74 5 L67 10 L60 3 L53 9 L46 2 L39 9 L32 5 L25 11 L18 6 L11 10 L5 4 Z' fill='black'/%3E%3C/svg%3E") left top / 90px 12px repeat-x;
+  mask:
+    linear-gradient(#000, #000) 0 11px / 100% calc(100% - 11px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 14' preserveAspectRatio='none'%3E%3Cpath d='M0 14 H90 L86 8 L80 11 L74 5 L67 10 L60 3 L53 9 L46 2 L39 9 L32 5 L25 11 L18 6 L11 10 L5 4 Z' fill='black'/%3E%3C/svg%3E") left top / 90px 12px repeat-x;
+}
+
+/* Hoja de cuaderno: renglones, margen y perforaciones */
+.hoja-cuaderno {
+  position: relative;
+  background-color: var(--blanco-recorte);
+  color: var(--tinta-cartulina);
+  background-image:
+    radial-gradient(circle 4.5px at 1.05rem 1.1rem, var(--papel) 4.3px, transparent 4.7px),
+    linear-gradient(90deg, transparent 0 2.1rem, color-mix(in srgb, var(--oxido) 38%, transparent) 2.1rem calc(2.1rem + 1.5px), transparent calc(2.1rem + 1.5px)),
+    repeating-linear-gradient(180deg, transparent 0 1.65rem, var(--cuadricula) 1.65rem calc(1.65rem + 1px));
+  background-size: 100% 2.2rem, 100% 100%, 100% 100%;
+  background-repeat: repeat-y, no-repeat, no-repeat;
+  padding: 1.1rem 1.2rem 1.2rem 3rem;
+  border-radius: 2px;
+  box-shadow: var(--sombra-recorte);
+  transform: rotate(var(--rot, -1deg));
+  line-height: 1.65rem;
+}
+
+/* Flores prensadas y hojitas (línea botánica, mask + currentColor) */
+.flor { display: inline-block; background: currentColor; color: var(--verde-texto); opacity: 0.85; pointer-events: none; transform: rotate(var(--rot, 0deg)); }
+.flor--tinta { color: var(--tinta-2); }
+.flor--oxido { color: var(--oxido-texto); }
+.flor--margarita {
+  width: 3.2rem; height: 3.2rem;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='30' cy='30' r='5.5'/%3E%3Cpath d='M30 22 C25 10 35 10 30 22 Z'/%3E%3Cpath d='M30 38 C25 50 35 50 30 38 Z'/%3E%3Cpath d='M22 30 C10 25 10 35 22 30 Z'/%3E%3Cpath d='M38 30 C50 25 50 35 38 30 Z'/%3E%3Cpath d='M24.3 24.3 C15 15.5 21.5 11.5 24.3 24.3 Z'/%3E%3Cpath d='M35.7 35.7 C45 44.5 38.5 48.5 35.7 35.7 Z'/%3E%3Cpath d='M35.7 24.3 C44.5 15 48.5 21.5 35.7 24.3 Z'/%3E%3Cpath d='M24.3 35.7 C15.5 45 11.5 38.5 24.3 35.7 Z'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='30' cy='30' r='5.5'/%3E%3Cpath d='M30 22 C25 10 35 10 30 22 Z'/%3E%3Cpath d='M30 38 C25 50 35 50 30 38 Z'/%3E%3Cpath d='M22 30 C10 25 10 35 22 30 Z'/%3E%3Cpath d='M38 30 C50 25 50 35 38 30 Z'/%3E%3Cpath d='M24.3 24.3 C15 15.5 21.5 11.5 24.3 24.3 Z'/%3E%3Cpath d='M35.7 35.7 C45 44.5 38.5 48.5 35.7 35.7 Z'/%3E%3Cpath d='M35.7 24.3 C44.5 15 48.5 21.5 35.7 24.3 Z'/%3E%3Cpath d='M24.3 35.7 C15.5 45 11.5 38.5 24.3 35.7 Z'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+}
+.flor--ramita {
+  width: 2.4rem; height: 4.4rem;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 70'%3E%3Cg fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M20 66 C20 46 18 26 22 6'/%3E%3Cpath d='M20 52 C11 48 7 40 9.5 33 C16 37 19 44 20 52 Z'/%3E%3Cpath d='M21 40 C30 36 34 28 31.5 21 C25 25 22 32 21 40 Z'/%3E%3Cpath d='M20 28 C12 24 8.5 17 11 10.5 C17 14.5 19 20 20 28 Z'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 70'%3E%3Cg fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M20 66 C20 46 18 26 22 6'/%3E%3Cpath d='M20 52 C11 48 7 40 9.5 33 C16 37 19 44 20 52 Z'/%3E%3Cpath d='M21 40 C30 36 34 28 31.5 21 C25 25 22 32 21 40 Z'/%3E%3Cpath d='M20 28 C12 24 8.5 17 11 10.5 C17 14.5 19 20 20 28 Z'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+}
+.flor--hojita {
+  width: 1.9rem; height: 2.6rem;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 56'%3E%3Cg fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M20 4 C34 16 36 34 20 52 C4 34 6 16 20 4 Z'/%3E%3Cpath d='M20 10 V48'/%3E%3Cpath d='M20 20 C15 22 12 26 11 30'/%3E%3Cpath d='M20 20 C25 22 28 26 29 30'/%3E%3Cpath d='M20 32 C15 34 13 37 12 40'/%3E%3Cpath d='M20 32 C25 34 27 37 28 40'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 56'%3E%3Cg fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M20 4 C34 16 36 34 20 52 C4 34 6 16 20 4 Z'/%3E%3Cpath d='M20 10 V48'/%3E%3Cpath d='M20 20 C15 22 12 26 11 30'/%3E%3Cpath d='M20 20 C25 22 28 26 29 30'/%3E%3Cpath d='M20 32 C15 34 13 37 12 40'/%3E%3Cpath d='M20 32 C25 34 27 37 28 40'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* Destellos (brillo de 4 puntas). Usar en grupos de 2-3, tamaños mezclados. */
+.destello {
+  display: inline-block; width: 1.3rem; height: 1.3rem;
+  background: currentColor; color: var(--oxido-texto);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5 C12.9 8 16 11.1 22.5 12 C16 12.9 12.9 16 12 22.5 C11.1 16 8 12.9 1.5 12 C8 11.1 11.1 8 12 1.5 Z'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5 C12.9 8 16 11.1 22.5 12 C16 12.9 12.9 16 12 22.5 C11.1 16 8 12.9 1.5 12 C8 11.1 11.1 8 12 1.5 Z'/%3E%3C/svg%3E") no-repeat center / contain;
+  pointer-events: none;
+}
+.destello--chico { width: 0.8rem; height: 0.8rem; }
+.destello--grande { width: 1.9rem; height: 1.9rem; }
+.destello--verde { color: var(--verde-texto); }
+.destello--tinta { color: var(--tinta-2); }
+
+/* Estrellas scrapbook */
+.estrella {
+  display: inline-block; width: 2.2rem; height: 2.2rem;
+  background: currentColor; color: var(--verde);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.8 6.4 19l1.3-6.2L3 8.5l6.3-.7Z'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.8 6.4 19l1.3-6.2L3 8.5l6.3-.7Z'/%3E%3C/svg%3E") no-repeat center / contain;
+  filter:
+    drop-shadow(2px 0 0 var(--blanco-recorte))
+    drop-shadow(-2px 0 0 var(--blanco-recorte))
+    drop-shadow(0 2px 0 var(--blanco-recorte))
+    drop-shadow(0 -2px 0 var(--blanco-recorte))
+    drop-shadow(1px 3px 3px rgba(34, 37, 30, 0.3));
+  transform: rotate(var(--rot, -8deg));
+  pointer-events: none;
+}
+.estrella--oxido { color: var(--oxido); }
+.estrella--tinta { color: var(--tinta); }
+.estrella--chica { width: 1.5rem; height: 1.5rem; }
+.estrella--cosida {
+  filter: none; color: var(--verde-texto);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='m13 2.5 2.9 6.2 6.8.8-5 4.6 1.4 6.7-6.1-3.5-6.1 3.5 1.4-6.7-5-4.6 6.8-.8Z' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round' stroke-dasharray='3 2.6'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='m13 2.5 2.9 6.2 6.8.8-5 4.6 1.4 6.7-6.1-3.5-6.1 3.5 1.4-6.7-5-4.6 6.8-.8Z' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round' stroke-dasharray='3 2.6'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+.estrella--garabato {
+  filter: none; color: var(--oxido-texto);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cg fill='none' stroke='black' stroke-linecap='round'%3E%3Cpath d='m13 2.5 2.9 6.2 6.8.8-5 4.6 1.4 6.7-6.1-3.5-6.1 3.5 1.4-6.7-5-4.6 6.8-.8Z' stroke-width='2'/%3E%3Cpath d='M9 15.5 L16 10 M9.8 17.8 L17 12.2 M11 19.5 L17.5 14.5' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cg fill='none' stroke='black' stroke-linecap='round'%3E%3Cpath d='m13 2.5 2.9 6.2 6.8.8-5 4.6 1.4 6.7-6.1-3.5-6.1 3.5 1.4-6.7-5-4.6 6.8-.8Z' stroke-width='2'/%3E%3Cpath d='M9 15.5 L16 10 M9.8 17.8 L17 12.2 M11 19.5 L17.5 14.5' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+}
