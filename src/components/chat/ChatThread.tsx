@@ -162,9 +162,11 @@ export function ChatThread({
             // El ★ del comprador se lo mostramos al VENDEDOR (quien acepta), no al
             // propio comprador sobre su oferta.
             const viewerIsSeller = meId === offer.sellerId;
-            // Solo se puede actuar si la publi está disponible (no DELETED).
+            // Solo se puede actuar si la publi está disponible (no DELETED) y la
+            // oferta NO venció (48hs). El server ya rechazaba actuar sobre vencidas
+            // (marca EXPIRED + 409); ahora la UI tampoco ofrece los botones.
             const can = (action: "accept" | "reject" | "counter" | "cancel") =>
-              !disabled && actor !== null &&
+              !disabled && !expired && actor !== null &&
               canActOnOffer({ status: offer.status, proposer, actor, action });
             const canAccept = can("accept");
             const canReject = can("reject");
