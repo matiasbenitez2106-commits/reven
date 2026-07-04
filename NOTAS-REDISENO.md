@@ -2,7 +2,7 @@
 
 > Bitácora del rediseño visual (rama `rediseno/scrapbook-v3`). Se actualiza al
 > cierre de cada fase. Fuente de verdad del diseño: `../trato-diseno/`.
-> Última actualización: 2026-07-04 (Fase 7).
+> Última actualización: 2026-07-04 (Fase 8).
 
 ## Estado por fase
 
@@ -16,8 +16,8 @@
 | 5 — Detalle | ✅ Aprobada |
 | 6a — Perfil + publicar | ✅ Aprobada |
 | 6b — Mensajes + pro | ✅ Aprobada (+ fix oferta vencida, commit propio) |
-| 7 — Funcionalidades scrapbook (tu álbum) | ✅ Hecha — esperando review |
-| 8 — QA final | ⏳ |
+| 7 — Funcionalidades scrapbook (tu álbum) | ✅ Aprobada |
+| 8 — QA final | ✅ Hecha — esperando review |
 
 ## Decisiones tomadas
 
@@ -96,14 +96,13 @@
 
 ## Deudas / riesgos abiertos
 
-- **⚠️ Bricolage Grotesque — pendiente de decisión de Matías.** La búsqueda
-  encontró referencias pero NINGUNA es un uso visual en la app:
-  `src/app/layout.tsx` (la carga via next/font — es lo que se daría de baja),
-  `src/app/brand/logo/route.tsx` (el generador de imagen del logo, que carga SU
-  PROPIA copia por CDN — independiente, ya diferido por Matías),
-  `BRAND.md` (doc de marca desactualizado) y `public/brand/trato-logo.svg`
-  (asset del logo VIEJO). Mientras tanto Bricolage sigue cargándose (peso
-  muerto, sin efecto visual).
+- **✅ Bricolage Grotesque — dada de baja (Fase 1, reconfirmado en Fase 8).**
+  `layout.tsx` NO la carga por `next/font` (solo Inter + Instrument + Archivo
+  Narrow) → la app ya no descarga su woff2 (~13 KB/página). Referencias que
+  quedan son del **logo viejo** (pista aparte, diferida): `brand/logo/route.tsx`
+  (baja su propia copia por CDN solo al entrar a `/brand/logo`) y
+  `public/brand/trato-logo.svg` (asset del logo viejo). `BRAND.md` es doc
+  desactualizado. Nada de esto se carga en las páginas normales.
 - **Sincronización con la app iOS (rama `feature/ios-capacitor`):** varios
   componentes se comparten (ListingCard, ChatThread, BottomNav, Badge, Avatar,
   forms…) y mobile tiene COPIAS manuales de `tailwind.config` y `globals.css`
@@ -122,6 +121,58 @@
   (Bricolage + check salvia): actualizar a futuro (ya estaba diferido).
 
 ## Archivos tocados por fase
+
+### Fase 8 (QA final) — decisiones y hallazgos
+- **Emoji 🇦🇷 del footer → fuera** (regla del prototipo: nada de emojis en UI).
+  Reemplazado por una banderita SVG chiquita, rotada, estilo sticker
+  (`aria-hidden`; el texto "Hecho en Argentina" ya lo dice). `Footer.tsx`.
+- **Bricolage: ya estaba dada de baja (Fase 1).** Búsqueda confirmada: NINGÚN
+  componente la carga por `next/font` (`layout.tsx` solo importa Inter +
+  Instrument + Archivo Narrow). El woff2 latino que bajaba (~13 KB/página) ya
+  no se descarga. Las únicas referencias que quedan son del **logo viejo**
+  (otra pista, diferida): `brand/logo/route.tsx` (baja su propia copia por CDN
+  solo si entrás a `/brand/logo`) y `public/brand/trato-logo.svg` (asset del
+  logo viejo). No se tocan acá.
+- **/cuenta migrada (solo visual):** el markup se extrajo a
+  `components/account/AccountView.tsx` (presentación pura, piel scrapbook:
+  header editorial, tokens, tarjetas con hover de sombra). `/cuenta` quedó como
+  orquestador (sesión + queries reales → AccountView); la lógica de cuenta,
+  login y `DeleteAccountButton` NO se tocaron. Nuevo `/dev/cuenta` (guard
+  NODE_ENV + noindex) pinta el MISMO AccountView con datos sintéticos para
+  review sin login. El link a favoritos ahora dice "Tu álbum" (consistente).
+- **Contraste iniciales del Avatar (deuda de Fase 5/6a): SALDADA.** El fallback
+  pasó de `brand-100/brand-700` (piel vieja) a tokens `bg-verde-tinte` +
+  `text-verde-texto` + `font-bold`. Contraste real medido: **5.8:1 claro /
+  6.93:1 oscuro** (AA pide 4.5). `Avatar.tsx` (compartido con iOS).
+- **z-index de la tostada:** subida a 1000 (override en `globals.css`) para
+  quedar por encima del grano de papel (`body::after`, z-999).
+- **Accesibilidad (Lighthouse) — 3 hallazgos, todos arreglados → a11y 100/100
+  en home y buscar:**
+  1. *color-contrast* (oscuro): los números de los chips de categoría en
+     `text-tinta-3` a 12px daban 4.05:1 (el token es "nunca texto chico"). Fix:
+     `dark:text-tinta-2` en los numerados y `opacity-75` (era 60) en el "00"
+     del chip activo. Claro se dejó como estaba (ya pasaba).
+  2. *label-content-name-mismatch*: la tarjeta-invitación tenía un `aria-label`
+     que no incluía su texto visible → se quitó (el nombre sale del texto).
+  3. *select-name* (buscar): los 3 `<select>` de `SearchFilters` tenían
+     `<label>` sin asociar → `htmlFor`/`id` en cada par.
+- **Lighthouse (contra DEV server; prod no compila local por Node 24 +
+  @vercel/og):** home a11y 100 · best-practices 96 · seo 100; buscar a11y 100 ·
+  bp 96 · seo 100. Performance de dev (78/60) NO representa prod (sin minificar).
+  El BP 96 es pre-existente (el manifest PWA busca `icons/192` en dev) — no lo
+  introdujo el rediseño.
+- **Baja de clases/colores viejos: NO es seguro todavía.** `bg-cream`,
+  `bg-surface*`, `dark:*stone*`, `text-ink`, `border-line` siguen en **282 usos
+  / 61 archivos** (páginas fuera del rediseño: admin, ofertas, mis-publicaciones,
+  verificación, auth, legal). Borrar los tokens rompería esas pantallas. Queda
+  como migración aparte (cuando esas páginas entren al rediseño).
+- **Sync con la app iOS: diferido a proyecto propio** (decisión de Matías). Los
+  componentes compartidos que cambiaron en el rediseño (incluidos `SaveButton`
+  con portal y `Avatar` con tokens) hay que replicarlos en `mobile/` cuando se
+  encare esa pasada. Ver deuda abajo.
+- Evidencia: navegador headless (Puppeteer, carpeta descartable, NO en
+  `package.json`) — `/dev/cuenta` y footer en claro/oscuro 1280/375; Lighthouse
+  por API programática con el Chrome de Puppeteer.
 
 ### Fase 7 (tu álbum — favoritos) — decisiones
 - **Corazón real en las grillas:** el `SaveButton` real (variante `icon`) va en

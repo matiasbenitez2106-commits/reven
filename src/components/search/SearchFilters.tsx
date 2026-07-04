@@ -85,8 +85,8 @@ export function SearchFilters({
       </div>
 
       <div>
-        <label className="label">Categoría</label>
-        <select className="input" value={category} onChange={(e) => setCategory(e.target.value)}>
+        <label className="label" htmlFor="f-categoria">Categoría</label>
+        <select id="f-categoria" className="input" value={category} onChange={(e) => setCategory(e.target.value)}>
           <option value="">Todas</option>
           {categories.map((c) => (
             <option key={c.slug} value={c.slug}>
@@ -120,8 +120,8 @@ export function SearchFilters({
       </div>
 
       <div>
-        <label className="label">Condición</label>
-        <select className="input" value={condition} onChange={(e) => setCondition(e.target.value)}>
+        <label className="label" htmlFor="f-condicion">Condición</label>
+        <select id="f-condicion" className="input" value={condition} onChange={(e) => setCondition(e.target.value)}>
           <option value="">Cualquiera</option>
           {Object.entries(CONDITION_LABELS).map(([v, l]) => (
             <option key={v} value={v}>
@@ -132,8 +132,8 @@ export function SearchFilters({
       </div>
 
       <div>
-        <label className="label">Distancia</label>
-        <select className="input" value={distance} onChange={(e) => setDistance(e.target.value)}>
+        <label className="label" htmlFor="f-distancia">Distancia</label>
+        <select id="f-distancia" className="input" value={distance} onChange={(e) => setDistance(e.target.value)}>
           {DISTANCES.map((d) => (
             <option key={d.value} value={d.value}>
               {d.label}

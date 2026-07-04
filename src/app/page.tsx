@@ -237,7 +237,7 @@ export default async function Home() {
             href="/buscar"
             className="inline-flex shrink-0 items-center gap-2 rounded-pastilla bg-tinta px-4 py-2 font-etiqueta text-xs font-semibold uppercase tracking-[0.06em] text-papel"
           >
-            <b className="font-normal opacity-60">00</b>todo
+            <b className="font-normal opacity-75">00</b>todo
           </Link>
           {categories.map((c, i) => (
             <Link
@@ -245,7 +245,9 @@ export default async function Home() {
               href={`/buscar?category=${c.slug}`}
               className="inline-flex shrink-0 items-center gap-2 rounded-pastilla bg-superficie-2 px-4 py-2 font-etiqueta text-xs font-semibold uppercase tracking-[0.06em] text-tinta-2 transition hover:text-tinta"
             >
-              <b className="font-normal text-tinta-3">{String(i + 1).padStart(2, "0")}</b>
+              {/* En oscuro el número sube a tinta-2: tinta-3 a 12px no llega a AA
+                  (el token es "nunca texto chico"); en claro sí pasa, queda tenue. */}
+              <b className="font-normal text-tinta-3 dark:text-tinta-2">{String(i + 1).padStart(2, "0")}</b>
               {c.name}
             </Link>
           ))}
@@ -294,11 +296,9 @@ export default async function Home() {
             ))}
             {/* Pre-lanzamiento: con pocas publicaciones la grilla invita, no queda rala */}
             {recientes.length < 4 && (
-              <Link
-                href="/publicar"
-                className="group relative block"
-                aria-label="Publicá gratis: tu lugar en el álbum"
-              >
+              // Sin aria-label: el nombre accesible sale del texto visible
+              // ("tu lugar en el álbum…") → sin mismatch label-in-name.
+              <Link href="/publicar" className="group relative block">
                 <div className="grid aspect-[4/5] w-full place-items-center rounded-s border-[1.5px] border-dashed border-tinta-3 bg-superficie p-4 text-center transition group-hover:border-verde">
                   <div>
                     <span className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-verde-tinte text-verde-texto transition group-hover:bg-verde group-hover:text-white">

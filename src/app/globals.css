@@ -567,6 +567,12 @@ body::after {
   }
 }
 
+/* La tostada (kit: z-120) tiene que quedar POR ENCIMA del grano de papel
+   (body::after, z-999); si no, el grano le pasa la textura por arriba. La
+   subimos al nivel de los modales (1000) — como va por portal al final del
+   body, queda visible sobre todo lo demás. */
+.tostada { z-index: 1000; }
+
 /* Navbar y barra mobile: papel semitransparente + blur (color-mix no sale de Tailwind). */
 .navbar-papel {
   background: color-mix(in srgb, var(--papel) 88%, transparent);

@@ -30,7 +30,10 @@ export function Avatar({
   return (
     <div
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-full bg-brand-100 dark:bg-brand-800/40 font-semibold text-brand-700 dark:text-brand-300",
+        // Fallback de iniciales en tokens del rediseño (verde-tinte + verde-texto,
+        // el par legible de los chips; auto-flipea en oscuro). font-bold para que
+        // no quede pálido en tamaños grandes (estampilla del detalle/perfil).
+        "flex shrink-0 items-center justify-center rounded-full bg-verde-tinte font-bold text-verde-texto",
         className
       )}
       style={{ width: size, height: size, fontSize: size * 0.4 }}

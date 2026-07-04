@@ -65,7 +65,23 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 flex flex-col gap-2 border-t border-linea pt-4 font-etiqueta text-xs uppercase tracking-[0.06em] text-tinta-2 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} trato · Hecho en Argentina 🇦🇷</p>
+          <p className="flex items-center gap-1.5">
+            <span>© {new Date().getFullYear()} trato · Hecho en Argentina</span>
+            {/* Banderita como sticker scrapbook (decorativa; el texto ya lo dice).
+                El prototipo prohíbe emojis en UI → SVG en vez de 🇦🇷. */}
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="12"
+              viewBox="0 0 24 16"
+              className="-rotate-[4deg] rounded-[2px] shadow-sm"
+            >
+              <rect width="24" height="16" fill="#ffffff" />
+              <rect width="24" height="5.34" fill="#74acdf" />
+              <rect width="24" height="5.34" y="10.66" fill="#74acdf" />
+              <circle cx="12" cy="8" r="1.6" fill="#f6b40e" />
+            </svg>
+          </p>
           <p className="flex gap-4">
             <Link href="/terminos" className="hover:text-tinta">Términos</Link>
             <Link href="/privacidad" className="hover:text-tinta">Privacidad</Link>
