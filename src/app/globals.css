@@ -560,6 +560,11 @@ body::after {
     transform: none !important;
     transition: none;
   }
+  /* Pegar sticker: sin animación, pero el estado (sticker pegado) queda igual */
+  .boton-corazon.pegado,
+  .boton-icono.pegado {
+    animation: none !important;
+  }
 }
 
 /* Navbar y barra mobile: papel semitransparente + blur (color-mix no sale de Tailwind). */

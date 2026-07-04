@@ -1,11 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { Heart } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+// "Tu álbum": guardar un favorito pega un sticker de vinilo sobre la foto
+// (animación pegar-sticker del kit; prefers-reduced-motion la salta) y avisa
+// con la tostada-papelito. Misma API y comportamiento de siempre:
+// - sin sesión → /ingresar (igual que el detalle, no se inventa otro flujo)
+// - un click = UN request a POST /api/favorites (guard anti reentradas)
 export function SaveButton({
   listingId,
   initialFavorited,
@@ -18,14 +24,27 @@ export function SaveButton({
   const router = useRouter();
   const { data: session } = useSession();
   const [fav, setFav] = useState(initialFavorited);
-  const [loading, setLoading] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // La tostada va por portal al <body>: las tarjetas de la grilla tienen
+  // transform (rotaciones scrapbook) y un ancestro con transform atrapa a los
+  // hijos position:fixed. El portal la saca para que flote abajo del viewport.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  // Guard anti doble-click con ref: el estado de React no alcanza (dos clicks en
+  // el mismo tick verían loading=false); el ref corta sincrónicamente.
+  const inFlight = useRef(false);
 
-  async function toggle() {
+  async function toggle(e: React.MouseEvent) {
+    // El corazón vive DENTRO del <Link> de la tarjeta: el click no debe navegar.
+    e.preventDefault();
+    e.stopPropagation();
+    if (inFlight.current) return; // en vuelo: clicks extra = cero requests
     if (!session?.user) {
       router.push(`/ingresar?callbackUrl=/articulos/${listingId}`);
       return;
     }
-    setLoading(true);
+    inFlight.current = true;
     try {
       const res = await fetch("/api/favorites", {
         method: "POST",
@@ -35,39 +54,61 @@ export function SaveButton({
       if (res.ok) {
         const j = await res.json();
         setFav(j.favorited);
+        setToast(j.favorited ? "pegado en tu álbum" : "sacado de tu álbum");
+        if (toastTimer.current) clearTimeout(toastTimer.current);
+        toastTimer.current = setTimeout(() => setToast(null), 1800);
         router.refresh();
       }
     } finally {
-      setLoading(false);
+      inFlight.current = false;
     }
   }
 
+  const label = fav ? "Sacar del álbum" : "Guardar en tu álbum";
+  const tostada = mounted
+    ? createPortal(
+        <span className={cn("tostada", toast && "visible")} role="status">
+          {toast}
+        </span>,
+        document.body
+      )
+    : null;
+
   if (variant === "icon") {
     return (
-      <button
-        onClick={toggle}
-        disabled={loading}
-        aria-label={fav ? "Quitar de favoritos" : "Guardar"}
-        className="flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 dark:bg-stone-900/90 shadow hover:bg-white"
-      >
-        <Heart className={cn("h-4 w-4", fav ? "fill-red-500 text-red-500" : "text-gray-600 dark:text-stone-300")} />
-      </button>
+      <>
+        <button
+          type="button"
+          onClick={toggle}
+          aria-pressed={fav}
+          aria-label={label}
+          title={label}
+          className={cn("boton-corazon", fav && "pegado")}
+        >
+          <Heart aria-hidden="true" />
+        </button>
+        {tostada}
+      </>
     );
   }
 
   return (
-    <button
-      onClick={toggle}
-      disabled={loading}
-      className={cn(
-        "inline-flex h-10 items-center justify-center gap-2 rounded-lg border px-4 text-sm font-medium transition disabled:opacity-50",
-        fav
-          ? "border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400"
-          : "border-line dark:border-stone-700 bg-surface dark:bg-stone-900 text-gray-700 dark:text-stone-200 hover:bg-surface-hover dark:hover:bg-stone-800"
-      )}
-    >
-      <Heart className={cn("h-4 w-4", fav && "fill-current")} />
-      {fav ? "Guardado" : "Guardar"}
-    </button>
+    <>
+      <button
+        type="button"
+        onClick={toggle}
+        aria-pressed={fav}
+        className={cn(
+          "inline-flex h-10 items-center justify-center gap-2 rounded-pastilla border px-5 text-sm font-semibold transition active:scale-[0.97]",
+          fav
+            ? "border-oxido bg-oxido-tinte text-oxido-texto"
+            : "border-linea bg-superficie text-tinta hover:border-tinta"
+        )}
+      >
+        <Heart aria-hidden="true" className={cn("h-4 w-4", fav && "fill-current")} />
+        {fav ? "En tu álbum" : "Guardar en tu álbum"}
+      </button>
+      {tostada}
+    </>
   );
 }

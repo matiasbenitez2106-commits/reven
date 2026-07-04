@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Package, Star } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { getCurrentUser } from "@/lib/auth";
 import { Avatar } from "@/components/ui/Avatar";
 import { Stars } from "@/components/ui/Stars";
 import { Sticker } from "@/components/ui/Sticker";
@@ -86,6 +87,19 @@ export default async function PublicProfilePage({ params }: { params: { id: stri
     take: 24,
   });
 
+  // "Tu álbum": estado real del corazón para quien mira el perfil (si está logueado).
+  const viewer = await getCurrentUser();
+  const favIds = viewer
+    ? new Set(
+        (
+          await prisma.favorite.findMany({
+            where: { userId: viewer.id },
+            select: { listingId: true },
+          })
+        ).map((f) => f.listingId)
+      )
+    : new Set<string>();
+
   const items = listings.map((l) => ({
     id: l.id,
     title: l.title,
@@ -97,6 +111,7 @@ export default async function PublicProfilePage({ params }: { params: { id: stri
     sellerVerified: u.verification === "VERIFIED",
     distanceKm: null,
     featured: l.featuredUntil ? new Date(l.featuredUntil) > now : false,
+    favorited: favIds.has(l.id),
   }));
 
   // ── Pasaporte: TODO derivado de datos reales ──

@@ -3,6 +3,7 @@ import { MapPin, ImageOff, Sparkles, BadgeCheck, Star } from "lucide-react";
 import { formatPrice, formatDistance } from "@/lib/utils";
 import { CONDITION_LABELS } from "@/lib/constants";
 import { Avatar } from "@/components/ui/Avatar";
+import { SaveButton } from "@/components/listings/SaveButton";
 import { Condition, SubscriptionPlan } from "@prisma/client";
 
 export interface ListingCardItem {
@@ -16,6 +17,8 @@ export interface ListingCardItem {
   distanceKm?: number | null;
   sellerVerified?: boolean;
   featured?: boolean;
+  // "Tu álbum": estado inicial del corazón (lo setea cada página con datos reales).
+  favorited?: boolean;
   sellerPro?: SubscriptionPlan | null;
   sellerFirstName?: string;
   sellerLastName?: string | null;
@@ -54,10 +57,12 @@ export function ListingCard({
           </div>
         )}
         {showFeatured && item.featured && (
-          <span className="absolute right-2 top-2 inline-flex -rotate-2 items-center gap-1 rounded-pastilla bg-kraft px-2 py-0.5 font-etiqueta text-[11px] font-bold uppercase tracking-[0.06em] text-kraft-tinta shadow-sticker">
+          <span className="absolute left-2 top-2 inline-flex -rotate-2 items-center gap-1 rounded-pastilla bg-kraft px-2 py-0.5 font-etiqueta text-[11px] font-bold uppercase tracking-[0.06em] text-kraft-tinta shadow-sticker">
             <Sparkles className="h-3.5 w-3.5" /> Destacado
           </span>
         )}
+        {/* "Tu álbum": el corazón pega un sticker de vinilo (persistencia real) */}
+        <SaveButton listingId={item.id} initialFavorited={item.favorited ?? false} variant="icon" />
       </div>
       <div className="px-0.5 pt-3">
         {/* Precio: dato duro → condensada, el elemento más fuerte del pie */}

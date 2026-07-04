@@ -39,9 +39,22 @@ export default async function Home() {
     prisma.category.findMany({ orderBy: { order: "asc" }, select: { slug: true, name: true } }),
   ]);
 
+  // "Tu álbum": estado real del corazón por tarjeta (una query, solo logueado).
+  const favIds = user
+    ? new Set(
+        (
+          await prisma.favorite.findMany({
+            where: { userId: user.id },
+            select: { listingId: true },
+          })
+        ).map((f) => f.listingId)
+      )
+    : new Set<string>();
+  const conAlbum = result.items.map((i) => ({ ...i, favorited: favIds.has(i.id) }));
+
   // Destacados REALES (featuredUntil vigente). La sección solo existe si hay.
-  const destacados = result.items.filter((i) => i.featured).slice(0, 4);
-  const recientes = result.items.filter((i) => !destacados.some((d) => d.id === i.id)).slice(0, 8);
+  const destacados = conAlbum.filter((i) => i.featured).slice(0, 4);
+  const recientes = conAlbum.filter((i) => !destacados.some((d) => d.id === i.id)).slice(0, 8);
   const firstName = user?.name?.split(" ")[0];
   const anio = new Date().getFullYear();
 

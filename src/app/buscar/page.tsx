@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SearchX, ChevronLeft, ChevronRight } from "lucide-react";
 import { prisma } from "@/lib/prisma";
-import { getCurrentDbUser } from "@/lib/auth";
+import { getCurrentDbUser, getCurrentUser } from "@/lib/auth";
 import { searchSchema } from "@/lib/validations";
 import { searchListings } from "@/lib/listings";
 import { ListingCard } from "@/components/listings/ListingCard";
@@ -40,10 +40,24 @@ export default async function BuscarPage({ searchParams }: { searchParams: SP })
     }
   }
 
-  const [result, categories] = await Promise.all([
+  const [result, categories, viewer] = await Promise.all([
     searchListings(params),
     prisma.category.findMany({ orderBy: { order: "asc" }, select: { slug: true, name: true } }),
+    getCurrentUser(),
   ]);
+
+  // "Tu álbum": estado real del corazón por tarjeta (una query, solo logueado).
+  const favIds = viewer
+    ? new Set(
+        (
+          await prisma.favorite.findMany({
+            where: { userId: viewer.id },
+            select: { listingId: true },
+          })
+        ).map((f) => f.listingId)
+      )
+    : new Set<string>();
+  const items = result.items.map((i) => ({ ...i, favorited: favIds.has(i.id) }));
 
   const totalPages = Math.max(1, Math.ceil(result.total / result.pageSize));
 
@@ -67,7 +81,7 @@ export default async function BuscarPage({ searchParams }: { searchParams: SP })
             <SortSelect />
           </div>
 
-          {result.items.length === 0 ? (
+          {items.length === 0 ? (
             <div className="card flex flex-col items-center gap-3 p-12 text-center">
               <SearchX className="h-12 w-12 text-gray-300 dark:text-stone-600" />
               <p className="font-medium">No encontramos resultados</p>
@@ -76,7 +90,7 @@ export default async function BuscarPage({ searchParams }: { searchParams: SP })
           ) : (
             <>
               <div className="grilla-productos grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
-                {result.items.map((item) => (
+                {items.map((item) => (
                   <ListingCard key={item.id} item={item} />
                 ))}
               </div>

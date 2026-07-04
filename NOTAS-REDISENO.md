@@ -2,7 +2,7 @@
 
 > Bitácora del rediseño visual (rama `rediseno/scrapbook-v3`). Se actualiza al
 > cierre de cada fase. Fuente de verdad del diseño: `../trato-diseno/`.
-> Última actualización: 2026-07-02 (Fase 1).
+> Última actualización: 2026-07-04 (Fase 7).
 
 ## Estado por fase
 
@@ -15,8 +15,8 @@
 | 4 — Home | ✅ Aprobada (tarjeta-invitación = patrón permanente) |
 | 5 — Detalle | ✅ Aprobada |
 | 6a — Perfil + publicar | ✅ Aprobada |
-| 6b — Mensajes + pro | ✅ Hecha — esperando review |
-| 7 — Funcionalidades scrapbook | ⏳ |
+| 6b — Mensajes + pro | ✅ Aprobada (+ fix oferta vencida, commit propio) |
+| 7 — Funcionalidades scrapbook (tu álbum) | ✅ Hecha — esperando review |
 | 8 — QA final | ⏳ |
 
 ## Decisiones tomadas
@@ -123,6 +123,53 @@
 
 ## Archivos tocados por fase
 
+### Fase 7 (tu álbum — favoritos) — decisiones
+- **Corazón real en las grillas:** el `SaveButton` real (variante `icon`) va en
+  el marco de la foto de `ListingCard`, usando la API de favoritos existente
+  (`POST /api/favorites`). Cada grilla logueada trae el estado real por tarjeta
+  con UNA query (`favIds`): home, buscar, usuarios/[id], favoritos. Sin sesión:
+  el MISMO comportamiento del detalle → redirige a `/ingresar` (no se inventó
+  otro flujo). El badge "Destacado" se corrió a `left-2` (el corazón ocupa la
+  esquina superior derecha).
+- **Un click = UN request.** Guard anti-reentradas con `useRef` (`inFlight`),
+  NO con estado de React: dos clicks en el mismo tick verían `loading=false` por
+  el batching; el ref corta sincrónicamente. Verificado headless: 1 click → 1
+  request; 3 clicks sincrónicos → 1 request.
+- **Guardar = pegar sticker + tostada.** El corazón se vuelve sticker de vinilo
+  óxido rotado con anillo de cartulina (`@keyframes pegar-sticker`, 320ms) y
+  avisa con la tostada-papelito "pegado en tu álbum" (quitar = "sacado de tu
+  álbum"). La app NO tenía sistema de toasts → se usó `.tostada` del kit (no se
+  agregó ninguna librería). `aria-pressed` + labels "Guardar en tu álbum" /
+  "Sacar del álbum".
+- **Fix tostada por PORTAL (`createPortal` al `<body>`):** las tarjetas de
+  `.grilla-productos` tienen `transform` (rotaciones scrapbook) y un ancestro
+  con transform atrapa a los hijos `position:fixed` → la tostada aparecía pegada
+  a la tarjeta (tapando el título). El portal la saca del árbol transformado y
+  la deja flotar fija abajo-centro del viewport, como manda el kit. Aditivo, sin
+  cambiar props ni lógica. ⚠️ `SaveButton` se comparte con iOS: sincronizar.
+- **`prefers-reduced-motion`:** la animación se anula (`animation:none` en el
+  guard de `globals.css`) pero el estado cambia igual (sticker óxido rotado,
+  `aria-pressed=true`). Verificado headless (`animationName: none`, `pegado`).
+- **`/favoritos` → "tu álbum":** header editorial (antetítulo "lo que te gustó
+  — NN" real + display "tu **álbum**" + estrella garabato) y vacío digno: Nota
+  "página en blanco / tu álbum está esperando su primera foto…" + botón Explorar.
+- **`/dev/album`** (guard NODE_ENV + noindex): muestrario con las tarjetas
+  REALES y su `SaveButton` real, dentro de una `SessionProvider` simulada, para
+  review sin login. Ejercita la lógica real (guard, animación, tostada).
+- **Evidencia con navegador HEADLESS** (Puppeteer): viewport determinístico
+  (1280 y 375, claro/oscuro, dsf 2), set antes / frame de la animación
+  (congelado por CSS: `animation-play-state:paused` + `negative-delay`) /
+  después + tostada. Puppeteer se instaló en una carpeta desechable — **NO se
+  agregó al `package.json`** (es herramienta de captura, no dependencia de la
+  app). Para autenticar el headless sin login real (contraseña desconocida) se
+  interceptó `/api/auth/session` con una sesión falsa SOLO en ese navegador; no
+  toca código. Cada combo corre en contexto incógnito aislado (si no, el
+  broadcast de sesión de next-auth por localStorage contamina al siguiente).
+- Archivos: `SaveButton.tsx` (reescrito), `ListingCard.tsx`, `page.tsx` (home),
+  `buscar/page.tsx`, `usuarios/[id]/page.tsx`, `favoritos/page.tsx`,
+  `dev/album/page.tsx` (nuevo). CSS de `.boton-corazon`/`.tostada`/keyframes:
+  ya venían en `scrapbook.css` desde Fase 3.
+
 ### Fase 6b (mensajes + pro) — decisiones
 - **Mensajes = pantalla tipo app:** marco .app-caja (el hilo scrollea, la página
   no), SIN footer (condicional por pathname en Footer — única pantalla).
@@ -135,11 +182,11 @@
   aceptada = borde verde "aceptada · trato hecho"; rechazada / vencida (48hs) /
   cancelada / contraofertada = papel punteado atenuado con precio tachado.
   El cálculo de vencimiento, canActOnOffer y OfferActionButtons: INTACTOS.
-- ⚠️ **Quirk PRE-EXISTENTE (no lo introduje ni lo toqué):** una oferta PENDING
-  ya vencida muestra los botones de acción (el estado EXPIRED se marca
-  perezosamente; el server rechaza con 409 "la oferta venció" si se clickea).
-  Arreglo de 1 línea si Matías lo quiere (ocultar botones si expired) — es
-  cambio de COMPORTAMIENTO, así que queda a su decisión.
+- ✅ **Quirk de oferta vencida — ARREGLADO** (commit propio, cambio de
+  comportamiento pedido por Matías): una oferta PENDING ya vencida ocultaba mal
+  las acciones. Ahora `ChatThread` no muestra los botones si `expired` (el
+  `expiresAt` ya pasó); el server sigue validando igual (rechaza con 409 si se
+  intenta). Verificado en /dev/mensajes: vencida = 0 botones, pendiente = 3.
 - **Pro:** precios y BENEFICIOS reales de constants.ts (PRO $1.990 con 2
   destacados; PRO+ $2.990 con 6 + estadísticas; el prototipo decía $4.900/
   $9.900 → NO se usaron). Card "trato $0" (real: el plan de arranque) con
@@ -246,7 +293,7 @@
 - **Fix de cascada:** `.hero-flecha` necesitó especificidad `.hero .hero-flecha`
   porque scrapbook.css (importado después) le ganaba el display.
 - HomeSearch re-skineado a tokens (solo piel — lo comparte la app iOS).
-- Pendiente Fase 7: botón-corazón sobre las tarjetas de la grilla.
+- ✅ El botón-corazón sobre las tarjetas de la grilla se hizo en Fase 7.
 
 ### Fase 3 (kit scrapbook + /dev/piezas)
 - `src/app/scrapbook.css` — secciones 15/15b/15c/15d de base.css copiadas

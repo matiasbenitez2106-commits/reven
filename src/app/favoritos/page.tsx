@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Heart } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { ListingCard } from "@/components/listings/ListingCard";
+import { Nota, Estrella } from "@/components/scrapbook";
 import { getSellerRatings } from "@/lib/listings";
 
-export const metadata = { title: "Favoritos" };
+export const metadata = { title: "Tu álbum" };
 
 export default async function FavoritesPage() {
   const user = await getCurrentUser();
@@ -48,31 +48,40 @@ export default async function FavoritesPage() {
       sellerReviewCount: sr?.count ?? 0,
       distanceKm: null,
       featured: f.listing.featuredUntil ? new Date(f.listing.featuredUntil) > now : false,
+      favorited: true, // en el álbum todo está pegado
     };
   });
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="mb-6 flex items-center gap-2 text-2xl font-bold">
-        <Heart className="h-6 w-6 text-red-500" /> Favoritos
-      </h1>
+    <div className="mx-auto max-w-6xl px-4 pb-12">
+      <header className="cabecera-publicar">
+        <p className="antetitulo">lo que te gustó — {String(items.length).padStart(2, "0")}</p>
+        <h1 className="display">
+          tu <em className="acento acento--oxido">álbum</em>
+          <Estrella variante="garabato" chica className="ml-3 inline-block align-middle" />
+        </h1>
+      </header>
 
       {items.length === 0 ? (
-        <div className="card flex flex-col items-center gap-3 p-12 text-center">
-          <Heart className="h-12 w-12 text-gray-300 dark:text-stone-600" />
-          <p className="font-medium">Todavía no guardaste nada</p>
-          <p className="text-sm text-gray-500 dark:text-stone-400">
-            Tocá el corazón en una publicación para guardarla acá.
-          </p>
+        <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+          <Nota className="max-w-[17rem]" rot="-1.5deg">
+            <p className="etiqueta mb-1" style={{ color: "var(--tinta-nota)" }}>
+              página en blanco
+            </p>
+            <p className="font-semibold leading-snug">
+              tu álbum está esperando su primera foto: tocá el corazón en una publicación y se pega
+              acá.
+            </p>
+          </Nota>
           <Link
             href="/buscar"
-            className="mt-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+            className="rounded-pastilla bg-verde px-6 py-3 text-sm font-semibold text-white transition hover:bg-verde-profundo active:scale-[0.97]"
           >
-            Explorar
+            Explorar publicaciones
           </Link>
         </div>
       ) : (
-        <div className="grilla-productos grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="grilla-productos grid grid-cols-2 gap-4 pt-2 sm:grid-cols-3 lg:grid-cols-4">
           {items.map((item) => (
             <ListingCard key={item.id} item={item} />
           ))}
