@@ -16,7 +16,7 @@ export function Logo({
   const s = SIZES[size];
   return (
     <span
-      className={cn("inline-flex items-center text-ink dark:text-stone-100", s.text, className)}
+      className={cn("inline-flex items-center text-tinta", s.text, className)}
       style={{ fontFamily: '"Helvetica Neue", Arial, system-ui, sans-serif', fontWeight: 900, letterSpacing: "-0.05em", lineHeight: 1 }}
     >
       trat
