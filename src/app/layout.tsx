@@ -15,8 +15,7 @@ import { Analytics } from "@vercel/analytics/next";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 // Rediseño scrapbook v3: serif solo italic (1-2 palabras por título) y la
 // condensada para datos duros (precios, etiquetas, rótulos). El display es
-// Inter 900 (Bricolage quedó solo en el generador /brand/logo, que carga la
-// suya propia por CDN).
+// Inter 900. La marca ya no usa Bricolage en ningún lado.
 const instrument = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",

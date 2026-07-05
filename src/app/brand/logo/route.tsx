@@ -1,9 +1,10 @@
 import { ImageResponse } from "next/og";
 
-// Logo de marca como PNG descargable — EXACTAMENTE el de la app (wordmark "trato"
-// con la o-check, en Bricolage Grotesque). /brand/logo → clic derecho → "Guardar".
-// Variantes por query: ?bg=light (def.) | dark | transparent. El símbolo solo
-// (la o-check) está en /icons/512.
+// Logo de marca como PNG descargable — el wordmark "trato" con la o-check.
+// /brand/logo → clic derecho → "Guardar". Variantes por query:
+// ?bg=light (def.) | dark | transparent. El símbolo solo (la o-check) está en
+// /icons/512. Tipografía: Arimo 700 (métricamente compatible con la Helvetica
+// Neue del logo vivo; ya NO usa Bricolage).
 export const runtime = "edge";
 
 const SALVIA = "#66785B";
@@ -13,9 +14,10 @@ const SURFACE = "#FCFAF5";
 const DARK = "#1C1917";
 const WHITE = "#FAF7F2";
 
-// Font real del logo (Bricolage Grotesque 700) desde un CDN estable.
+// Font del wordmark: Arimo 700 (compatible con Helvetica/Arial) desde un CDN
+// estable. Reemplaza a Bricolage — la marca ya no usa esa tipografía.
 const FONT_URL =
-  "https://cdn.jsdelivr.net/fontsource/fonts/bricolage-grotesque@latest/latin-700-normal.ttf";
+  "https://cdn.jsdelivr.net/fontsource/fonts/arimo@latest/latin-700-normal.ttf";
 
 export async function GET(request: Request) {
   const theme = new URL(request.url).searchParams.get("bg") || "light";
@@ -27,7 +29,7 @@ export async function GET(request: Request) {
   let fonts: { name: string; data: ArrayBuffer; weight: 700; style: "normal" }[] = [];
   try {
     const data = await fetch(FONT_URL).then((r) => r.arrayBuffer());
-    fonts = [{ name: "Bricolage", data, weight: 700, style: "normal" }];
+    fonts = [{ name: "Arimo", data, weight: 700, style: "normal" }];
   } catch {
     fonts = []; // fallback a la tipografía por defecto si el CDN falla
   }
@@ -42,7 +44,7 @@ export async function GET(request: Request) {
           alignItems: "center",
           justifyContent: "center",
           background,
-          fontFamily: "Bricolage",
+          fontFamily: "Arimo",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", color: textColor }}>

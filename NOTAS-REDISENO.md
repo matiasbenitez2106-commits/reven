@@ -80,9 +80,12 @@ seguridad). Diferido: admin, legales, iOS, logo viejo, baja de clases viejas.
   lo semántico: rojo (peligro), ámbar (estado), índigo (PRO), naranja (estado de
   cuenta). El admin es login-gated → verificado por CÓDIGO (tsc + grep 0 neutros
   + review de diff), no por captura. **Grep de clases neutras viejas = 0 en TODA
-  la app.** Diferido real que resta: los ASSETS del logo viejo
-  (`public/brand/trato-logo*.svg` sin usar + el generador `/brand/logo` con
-  Bricolage) y el sync con iOS.
+  la app.** **6c — logo viejo cerrado:** borrados los 2 SVGs muertos
+  (`public/brand/trato-logo*.svg`, sin referencias) y el generador `/brand/logo`
+  pasó de **Bricolage → Arimo** (métricamente compatible con la Helvetica Neue del
+  logo vivo). **La marca ya NO usa Bricolage en ningún lado** (verificado: 0 en
+  código; el generador renderiza OK, 200 image/png). **Único diferido que resta:
+  el sync con la app iOS** (proyecto propio).
 
 ## Decisiones tomadas
 
