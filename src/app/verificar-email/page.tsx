@@ -32,27 +32,27 @@ export default async function VerifyEmailPage({
         {ok ? (
           <>
             <SessionRefresh />
-            <BadgeCheck className="h-12 w-12 text-green-600 dark:text-green-400" />
-            <h1 className="text-xl font-bold">¡Email verificado!</h1>
-            <p className="text-sm text-gray-500 dark:text-stone-400">
+            <BadgeCheck className="h-12 w-12 text-verde-texto" />
+            <h1 className="titulo">¡Email verificado!</h1>
+            <p className="text-sm text-tinta-2">
               Tu email quedó confirmado. Ya podés usar trato con normalidad.
             </p>
           </>
         ) : (
           <>
             <XCircle className="h-12 w-12 text-red-500" />
-            <h1 className="text-xl font-bold">No pudimos verificar el email</h1>
-            <p className="text-sm text-gray-500 dark:text-stone-400">
+            <h1 className="titulo">No pudimos verificar el email</h1>
+            <p className="text-sm text-tinta-2">
               El link es inválido o ya venció. Iniciá sesión y pedí reenviar el email de
               verificación desde el aviso superior.
             </p>
           </>
         )}
         <div className="mt-2 flex gap-3">
-          <Link href="/" className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">
+          <Link href="/" className="rounded-pastilla bg-verde px-4 py-2 text-sm font-medium text-white transition hover:bg-verde-profundo">
             Ir al inicio
           </Link>
-          <Link href="/ingresar" className="rounded-lg border border-line dark:border-stone-700 px-4 py-2 text-sm font-medium hover:bg-surface-hover dark:hover:bg-stone-800">
+          <Link href="/ingresar" className="rounded-pastilla border border-linea px-4 py-2 text-sm font-medium text-tinta transition hover:border-tinta">
             Ingresar
           </Link>
         </div>

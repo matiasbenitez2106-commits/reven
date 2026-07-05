@@ -19,6 +19,23 @@
 | 7 — Funcionalidades scrapbook (tu álbum) | ✅ Aprobada |
 | 8 — QA final | ✅ Hecha — esperando review |
 
+## Terminando el diseño — tandas post-Fase 8
+
+El core (fases 0–8) quedó aprobado. Matías pidió seguir migrando las pantallas
+que quedaron con piel vieja (nunca estuvieron en el plan de 8 fases) antes de
+publicar. Orden acordado: **1)** alta/login · **2)** verificación de identidad
+(solo piel, sin tocar lógica DNI/selfie) · **3)** secundarias (ofertas,
+mis-publicaciones, editar/destacar, editar perfil) · **4)** info (contacto,
+seguridad). Diferido: admin, legales, iOS, logo viejo, baja de clases viejas.
+
+- **Tanda 1 — Alta y login: HECHA.** `ingresar`, `registrarse`, `recuperar`,
+  `restablecer`, `verificar-email` + `RegisterForm`/`ForgotForm`/`ResetForm`
+  migrados (título `.titulo` editorial, grises → `text-tinta-2/3`, links →
+  `text-verde-texto`, botones → `bg-verde`/`rounded-pastilla`, checkbox →
+  `accent-verde`). El rojo de error se mantiene (semántico). `LoginForm` ya
+  estaba limpio. Lógica de login/NextAuth/tokens INTACTA. tsc + 90 tests +
+  capturas claro/oscuro de las 5.
+
 ## Decisiones tomadas
 
 - **Modo oscuro:** los valores de `.oscuro` del prototipo se mapean al mecanismo

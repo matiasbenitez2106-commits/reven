@@ -26,11 +26,11 @@ export function ResetForm() {
   if (done) {
     return (
       <div className="flex flex-col items-center gap-2 py-4 text-center">
-        <CheckCircle className="h-10 w-10 text-green-600 dark:text-green-400" />
+        <CheckCircle className="h-10 w-10 text-verde-texto" />
         <p className="font-medium">¡Contraseña actualizada!</p>
         <Link
           href="/ingresar"
-          className="mt-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+          className="mt-2 rounded-pastilla bg-verde px-4 py-2 text-sm font-medium text-white transition hover:bg-verde-profundo"
         >
           Ingresar
         </Link>

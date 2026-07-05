@@ -106,7 +106,7 @@ export function RegisterForm() {
       </div>
 
       <div>
-        <label className="flex items-start gap-2 text-sm text-gray-600 dark:text-stone-300">
+        <label className="flex items-start gap-2 text-sm text-tinta-2">
           <input
             type="checkbox"
             checked={accepted}
@@ -114,15 +114,15 @@ export function RegisterForm() {
               setAccepted(e.target.checked);
               if (e.target.checked) setAcceptError(false);
             }}
-            className="mt-0.5 h-4 w-4 rounded border-line dark:border-stone-700 text-brand-600 dark:text-brand-300 focus:ring-brand-500"
+            className="mt-0.5 h-4 w-4 rounded border-linea accent-verde"
           />
           <span>
             Soy mayor de 18 años y acepto los{" "}
-            <Link href="/terminos" target="_blank" className="text-brand-700 dark:text-brand-300 hover:underline">
+            <Link href="/terminos" target="_blank" className="text-verde-texto hover:underline">
               Términos y Condiciones
             </Link>{" "}
             y la{" "}
-            <Link href="/privacidad" target="_blank" className="text-brand-700 dark:text-brand-300 hover:underline">
+            <Link href="/privacidad" target="_blank" className="text-verde-texto hover:underline">
               Política de Privacidad
             </Link>
             .
