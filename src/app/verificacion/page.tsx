@@ -18,23 +18,23 @@ export default async function VerificationPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10">
-      <div className="mb-6 flex items-center gap-2">
-        <ShieldCheck className="h-6 w-6 text-brand-600 dark:text-brand-300" />
-        <h1 className="text-2xl font-bold">Verificación de identidad</h1>
+      <div className="mb-6 flex items-center gap-3">
+        <ShieldCheck className="h-6 w-6 text-verde-texto" />
+        <h1 className="titulo">Verificación de identidad</h1>
       </div>
 
       {user.verification === "VERIFIED" && (
         <div className="card flex flex-col items-center gap-3 p-8 text-center">
-          <BadgeCheck className="h-12 w-12 text-green-600 dark:text-green-400" />
+          <BadgeCheck className="h-12 w-12 text-verde-texto" />
           <h2 className="text-lg font-semibold">¡Tu identidad está verificada!</h2>
-          <p className="text-sm text-gray-500 dark:text-stone-400">
+          <p className="text-sm text-tinta-2">
             Ya podés publicar artículos y contactar vendedores.
           </p>
           <div className="mt-2 flex gap-3">
-            <Link href="/publicar" className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">
+            <Link href="/publicar" className="rounded-pastilla bg-verde px-4 py-2 text-sm font-medium text-white transition hover:bg-verde-profundo">
               Publicar un artículo
             </Link>
-            <Link href="/" className="rounded-lg border border-line dark:border-stone-700 px-4 py-2 text-sm font-medium hover:bg-surface-hover dark:hover:bg-stone-800">
+            <Link href="/" className="rounded-pastilla border border-linea px-4 py-2 text-sm font-medium text-tinta transition hover:border-tinta">
               Explorar
             </Link>
           </div>
@@ -43,9 +43,9 @@ export default async function VerificationPage() {
 
       {user.verification === "PENDING" && (
         <div className="card flex flex-col items-center gap-3 p-8 text-center">
-          <Clock className="h-12 w-12 text-yellow-500" />
+          <Clock className="h-12 w-12 text-oxido-texto" />
           <h2 className="text-lg font-semibold">Estamos revisando tu identidad</h2>
-          <p className="max-w-sm text-sm text-gray-500 dark:text-stone-400">
+          <p className="max-w-sm text-sm text-tinta-2">
             Recibimos tu documentación. La verificación puede demorar un poco. Te
             avisaremos cuando esté lista.
           </p>
@@ -65,7 +65,7 @@ export default async function VerificationPage() {
             </div>
           )}
 
-          <div className="mb-6 rounded-lg bg-brand-50 dark:bg-brand-900/30 p-4 text-sm text-brand-900 dark:text-brand-100">
+          <div className="mb-6 rounded-m bg-verde-tinte p-4 text-sm text-verde-texto">
             <p className="font-medium">¿Por qué verificamos identidad?</p>
             <p className="mt-1">
               trato es una comunidad de personas reales. Verificar tu identidad genera

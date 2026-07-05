@@ -142,18 +142,18 @@ export function VerificationFlow() {
             <span
               className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-semibold ${
                 i < stepIndex
-                  ? "bg-brand-600 text-white"
+                  ? "bg-verde text-white"
                   : i === stepIndex
-                  ? "bg-brand-100 dark:bg-brand-800/40 text-brand-700 dark:text-brand-300 ring-2 ring-brand-500"
-                  : "bg-surface-sunken dark:bg-stone-800 text-gray-400 dark:text-stone-500"
+                  ? "bg-verde-tinte text-verde-texto ring-2 ring-verde"
+                  : "bg-superficie-2 text-tinta-3"
               }`}
             >
               {i < stepIndex ? <Check className="h-3.5 w-3.5" /> : i + 1}
             </span>
-            <span className={i === stepIndex ? "font-medium text-gray-900 dark:text-stone-100" : "text-gray-400 dark:text-stone-500"}>
+            <span className={i === stepIndex ? "font-medium text-tinta" : "text-tinta-3"}>
               {s.label}
             </span>
-            {i < STEPS.length - 1 && <span className="h-px flex-1 bg-gray-200 dark:bg-stone-700" />}
+            {i < STEPS.length - 1 && <span className="h-px flex-1 bg-linea" />}
           </li>
         ))}
       </ol>
@@ -206,29 +206,29 @@ export function VerificationFlow() {
               value={dniNumber}
               onChange={(e) => setDniNumber(e.target.value.replace(/\D/g, ""))}
             />
-            <p className="mt-1 text-xs text-gray-400 dark:text-stone-500">Solo números, sin puntos.</p>
+            <p className="mt-1 text-xs text-tinta-3">Solo números, sin puntos.</p>
             {scanning && (
-              <p className="mt-1 text-xs text-gray-400 dark:text-stone-500">Leyendo el código del dorso…</p>
+              <p className="mt-1 text-xs text-tinta-3">Leyendo el código del dorso…</p>
             )}
             {dniScan && (
-              <p className="mt-1 flex items-center gap-1 text-xs text-brand-700 dark:text-brand-300">
+              <p className="mt-1 flex items-center gap-1 text-xs text-verde-texto">
                 <Check className="h-3.5 w-3.5" /> Leímos tu DNI del código de barras (Nº {dniScan.dniNumber}).
               </p>
             )}
             {dniScan && dniNumber && dniScan.dniNumber !== dniNumber && (
-              <p className="mt-1 flex items-center gap-1 text-xs text-amber-600 dark:text-amber-400">
+              <p className="mt-1 flex items-center gap-1 text-xs text-oxido-texto">
                 <AlertCircle className="h-3.5 w-3.5" /> El número que escribiste no coincide con el del
                 documento. Si lo enviás así, quedará en revisión manual.
               </p>
             )}
           </div>
-          <p className="text-xs text-gray-400 dark:text-stone-500">
+          <p className="text-xs text-tinta-3">
             Al enviar, comparamos la cara de tu DNI con la selfie (en tu dispositivo) y
             guardamos tus datos encriptados. Asegurate de que en el frente del DNI se vea
             bien tu foto.
           </p>
 
-          <label className="flex items-start gap-2 rounded-lg bg-brand-50/60 dark:bg-brand-900/30 p-3 text-xs text-gray-600 dark:text-stone-300">
+          <label className="flex items-start gap-2 rounded-m bg-verde-tinte p-3 text-xs text-tinta-2">
             <input
               type="checkbox"
               checked={consent}
@@ -236,14 +236,14 @@ export function VerificationFlow() {
                 setConsent(e.target.checked);
                 if (e.target.checked) setError(null);
               }}
-              className="mt-0.5 h-4 w-4 rounded border-line dark:border-stone-700 text-brand-600 dark:text-brand-300 focus:ring-brand-500"
+              className="mt-0.5 h-4 w-4 rounded border-linea accent-verde"
             />
             <span>
               Presto mi <strong>consentimiento expreso</strong> para que trato trate mi DNI,
               las fotos del documento y mi selfie —que son <strong>datos sensibles</strong>—
               con el único fin de verificar mi identidad y prevenir fraudes. Sé que darlos es
               voluntario y que puedo revocar este consentimiento. Leí la{" "}
-              <Link href="/privacidad" target="_blank" className="text-brand-700 dark:text-brand-300 hover:underline">
+              <Link href="/privacidad" target="_blank" className="text-verde-texto hover:underline">
                 Política de Privacidad
               </Link>
               .
@@ -308,16 +308,16 @@ function PhotoInput({
     <div className="space-y-3">
       <div>
         <h3 className="font-semibold">{title}</h3>
-        <p className="text-sm text-gray-500 dark:text-stone-400">{hint}</p>
+        <p className="text-sm text-tinta-2">{hint}</p>
       </div>
 
       {value ? (
         <div className="relative">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={value} alt={title} className="w-full rounded-lg border border-line dark:border-stone-800" />
+          <img src={value} alt={title} className="w-full rounded-lg border border-linea" />
           <button
             onClick={() => onChange(null)}
-            className="absolute right-2 top-2 flex items-center gap-1 rounded-lg bg-surface/90 dark:bg-stone-900/90 px-2 py-1 text-xs font-medium shadow"
+            className="absolute right-2 top-2 flex items-center gap-1 rounded-pastilla bg-superficie px-2 py-1 text-xs font-medium text-tinta shadow-tarjeta"
           >
             <RotateCcw className="h-3.5 w-3.5" /> Cambiar
           </button>
@@ -325,7 +325,7 @@ function PhotoInput({
       ) : (
         <button
           onClick={() => inputRef.current?.click()}
-          className="flex w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line dark:border-stone-700 bg-surface-sunken dark:bg-stone-900 px-4 py-10 text-gray-500 dark:text-stone-400 hover:border-brand-400 hover:bg-brand-50 dark:hover:bg-brand-900/30"
+          className="flex w-full flex-col items-center justify-center gap-2 rounded-m border-2 border-dashed border-linea bg-superficie-2 px-4 py-10 text-tinta-2 transition hover:border-verde hover:bg-verde-tinte"
         >
           <Icon className="h-8 w-8" />
           <span className="text-sm font-medium">
@@ -418,7 +418,7 @@ function SelfieCapture({
     <div className="space-y-3">
       <div>
         <h3 className="font-semibold">Selfie en vivo (prueba de vida)</h3>
-        <p className="text-sm text-gray-500 dark:text-stone-400">
+        <p className="text-sm text-tinta-2">
           Mirá a la cámara con buena luz. Para una prueba de vida real, parpadeá o girá
           levemente la cabeza.
         </p>
@@ -427,17 +427,17 @@ function SelfieCapture({
       {value ? (
         <div className="relative">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={value} alt="Selfie" className="mx-auto w-64 rounded-xl border border-line dark:border-stone-800" />
+          <img src={value} alt="Selfie" className="mx-auto w-64 rounded-xl border border-linea" />
           <button
             onClick={() => onChange(null)}
-            className="mx-auto mt-3 flex items-center gap-1 rounded-lg border border-line dark:border-stone-700 px-3 py-1.5 text-sm hover:bg-surface-hover dark:hover:bg-stone-800"
+            className="mx-auto mt-3 flex items-center gap-1 rounded-pastilla border border-linea px-3 py-1.5 text-sm text-tinta transition hover:border-tinta"
           >
             <RotateCcw className="h-4 w-4" /> Volver a capturar
           </button>
         </div>
       ) : cameraError ? (
         <div className="space-y-3">
-          <div className="flex items-center gap-2 rounded-lg bg-yellow-50 dark:bg-yellow-950/40 p-3 text-sm text-yellow-800 dark:text-yellow-300">
+          <div className="flex items-center gap-2 rounded-m bg-oxido-tinte p-3 text-sm text-oxido-texto">
             <AlertCircle className="h-4 w-4 shrink-0" /> {cameraError}
           </div>
           <Button variant="secondary" onClick={() => fileRef.current?.click()}>
@@ -446,7 +446,7 @@ function SelfieCapture({
         </div>
       ) : (
         <div className="space-y-3">
-          <div className="overflow-hidden rounded-xl border border-line dark:border-stone-800 bg-black">
+          <div className="overflow-hidden rounded-xl border border-linea bg-black">
             <video
               ref={videoRef}
               playsInline
@@ -475,12 +475,12 @@ function SelfieCapture({
 function Thumb({ label, src }: { label: string; src: string | null }) {
   return (
     <div>
-      <p className="mb-1 text-xs font-medium text-gray-500 dark:text-stone-400">{label}</p>
+      <p className="mb-1 text-xs font-medium text-tinta-2">{label}</p>
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt={label} className="aspect-square w-full rounded-lg border border-line dark:border-stone-800 object-cover" />
+        <img src={src} alt={label} className="aspect-square w-full rounded-lg border border-linea object-cover" />
       ) : (
-        <div className="aspect-square w-full rounded-lg bg-surface-sunken dark:bg-stone-800" />
+        <div className="aspect-square w-full rounded-lg bg-superficie-2" />
       )}
     </div>
   );

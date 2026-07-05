@@ -35,6 +35,13 @@ seguridad). Diferido: admin, legales, iOS, logo viejo, baja de clases viejas.
   `accent-verde`). El rojo de error se mantiene (semántico). `LoginForm` ya
   estaba limpio. Lógica de login/NextAuth/tokens INTACTA. tsc + 90 tests +
   capturas claro/oscuro de las 5.
+- **Tanda 2 — Verificación de identidad: HECHA.** `verificacion/page` +
+  `VerificationFlow` (stepper, dropzones de DNI, captura de selfie, thumbnails,
+  cajas de aviso) a tokens: info → `verde-tinte`, pending/aviso de cámara →
+  `óxido`, dropzone `border-linea`/`bg-superficie-2`. **La lógica de captura,
+  scanner PDF417, face-api, consentimiento y envío NO se tocó** (solo clases).
+  El rojo de "rechazada" se mantiene. Nuevo `/dev/verificacion` (guard
+  NODE_ENV) para review sin login. tsc + 90 tests + capturas claro/oscuro.
 
 ## Decisiones tomadas
 
