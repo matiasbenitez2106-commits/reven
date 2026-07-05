@@ -161,7 +161,15 @@
   bp 96 · seo 100. Performance de dev (78/60) NO representa prod (sin minificar).
   El BP 96 es pre-existente (el manifest PWA busca `icons/192` en dev) — no lo
   introdujo el rediseño.
-- **Baja de clases/colores viejos: NO es seguro todavía.** `bg-cream`,
+- **Cabos sueltos de piel DENTRO de pantallas migradas: CERRADOS** (post-review
+  de Matías). Eran restos de piel vieja en superficies ya rediseñadas:
+  `EmailVerifyBanner` (amarillo → óxido; aparece arriba de todas las pantallas),
+  el modal de baja de `DeleteAccountButton` (gris/stone → superficie/tinta, SIN
+  tocar la lógica de baja; el rojo de peligro se mantiene), y restos de color en
+  `ChatThread` (horarios, cajita de "entrega segura", link, borde del campo de
+  escribir). Verificado: grep limpio + tsc + 90 tests + capturas claro/oscuro.
+  (Gallery y BoostPlans se auditaron: ya estaban 100% migrados, falsa alarma.)
+- **Baja de clases/colores viejos (en el RESTO de la app): NO es seguro todavía.** `bg-cream`,
   `bg-surface*`, `dark:*stone*`, `text-ink`, `border-line` siguen en **282 usos
   / 61 archivos** (páginas fuera del rediseño: admin, ofertas, mis-publicaciones,
   verificación, auth, legal). Borrar los tokens rompería esas pantallas. Queda
