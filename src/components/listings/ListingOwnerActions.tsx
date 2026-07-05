@@ -64,10 +64,10 @@ export function ListingOwnerActions({
 
   const optionCls = (active: boolean) =>
     cn(
-      "flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left transition",
+      "flex w-full items-center gap-3 rounded-m border px-3 py-2 text-left transition",
       active
-        ? "border-brand-600 bg-brand-50 dark:border-brand-400 dark:bg-brand-900/30"
-        : "border-line dark:border-stone-700 hover:bg-surface-hover dark:hover:bg-stone-800"
+        ? "border-verde bg-verde-tinte"
+        : "border-linea hover:bg-superficie-2"
     );
 
   return (
@@ -75,14 +75,14 @@ export function ListingOwnerActions({
       <div className="flex flex-wrap gap-2">
         <Link
           href={`/articulos/${listingId}/editar`}
-          className="inline-flex h-10 items-center gap-2 rounded-lg border border-line dark:border-stone-700 bg-surface dark:bg-stone-900 px-4 text-sm font-medium hover:bg-surface-hover dark:hover:bg-stone-800"
+          className="inline-flex h-10 items-center gap-2 rounded-pastilla border border-linea bg-superficie px-4 text-sm font-medium text-tinta transition hover:border-tinta"
         >
           <Pencil className="h-4 w-4" /> Editar
         </Link>
         {status !== "SOLD" && (
           <Link
             href={`/articulos/${listingId}/destacar`}
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 px-4 text-sm font-medium text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/40"
+            className="inline-flex h-10 items-center gap-2 rounded-pastilla border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 px-4 text-sm font-medium text-amber-800 dark:text-amber-300 transition hover:bg-amber-100 dark:hover:bg-amber-900/40"
           >
             <Sparkles className="h-4 w-4" /> Destacar
           </Link>
@@ -120,22 +120,22 @@ export function ListingOwnerActions({
           onClick={() => setSellOpen(false)}
         >
           <div
-            className="w-full max-w-md rounded-xl bg-surface dark:bg-stone-900 p-6 shadow-xl"
+            className="w-full max-w-md rounded-m bg-superficie p-6 shadow-flotante"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
               <h3 className="flex items-center gap-2 font-semibold">
-                <CheckCircle className="h-4 w-4 text-brand-600 dark:text-brand-300" /> Marcar como vendido
+                <CheckCircle className="h-4 w-4 text-verde-texto" /> Marcar como vendido
               </h3>
               <button
                 onClick={() => setSellOpen(false)}
-                className="text-gray-400 dark:text-stone-500 hover:text-gray-600 dark:hover:text-stone-300"
+                className="text-tinta-3 transition hover:text-tinta"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <p className="mb-3 text-sm text-gray-500 dark:text-stone-400">
+            <p className="mb-3 text-sm text-tinta-2">
               {buyers.length > 0
                 ? "¿A quién se la vendiste? Elegí al comprador que te escribió."
                 : "Todavía nadie te escribió por esta publicación."}
@@ -148,24 +148,24 @@ export function ListingOwnerActions({
                   <span className="min-w-0 flex-1 truncate text-sm font-medium">
                     {b.firstName} {b.lastName}
                     {b.fromAcceptedOffer && (
-                      <span className="ml-1 text-xs font-normal text-brand-700 dark:text-brand-300">
+                      <span className="ml-1 text-xs font-normal text-verde-texto">
                         (oferta aceptada)
                       </span>
                     )}
                   </span>
                   {selected === b.id && (
-                    <CheckCircle className="h-4 w-4 shrink-0 text-brand-600 dark:text-brand-300" />
+                    <CheckCircle className="h-4 w-4 shrink-0 text-verde-texto" />
                   )}
                 </button>
               ))}
 
               <button onClick={() => setSelected(null)} className={optionCls(selected === null)}>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-sunken dark:bg-stone-800">
-                  <Store className="h-4 w-4 text-gray-500 dark:text-stone-400" />
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-superficie-2">
+                  <Store className="h-4 w-4 text-tinta-2" />
                 </span>
                 <span className="min-w-0 flex-1 text-sm font-medium">Lo vendí por fuera de Trato</span>
                 {selected === null && (
-                  <CheckCircle className="h-4 w-4 shrink-0 text-brand-600 dark:text-brand-300" />
+                  <CheckCircle className="h-4 w-4 shrink-0 text-verde-texto" />
                 )}
               </button>
             </div>

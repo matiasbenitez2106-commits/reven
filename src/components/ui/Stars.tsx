@@ -13,6 +13,7 @@ export function Stars({
 }) {
   return (
     <span
+      role="img"
       className={cn("inline-flex items-center gap-0.5", className)}
       aria-label={`${value} de 5 estrellas`}
     >
@@ -23,7 +24,7 @@ export function Stars({
           className={cn(
             n <= value
               ? "fill-amber-400 text-amber-400"
-              : "fill-none text-gray-300 dark:text-stone-600"
+              : "fill-none text-tinta-3"
           )}
         />
       ))}

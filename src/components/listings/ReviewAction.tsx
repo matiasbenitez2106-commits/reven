@@ -35,11 +35,11 @@ export function ReviewAction({
   // Si ya calificó, mostramos su calificación en lugar del botón.
   if (initialReview) {
     return (
-      <div className="rounded-lg border border-line dark:border-stone-700 bg-surface dark:bg-stone-900 p-3">
-        <p className="mb-1 text-xs font-medium text-gray-500 dark:text-stone-400">Tu calificación</p>
+      <div className="rounded-m border border-linea bg-superficie p-3">
+        <p className="mb-1 text-xs font-medium text-tinta-2">Tu calificación</p>
         <Stars value={initialReview.rating} size={18} />
         {initialReview.comment && (
-          <p className="mt-1.5 text-sm text-gray-600 dark:text-stone-300">{initialReview.comment}</p>
+          <p className="mt-1.5 text-sm text-tinta-2">{initialReview.comment}</p>
         )}
       </div>
     );
@@ -83,7 +83,7 @@ export function ReviewAction({
           onClick={() => setOpen(false)}
         >
           <div
-            className="w-full max-w-md rounded-xl bg-surface dark:bg-stone-900 p-6 shadow-xl"
+            className="w-full max-w-md rounded-m bg-superficie p-6 shadow-flotante"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
@@ -92,7 +92,7 @@ export function ReviewAction({
               </h3>
               <button
                 onClick={() => setOpen(false)}
-                className="text-gray-400 dark:text-stone-500 hover:text-gray-600 dark:hover:text-stone-300"
+                className="text-tinta-3 transition hover:text-tinta"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -121,7 +121,7 @@ export function ReviewAction({
                       "h-8 w-8 transition",
                       (hover || rating) >= n
                         ? "fill-amber-400 text-amber-400"
-                        : "fill-none text-gray-300 dark:text-stone-600"
+                        : "fill-none text-tinta-3"
                     )}
                   />
                 </button>

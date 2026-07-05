@@ -66,16 +66,16 @@ export function MakeOfferButton({ listingId }: { listingId: string }) {
           onClick={() => setOpen(false)}
         >
           <div
-            className="w-full max-w-md rounded-xl bg-surface dark:bg-stone-900 p-6 shadow-xl"
+            className="w-full max-w-md rounded-m bg-superficie p-6 shadow-flotante"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
               <h3 className="flex items-center gap-2 font-semibold">
-                <Tag className="h-4 w-4 text-brand-600 dark:text-brand-300" /> Hacer una oferta
+                <Tag className="h-4 w-4 text-verde-texto" /> Hacer una oferta
               </h3>
               <button
                 onClick={() => setOpen(false)}
-                className="text-gray-400 dark:text-stone-500 hover:text-gray-600 dark:hover:text-stone-300"
+                className="text-tinta-3 transition hover:text-tinta"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -104,7 +104,7 @@ export function MakeOfferButton({ listingId }: { listingId: string }) {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
             />
-            <p className="mt-2 text-xs text-gray-400 dark:text-stone-500">
+            <p className="mt-2 text-xs text-tinta-3">
               La oferta vence en 48 hs si no hay respuesta.
             </p>
 

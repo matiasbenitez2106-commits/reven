@@ -20,7 +20,7 @@ export function TrustMeta({
     year: "numeric",
   });
   return (
-    <p className={cn("text-xs text-gray-400 dark:text-stone-500", className)}>
+    <p className={cn("text-xs text-tinta-2", className)}>
       Miembro desde {memberSince}
       {salesCount > 0 && (
         <>

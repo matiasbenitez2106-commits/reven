@@ -58,6 +58,18 @@ seguridad). Diferido: admin, legales, iOS, logo viejo, baja de clases viejas.
   **Con esto, TODO lo que ve un usuario normal quedó migrado a la piel v3.**
   tsc + 90 tests + capturas claro/oscuro. Queda diferido solo lo interno/legal
   (admin, LegalDoc/términos/privacidad), iOS y logo viejo.
+- **Tanda 5 — Acciones/modales + a11y del detalle: HECHA** (la pasada de QA
+  final destapó restos de piel vieja en UI interactiva). Migrados a tokens:
+  modales de oferta / contraoferta / denuncia / reseña / marcar-vendido, dropdown
+  de notificaciones (navbar; badge de no-leídos a óxido), paginación de buscar,
+  mapa de zona, pantalla de baja, `Stars` y `TrustMeta`. **Cerró 2 defectos de
+  accesibilidad del detalle:** `Stars` con `role="img"` (aria-prohibited-attr) y
+  el "Miembro desde…" que no llegaba a AA en oscuro (`TrustMeta` → tinta-2).
+  Lighthouse: **a11y 100 en home, buscar y detalle.** El rojo (error/denuncia) y
+  el ámbar (destacado/estrellas de reputación) se mantienen (semánticos). Lógica
+  (ofertas, denuncias, reseñas, pagos, baja, notificaciones) INTACTA. **Grep de
+  clases viejas = 0 en toda la superficie de usuario** (solo quedan, diferidos,
+  admin + LegalDoc + logo viejo).
 
 ## Decisiones tomadas
 

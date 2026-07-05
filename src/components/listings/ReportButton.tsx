@@ -50,7 +50,7 @@ export function ReportButton({ listingId }: { listingId: string }) {
     <>
       <button
         onClick={openDialog}
-        className="inline-flex items-center gap-1.5 rounded-lg border border-line dark:border-stone-700 bg-surface dark:bg-stone-900 px-3 py-2 text-sm font-medium text-gray-600 dark:text-stone-300 transition hover:border-red-300 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-600"
+        className="inline-flex items-center gap-1.5 rounded-pastilla border border-linea bg-superficie px-3 py-2 text-sm font-medium text-tinta-2 transition hover:border-red-300 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-600"
       >
         <Flag className="h-4 w-4" /> Denunciar esta publicación
       </button>
@@ -61,28 +61,28 @@ export function ReportButton({ listingId }: { listingId: string }) {
           onClick={() => setOpen(false)}
         >
           <div
-            className="w-full max-w-md rounded-xl bg-surface dark:bg-stone-900 p-6 shadow-xl"
+            className="w-full max-w-md rounded-m bg-superficie p-6 shadow-flotante"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
               <h3 className="flex items-center gap-2 font-semibold">
                 <Flag className="h-4 w-4 text-red-600 dark:text-red-400" /> Denunciar publicación
               </h3>
-              <button onClick={() => setOpen(false)} className="text-gray-400 dark:text-stone-500 hover:text-gray-600 dark:hover:text-stone-300">
+              <button onClick={() => setOpen(false)} className="text-tinta-3 transition hover:text-tinta">
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             {done ? (
               <div className="flex flex-col items-center gap-2 py-6 text-center">
-                <CheckCircle className="h-10 w-10 text-green-600 dark:text-green-400" />
+                <CheckCircle className="h-10 w-10 text-verde-texto" />
                 <p className="font-medium">¡Gracias por avisar!</p>
-                <p className="text-sm text-gray-500 dark:text-stone-400">
+                <p className="text-sm text-tinta-2">
                   Nuestro equipo va a revisar esta publicación.
                 </p>
                 <button
                   onClick={() => setOpen(false)}
-                  className="mt-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+                  className="mt-2 rounded-pastilla bg-verde px-4 py-2 text-sm font-medium text-white transition hover:bg-verde-profundo"
                 >
                   Cerrar
                 </button>
@@ -116,7 +116,7 @@ export function ReportButton({ listingId }: { listingId: string }) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-red-600 px-4 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50"
+                  className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-pastilla bg-red-600 px-4 text-sm font-medium text-white transition hover:bg-red-700 disabled:opacity-50"
                 >
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                   Enviar denuncia

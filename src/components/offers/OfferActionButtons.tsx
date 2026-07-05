@@ -102,14 +102,14 @@ export function OfferActionButtons({
           onClick={() => setCounterOpen(false)}
         >
           <div
-            className="w-full max-w-sm rounded-xl bg-surface dark:bg-stone-900 p-6 shadow-xl"
+            className="w-full max-w-sm rounded-m bg-superficie p-6 shadow-flotante"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between">
               <h3 className="font-semibold">Contraofertar</h3>
               <button
                 onClick={() => setCounterOpen(false)}
-                className="text-gray-400 dark:text-stone-500 hover:text-gray-600 dark:hover:text-stone-300"
+                className="text-tinta-3 transition hover:text-tinta"
               >
                 <X className="h-5 w-5" />
               </button>

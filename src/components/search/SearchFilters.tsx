@@ -107,7 +107,7 @@ export function SearchFilters({
             value={minPrice}
             onChange={(e) => setMinPrice(e.target.value)}
           />
-          <span className="text-gray-400 dark:text-stone-500">—</span>
+          <span className="text-tinta-3">—</span>
           <input
             type="number"
             min={0}
@@ -143,7 +143,7 @@ export function SearchFilters({
         <button
           type="button"
           onClick={useMyLocation}
-          className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-brand-700 dark:text-brand-300 hover:underline"
+          className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-verde-texto hover:underline"
         >
           {coords ? <Check className="h-3.5 w-3.5" /> : <MapPin className="h-3.5 w-3.5" />}
           {coords ? "Ubicación activada" : "Usar mi ubicación"}
