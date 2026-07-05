@@ -42,6 +42,15 @@ seguridad). Diferido: admin, legales, iOS, logo viejo, baja de clases viejas.
   scanner PDF417, face-api, consentimiento y envío NO se tocó** (solo clases).
   El rojo de "rechazada" se mantiene. Nuevo `/dev/verificacion` (guard
   NODE_ENV) para review sin login. tsc + 90 tests + capturas claro/oscuro.
+- **Tanda 3 — Secundarias: HECHA.** `ofertas`, `mis-publicaciones`,
+  `articulos/[id]/destacar`, `cuenta/editar` + `EditProfileForm` /
+  `ChangePasswordForm` a tokens (títulos `.titulo`, grises → tinta, botones →
+  verde/pastilla, avisos amarillos → óxido, éxitos → verde-tinte). Decisión de
+  color: **el ámbar se mantiene** (dorado = destacado/estrellas de reputación,
+  semántico y ya consistente en la app); rojo = error. `articulos/[id]/editar`
+  ya estaba migrada (usa `cabecera-publicar` + ListingForm). Nuevo
+  `/dev/cuenta-editar`. Lógica (ofertas en el chat, pagos/boosts, upload de
+  avatar, cambio de contraseña) INTACTA. tsc + 90 tests + captura de los forms.
 
 ## Decisiones tomadas
 

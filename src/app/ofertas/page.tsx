@@ -58,11 +58,11 @@ export default async function OffersInboxPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="mb-4 text-2xl font-bold">Ofertas recibidas</h1>
+      <h1 className="titulo mb-4">Ofertas recibidas</h1>
 
       {offers.length === 0 ? (
-        <div className="card flex flex-col items-center gap-2 p-12 text-center text-gray-500 dark:text-stone-400">
-          <Tag className="h-10 w-10 text-gray-300 dark:text-stone-600" />
+        <div className="card flex flex-col items-center gap-2 p-12 text-center text-tinta-2">
+          <Tag className="h-10 w-10 text-tinta-3" />
           <p>Todavía no recibiste ofertas.</p>
         </div>
       ) : (
@@ -84,30 +84,30 @@ export default async function OffersInboxPage() {
                 />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">{o.listing.title}</p>
-                  <p className="flex flex-wrap items-center gap-x-1.5 text-xs text-gray-500 dark:text-stone-400">
+                  <p className="flex flex-wrap items-center gap-x-1.5 text-xs text-tinta-2">
                     <span>
                       {o.buyer.firstName} {o.buyer.lastName}
                     </span>
                     {br && br.count > 0 && (
-                      <span className="inline-flex items-center gap-0.5 text-gray-600 dark:text-stone-300">
+                      <span className="inline-flex items-center gap-0.5 text-tinta-2">
                         <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                         {(br.rating ?? 0).toLocaleString("es-AR", {
                           minimumFractionDigits: 1,
                           maximumFractionDigits: 1,
                         })}
-                        <span className="text-gray-400 dark:text-stone-500">({br.count})</span>
+                        <span className="text-tinta-3">({br.count})</span>
                       </span>
                     )}
                     <span>· {formatRelative(o.createdAt)}</span>
                     {proposer === "SELLER" ? <span>· tu contraoferta</span> : null}
                   </p>
                   {o.message && (
-                    <p className="mt-1 truncate text-xs text-gray-600 dark:text-stone-300">“{o.message}”</p>
+                    <p className="mt-1 truncate text-xs text-tinta-2">“{o.message}”</p>
                   )}
                 </div>
                 <div className="shrink-0 text-right">
                   <p className="text-lg font-bold">{formatPrice(o.amount)}</p>
-                  <span className="rounded bg-surface-sunken dark:bg-stone-800 px-1.5 py-0.5 text-[11px] font-semibold">
+                  <span className="rounded bg-superficie-2 px-1.5 py-0.5 text-[11px] font-semibold">
                     {OFFER_STATUS_LABELS[o.status]}
                   </span>
                 </div>
@@ -119,7 +119,7 @@ export default async function OffersInboxPage() {
               <Link
                 key={o.id}
                 href={`/mensajes/${conversationId}`}
-                className="card block p-4 transition hover:border-brand-200 hover:bg-surface-hover dark:hover:border-stone-700 dark:hover:bg-stone-800"
+                className="card block p-4 transition hover:shadow-tarjeta-hover"
               >
                 {inner}
               </Link>

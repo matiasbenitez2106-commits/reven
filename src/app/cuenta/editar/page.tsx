@@ -13,10 +13,10 @@ export default async function EditAccountPage() {
   return (
     <div className="mx-auto max-w-xl space-y-6 px-4 py-8">
       <div>
-        <Link href="/cuenta" className="text-sm text-gray-500 dark:text-stone-400 hover:text-brand-700 dark:hover:text-brand-300">
+        <Link href="/cuenta" className="text-sm text-tinta-2 transition hover:text-verde-texto">
           ← Mi cuenta
         </Link>
-        <h1 className="mt-1 text-2xl font-bold">Editar perfil</h1>
+        <h1 className="titulo mt-1">Editar perfil</h1>
       </div>
 
       <EditProfileForm

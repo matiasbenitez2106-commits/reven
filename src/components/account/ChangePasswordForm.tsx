@@ -56,7 +56,7 @@ export function ChangePasswordForm() {
         </div>
       )}
       {ok && (
-        <div className="flex items-center gap-2 rounded-lg bg-green-50 dark:bg-green-950/40 p-3 text-sm text-green-700 dark:text-green-300">
+        <div className="flex items-center gap-2 rounded-m bg-verde-tinte p-3 text-sm text-verde-texto">
           <Check className="h-4 w-4 shrink-0" /> Contraseña actualizada.
         </div>
       )}

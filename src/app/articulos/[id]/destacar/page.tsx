@@ -40,16 +40,16 @@ export default async function BoostPage({
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <Link href={`/articulos/${listing.id}`} className="text-sm text-gray-500 dark:text-stone-400 hover:text-brand-700 dark:hover:text-brand-300">
+      <Link href={`/articulos/${listing.id}`} className="text-sm text-tinta-2 transition hover:text-verde-texto">
         ← Volver a la publicación
       </Link>
-      <h1 className="mt-2 flex items-center gap-2 text-2xl font-bold">
+      <h1 className="mt-2 flex items-center gap-2 titulo">
         <Sparkles className="h-6 w-6 text-amber-500" /> Destacar publicación
       </h1>
-      <p className="mt-1 text-sm text-gray-500 dark:text-stone-400">“{listing.title}”</p>
+      <p className="mt-1 text-sm text-tinta-2">“{listing.title}”</p>
 
       {status === "success" && (
-        <div className="mt-4 flex items-center gap-2 rounded-lg bg-green-50 dark:bg-green-950/40 p-3 text-sm text-green-700 dark:text-green-300">
+        <div className="mt-4 flex items-center gap-2 rounded-m bg-verde-tinte p-3 text-sm text-verde-texto">
           <CheckCircle className="h-4 w-4 shrink-0" /> ¡Pago aprobado! Tu publicación ya está destacada.
         </div>
       )}
@@ -59,7 +59,7 @@ export default async function BoostPage({
         </div>
       )}
       {status === "pending" && (
-        <div className="mt-4 flex items-center gap-2 rounded-lg bg-yellow-50 dark:bg-yellow-950/40 p-3 text-sm text-yellow-800 dark:text-yellow-300">
+        <div className="mt-4 flex items-center gap-2 rounded-m bg-oxido-tinte p-3 text-sm text-oxido-texto">
           <Clock className="h-4 w-4 shrink-0" /> Tu pago está pendiente de acreditación.
         </div>
       )}
@@ -74,7 +74,7 @@ export default async function BoostPage({
       {includedRemaining > 0 && (
         <div className="mt-6">
           <IncludedBoostButton listingId={listing.id} remaining={includedRemaining} />
-          <p className="mt-4 text-sm font-medium text-gray-500 dark:text-stone-400">O comprá un destacado:</p>
+          <p className="mt-4 text-sm font-medium text-tinta-2">O comprá un destacado:</p>
         </div>
       )}
 
@@ -83,7 +83,7 @@ export default async function BoostPage({
       </div>
 
       {!isMpConfigured() && (
-        <div className="mt-6 flex items-start gap-2 rounded-lg bg-blue-50 dark:bg-blue-950/40 p-3 text-xs text-blue-800 dark:text-blue-300">
+        <div className="mt-6 flex items-start gap-2 rounded-m bg-superficie-2 p-3 text-xs text-tinta-2">
           <Info className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
             <strong>Modo demo:</strong> MercadoPago no está configurado, así que el pago se

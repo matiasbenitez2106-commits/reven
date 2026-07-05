@@ -27,17 +27,17 @@ export default async function MyListingsPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Mis publicaciones</h1>
+        <h1 className="titulo">Mis publicaciones</h1>
         <div className="flex items-center gap-2">
           <Link
             href="/ofertas"
-            className="inline-flex items-center gap-1 rounded-lg border border-line dark:border-stone-700 bg-surface dark:bg-stone-900 px-3 py-2 text-sm font-medium hover:bg-surface-hover dark:hover:bg-stone-800"
+            className="inline-flex items-center gap-1 rounded-pastilla border border-linea bg-superficie px-3 py-2 text-sm font-medium text-tinta transition hover:border-tinta"
           >
             <Tag className="h-4 w-4" /> Ofertas
           </Link>
           <Link
             href="/publicar"
-            className="inline-flex items-center gap-1 rounded-lg bg-brand-600 px-3 py-2 text-sm font-medium text-white hover:bg-brand-700"
+            className="inline-flex items-center gap-1 rounded-pastilla bg-verde px-3 py-2 text-sm font-medium text-white transition hover:bg-verde-profundo"
           >
             <Plus className="h-4 w-4" /> Publicar
           </Link>
@@ -45,7 +45,7 @@ export default async function MyListingsPage() {
       </div>
 
       {user.verification !== "VERIFIED" && (
-        <div className="mb-6 flex items-center gap-2 rounded-lg bg-yellow-50 dark:bg-yellow-950/40 p-3 text-sm text-yellow-800 dark:text-yellow-300">
+        <div className="mb-6 flex items-center gap-2 rounded-m bg-oxido-tinte p-3 text-sm text-oxido-texto">
           <ShieldAlert className="h-4 w-4 shrink-0" />
           <span>
             Verificá tu identidad para poder publicar.{" "}
@@ -56,21 +56,21 @@ export default async function MyListingsPage() {
 
       {listings.length === 0 ? (
         <div className="card flex flex-col items-center gap-3 p-12 text-center">
-          <Package className="h-12 w-12 text-gray-300 dark:text-stone-600" />
+          <Package className="h-12 w-12 text-tinta-3" />
           <p className="font-medium">Todavía no publicaste nada</p>
-          <p className="text-sm text-gray-500 dark:text-stone-400">Cuando publiques, vas a verlo acá.</p>
+          <p className="text-sm text-tinta-2">Cuando publiques, vas a verlo acá.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {listings.map((l) => (
             <div key={l.id} className="card flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
               <Link href={`/articulos/${l.id}`} className="flex min-w-0 flex-1 items-center gap-4">
-                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-surface-sunken dark:bg-stone-800">
+                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-superficie-2">
                   {l.images[0] ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={l.images[0].url} alt={l.title} className="h-full w-full object-cover" />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center text-gray-300 dark:text-stone-600">
+                    <div className="flex h-full w-full items-center justify-center text-tinta-3">
                       <ImageOff className="h-6 w-6" />
                     </div>
                   )}
@@ -78,7 +78,7 @@ export default async function MyListingsPage() {
                 <div className="min-w-0">
                   <p className="truncate font-medium">{l.title}</p>
                   <p className="text-lg font-bold">{formatPrice(Number(l.price))}</p>
-                  <div className="mt-1 flex items-center gap-2 text-xs text-gray-400 dark:text-stone-500">
+                  <div className="mt-1 flex items-center gap-2 text-xs text-tinta-3">
                     <Badge color={l.status === "ACTIVE" ? "green" : l.status === "SOLD" ? "gray" : "yellow"}>
                       {STATUS_LABELS[l.status]}
                     </Badge>
