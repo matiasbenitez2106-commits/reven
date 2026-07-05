@@ -44,10 +44,10 @@ export function AdminUserActions({
       <button
         onClick={suspendToggle}
         disabled={loading !== null}
-        className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition disabled:opacity-50 ${
+        className={`inline-flex items-center gap-1 rounded-pastilla border px-2.5 py-1 text-xs font-medium transition disabled:opacity-50 ${
           suspended
-            ? "border-brand-200 dark:border-brand-700 text-brand-700 dark:text-brand-300 hover:bg-brand-50 dark:hover:bg-brand-900/30"
-            : "border-amber-200 dark:border-amber-900 text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40"
+            ? "border-verde text-verde-texto hover:bg-verde-tinte"
+            : "border-oxido text-oxido-texto hover:bg-oxido-tinte"
         }`}
       >
         {suspended ? <RotateCcw className="h-3.5 w-3.5" /> : <Ban className="h-3.5 w-3.5" />}

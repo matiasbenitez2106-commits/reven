@@ -14,9 +14,9 @@ function fmtBytes(n: number): string {
 
 function Bar({ pct }: { pct: number }) {
   const p = Math.min(100, Math.max(0, pct));
-  const color = p > 85 ? "bg-red-500" : p > 60 ? "bg-amber-500" : "bg-brand-600";
+  const color = p > 85 ? "bg-red-500" : p > 60 ? "bg-amber-500" : "bg-verde";
   return (
-    <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-stone-800">
+    <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-gray-200">
       <div className={`h-full ${color}`} style={{ width: `${p}%` }} />
     </div>
   );
@@ -47,9 +47,9 @@ export default async function AdminSystemPage() {
     <div className="space-y-6">
       <div>
         <h2 className="flex items-center gap-2 text-lg font-bold">
-          <Server className="h-5 w-5 text-brand-600 dark:text-brand-300" /> Sistema y límites
+          <Server className="h-5 w-5 text-verde-texto" /> Sistema y límites
         </h2>
-        <p className="text-sm text-gray-500 dark:text-stone-400">
+        <p className="text-sm text-tinta-2">
           Uso actual de la infraestructura y cuán cerca estamos de los límites de cada plan.
         </p>
       </div>
@@ -57,14 +57,14 @@ export default async function AdminSystemPage() {
       {/* Base de datos */}
       <div className="card p-5">
         <div className="flex items-center gap-2">
-          <Database className="h-5 w-5 text-gray-500 dark:text-stone-400" />
+          <Database className="h-5 w-5 text-tinta-2" />
           <h3 className="font-semibold">Base de datos (Neon · PostgreSQL)</h3>
         </div>
-        <p className="mt-2 text-sm text-gray-600 dark:text-stone-300">
+        <p className="mt-2 text-sm text-tinta-2">
           <strong>{fmtBytes(dbBytes)}</strong> usados de ~512 MB del plan gratuito ({dbPct.toFixed(1)}%).
         </p>
         <Bar pct={dbPct} />
-        <div className="mt-3 grid grid-cols-2 gap-2 text-xs text-gray-500 dark:text-stone-400 sm:grid-cols-5">
+        <div className="mt-3 grid grid-cols-2 gap-2 text-xs text-tinta-2 sm:grid-cols-5">
           <span>{users} usuarios</span>
           <span>{listings} publicaciones</span>
           <span>{images} imágenes (refs)</span>
@@ -76,18 +76,18 @@ export default async function AdminSystemPage() {
       {/* Almacenamiento de imágenes */}
       <div className="card p-5">
         <div className="flex items-center gap-2">
-          <Cloud className="h-5 w-5 text-gray-500 dark:text-stone-400" />
+          <Cloud className="h-5 w-5 text-tinta-2" />
           <h3 className="font-semibold">Almacenamiento de imágenes (Cloudinary)</h3>
         </div>
         {cloud ? (
           <>
-            <p className="mt-2 text-sm text-gray-600 dark:text-stone-300">
+            <p className="mt-2 text-sm text-tinta-2">
               <strong>{fmtBytes(cloudBytes)}</strong> almacenados (~{cloudPct.toFixed(1)}% de la
               referencia gratuita de 25 GB).
             </p>
             <Bar pct={cloudPct} />
             {creditsPct != null && (
-              <p className="mt-3 text-xs text-gray-500 dark:text-stone-400">
+              <p className="mt-3 text-xs text-tinta-2">
                 Créditos del mes: {cloud!.credits!.used.toFixed(1)} / {cloud!.credits!.limit} (
                 {creditsPct.toFixed(0)}%). Los créditos combinan almacenamiento, transformaciones y
                 ancho de banda.
@@ -95,7 +95,7 @@ export default async function AdminSystemPage() {
             )}
           </>
         ) : (
-          <p className="mt-2 text-sm text-gray-400 dark:text-stone-500">
+          <p className="mt-2 text-sm text-tinta-3">
             No se pudo leer el uso de Cloudinary (¿credenciales no configuradas?).
           </p>
         )}
@@ -104,29 +104,29 @@ export default async function AdminSystemPage() {
       {/* Límites de referencia */}
       <div className="card p-5">
         <div className="flex items-center gap-2">
-          <HardDrive className="h-5 w-5 text-gray-500 dark:text-stone-400" />
+          <HardDrive className="h-5 w-5 text-tinta-2" />
           <h3 className="font-semibold">Límites de los planes actuales (referencia)</h3>
         </div>
-        <ul className="mt-3 space-y-2 text-sm text-gray-600 dark:text-stone-300">
+        <ul className="mt-3 space-y-2 text-sm text-tinta-2">
           <li className="flex items-center gap-2">
-            <Server className="h-4 w-4 text-gray-400 dark:text-stone-500" /> <strong>Vercel Hobby:</strong>{" "}
+            <Server className="h-4 w-4 text-tinta-3" /> <strong>Vercel Hobby:</strong>{" "}
             1 build a la vez, 100 GB de ancho de banda/mes, funciones serverless con límite de tiempo.
             Sin tráfico comercial garantizado.
           </li>
           <li className="flex items-center gap-2">
-            <Database className="h-4 w-4 text-gray-400 dark:text-stone-500" /> <strong>Neon Free:</strong>{" "}
+            <Database className="h-4 w-4 text-tinta-3" /> <strong>Neon Free:</strong>{" "}
             ~0,5 GB de almacenamiento, se suspende por inactividad (arranque en frío).
           </li>
           <li className="flex items-center gap-2">
-            <Cloud className="h-4 w-4 text-gray-400 dark:text-stone-500" /> <strong>Cloudinary Free:</strong>{" "}
+            <Cloud className="h-4 w-4 text-tinta-3" /> <strong>Cloudinary Free:</strong>{" "}
             25 créditos/mes (almacenamiento + transformaciones + ancho de banda).
           </li>
           <li className="flex items-center gap-2">
-            <Mail className="h-4 w-4 text-gray-400 dark:text-stone-500" /> <strong>Resend Free:</strong>{" "}
+            <Mail className="h-4 w-4 text-tinta-3" /> <strong>Resend Free:</strong>{" "}
             ~3.000 emails/mes, 100 por día.
           </li>
         </ul>
-        <p className="mt-3 text-xs text-gray-400 dark:text-stone-500">
+        <p className="mt-3 text-xs text-tinta-3">
           Cuando un recurso se acerque al 80% conviene pasar al plan pago correspondiente para no
           cortar el servicio.
         </p>

@@ -31,7 +31,7 @@ export function CompleteDeletionButton({
     return (
       <span
         title="Resolvé las denuncias abiertas antes de completar la baja"
-        className="inline-flex cursor-not-allowed items-center gap-1 rounded-lg border border-line dark:border-stone-800 px-2 py-1 text-xs font-medium text-gray-400 dark:text-stone-600"
+        className="inline-flex cursor-not-allowed items-center gap-1 rounded-pastilla border border-linea px-2 py-1 text-xs font-medium text-tinta-3"
       >
         <Trash2 className="h-3.5 w-3.5" /> Completar baja
       </span>
@@ -75,21 +75,21 @@ export function CompleteDeletionButton({
     <>
       <button
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-1 rounded-lg border border-red-300 dark:border-red-800 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300 transition hover:bg-red-50 dark:hover:bg-red-950/40"
+        className="inline-flex items-center gap-1 rounded-pastilla border border-red-300 dark:border-red-800 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300 transition hover:bg-red-50 dark:hover:bg-red-950/40"
       >
         <Trash2 className="h-3.5 w-3.5" /> Completar baja
       </button>
 
       {open && (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-md rounded-xl bg-surface dark:bg-stone-900 p-6 shadow-xl">
+          <div className="w-full max-w-md rounded-m bg-superficie p-6 shadow-flotante">
             {done ? (
               <>
-                <div className="flex items-start gap-2 text-brand-700 dark:text-brand-300">
+                <div className="flex items-start gap-2 text-verde-texto">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
                   <div>
                     <h3 className="text-lg font-semibold">Baja completada</h3>
-                    <p className="mt-1 text-sm text-gray-600 dark:text-stone-300">
+                    <p className="mt-1 text-sm text-tinta-2">
                       Se borró la cuenta y todos sus datos de forma definitiva.
                     </p>
                   </div>
@@ -97,7 +97,7 @@ export function CompleteDeletionButton({
                 <div className="mt-5 flex justify-end">
                   <button
                     onClick={closeDone}
-                    className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+                    className="rounded-pastilla bg-verde px-4 py-2 text-sm font-medium text-white hover:bg-verde-profundo"
                   >
                     Listo
                   </button>
@@ -106,24 +106,24 @@ export function CompleteDeletionButton({
             ) : (
               <>
                 <div className="flex items-start justify-between">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-stone-100">
+                  <h3 className="text-lg font-semibold text-tinta">
                     Completar la baja de esta cuenta
                   </h3>
                   <button
                     onClick={() => !loading && setOpen(false)}
-                    className="rounded-lg p-1 text-gray-400 dark:text-stone-500 hover:bg-surface-hover dark:hover:bg-stone-800"
+                    className="rounded-lg p-1 text-tinta-3 transition hover:bg-superficie-2"
                     aria-label="Cerrar"
                   >
                     <X className="h-5 w-5" />
                   </button>
                 </div>
 
-                <p className="mt-2 text-sm text-gray-600 dark:text-stone-300">
+                <p className="mt-2 text-sm text-tinta-2">
                   Esto borra <strong>de forma definitiva</strong> la cuenta y todos sus datos
                   (incluidas las imágenes de verificación). No se puede deshacer. Para confirmar,
                   escribí el email de la cuenta:
                 </p>
-                <p className="mt-2 rounded-lg bg-surface-sunken dark:bg-stone-800/60 px-3 py-2 text-sm font-medium text-gray-700 dark:text-stone-200">
+                <p className="mt-2 rounded-m bg-superficie-2 px-3 py-2 text-sm font-medium text-tinta">
                   {email}
                 </p>
 
@@ -146,14 +146,14 @@ export function CompleteDeletionButton({
                   <button
                     onClick={() => setOpen(false)}
                     disabled={loading}
-                    className="rounded-lg px-4 py-2 text-sm font-medium text-gray-700 dark:text-stone-200 hover:bg-surface-hover dark:hover:bg-stone-800 disabled:opacity-50"
+                    className="rounded-pastilla px-4 py-2 text-sm font-medium text-tinta-2 transition hover:bg-superficie-2 disabled:opacity-50"
                   >
                     Cancelar
                   </button>
                   <button
                     onClick={onConfirm}
                     disabled={!matches || loading}
-                    className="inline-flex items-center gap-1 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:pointer-events-none disabled:opacity-50"
+                    className="inline-flex items-center gap-1 rounded-pastilla bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:pointer-events-none disabled:opacity-50"
                   >
                     {loading ? "Borrando..." : "Borrar definitivamente"}
                   </button>

@@ -37,7 +37,7 @@ export default async function AdminMetricsPage() {
     <div className="space-y-4">
       <div>
         <h2 className="text-lg font-semibold">Embudo (eventos anónimos)</h2>
-        <p className="text-sm text-gray-500 dark:text-stone-400">
+        <p className="text-sm text-tinta-2">
           Conteo por evento — sin datos personales, solo el tipo y cuándo pasó. “Hoy” es el día de Argentina.
         </p>
       </div>
@@ -45,7 +45,7 @@ export default async function AdminMetricsPage() {
       <div className="card overflow-x-auto p-0">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-line dark:border-stone-800 text-left text-xs uppercase tracking-wide text-gray-400 dark:text-stone-500">
+            <tr className="border-b border-linea text-left text-xs uppercase tracking-wide text-tinta-3">
               <th className="px-4 py-3 font-medium">Evento</th>
               <th className="px-4 py-3 text-right font-medium">Hoy</th>
               <th className="px-4 py-3 text-right font-medium">7 días</th>
@@ -54,8 +54,8 @@ export default async function AdminMetricsPage() {
           </thead>
           <tbody className="divide-y divide-line dark:divide-stone-800">
             {ANALYTICS_EVENTS.map((e) => (
-              <tr key={e.type} className="hover:bg-surface-hover dark:hover:bg-stone-800/50">
-                <td className="px-4 py-3 font-medium text-gray-700 dark:text-stone-200">{e.label}</td>
+              <tr key={e.type} className="hover:bg-superficie-2">
+                <td className="px-4 py-3 font-medium text-tinta-2">{e.label}</td>
                 <td className="px-4 py-3 text-right tabular-nums">{cToday.get(e.type) ?? 0}</td>
                 <td className="px-4 py-3 text-right tabular-nums">{cWeek.get(e.type) ?? 0}</td>
                 <td className="px-4 py-3 text-right tabular-nums">{cMonth.get(e.type) ?? 0}</td>
@@ -65,7 +65,7 @@ export default async function AdminMetricsPage() {
         </table>
       </div>
 
-      <p className="text-xs text-gray-400 dark:text-stone-500">
+      <p className="text-xs text-tinta-3">
         El tráfico (visitas y de dónde vienen) se ve en el panel de Vercel Web Analytics.
       </p>
     </div>

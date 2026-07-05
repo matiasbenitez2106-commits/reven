@@ -102,7 +102,7 @@ export default async function AdminUsersPage({
     <div>
       <form className="mb-3 flex max-w-md items-center gap-2" action="/admin/usuarios">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-stone-500" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-tinta-3" />
           <input
             name="q"
             defaultValue={q}
@@ -112,7 +112,7 @@ export default async function AdminUsersPage({
         </div>
         {/* Mantener el filtro de estado al buscar por texto. */}
         <input type="hidden" name="estado" value={estado} />
-        <button className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">
+        <button className="rounded-lg bg-verde px-4 py-2 text-sm font-medium text-white hover:bg-verde-profundo">
           Buscar
         </button>
       </form>
@@ -131,8 +131,8 @@ export default async function AdminUsersPage({
             href={mkHref(f.key)}
             className={`rounded-full px-3 py-1 font-medium ${
               estado === f.key
-                ? "bg-brand-600 text-white"
-                : "border border-line dark:border-stone-800 text-gray-600 dark:text-stone-300 hover:bg-surface-hover dark:hover:bg-stone-800"
+                ? "bg-verde text-white"
+                : "border border-linea text-tinta-2 hover:bg-superficie-2"
             }`}
           >
             {f.label}
@@ -143,7 +143,7 @@ export default async function AdminUsersPage({
       <div className="card overflow-x-auto">
         <table className="w-full min-w-[760px] text-sm">
           <thead>
-            <tr className="border-b border-line dark:border-stone-800 text-left text-xs uppercase tracking-wide text-gray-400 dark:text-stone-500">
+            <tr className="border-b border-linea text-left text-xs uppercase tracking-wide text-tinta-3">
               <th className="px-4 py-3">Usuario</th>
               <th className="px-4 py-3">Verificación</th>
               <th className="px-4 py-3">Publicaciones</th>
@@ -157,11 +157,11 @@ export default async function AdminUsersPage({
               <tr key={u.id} className={u.suspendedAt || u.legalHoldAt ? "opacity-60" : ""}>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-1.5 font-medium">
-                    <Link href={`/usuarios/${u.id}`} className="hover:text-brand-700 dark:hover:text-brand-300">
+                    <Link href={`/usuarios/${u.id}`} className="hover:text-verde-texto">
                       {u.firstName} {u.lastName}
                     </Link>
                     {u.role === "ADMIN" && (
-                      <span className="rounded bg-brand-100 dark:bg-brand-800/40 px-1.5 py-0.5 text-[10px] font-semibold text-brand-700 dark:text-brand-300">
+                      <span className="rounded bg-verde-tinte px-1.5 py-0.5 text-[10px] font-semibold text-verde-texto">
                         ADMIN
                       </span>
                     )}
@@ -169,24 +169,24 @@ export default async function AdminUsersPage({
                       <Crown className="h-3.5 w-3.5 text-amber-500" />
                     )}
                   </div>
-                  <p className="text-xs text-gray-500 dark:text-stone-400">{u.email}</p>
+                  <p className="text-xs text-tinta-2">{u.email}</p>
                 </td>
                 <td className="px-4 py-3">
                   <span
                     className={`inline-flex items-center gap-1 text-xs ${
                       u.verification === "VERIFIED"
-                        ? "text-brand-700 dark:text-brand-300"
+                        ? "text-verde-texto"
                         : u.verification === "PENDING"
                           ? "text-amber-600 dark:text-amber-400"
-                          : "text-gray-500 dark:text-stone-400"
+                          : "text-tinta-2"
                     }`}
                   >
                     <ShieldCheck className="h-3.5 w-3.5" />
                     {VERIF_LABELS[u.verification] ?? u.verification}
                   </span>
                 </td>
-                <td className="px-4 py-3 text-gray-600 dark:text-stone-300">{u._count.listings}</td>
-                <td className="px-4 py-3 text-xs text-gray-500 dark:text-stone-400">
+                <td className="px-4 py-3 text-tinta-2">{u._count.listings}</td>
+                <td className="px-4 py-3 text-xs text-tinta-2">
                   {formatRelative(u.createdAt)}
                 </td>
 
@@ -198,7 +198,7 @@ export default async function AdminUsersPage({
                       <span className="rounded bg-red-100 dark:bg-red-950/60 px-1.5 py-0.5 text-[11px] font-semibold text-red-700 dark:text-red-300">
                         Bloqueada
                       </span>
-                      <p className="mt-1 text-[11px] text-gray-500 dark:text-stone-400">
+                      <p className="mt-1 text-[11px] text-tinta-2">
                         desde {fmtFecha(u.legalHoldAt)} · {openReportsBySeller.get(u.id) ?? 0} denuncia
                         {(openReportsBySeller.get(u.id) ?? 0) === 1 ? "" : "s"} abierta
                         {(openReportsBySeller.get(u.id) ?? 0) === 1 ? "" : "s"}
@@ -210,7 +210,7 @@ export default async function AdminUsersPage({
                         <span className="rounded bg-amber-50 dark:bg-amber-950/40 px-1.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-400">
                           En baja
                         </span>
-                        <p className="mt-1 text-[11px] text-gray-500 dark:text-stone-400">
+                        <p className="mt-1 text-[11px] text-tinta-2">
                           borra {fmtFecha(u.deletionScheduledFor)} · faltan {diasRestantes(u.deletionScheduledFor)} días
                         </p>
                       </div>
@@ -219,7 +219,7 @@ export default async function AdminUsersPage({
                         <span className="rounded bg-orange-100 dark:bg-orange-950/50 px-1.5 py-0.5 text-[11px] font-semibold text-orange-700 dark:text-orange-300">
                           Baja vencida
                         </span>
-                        <p className="mt-1 text-[11px] text-gray-500 dark:text-stone-400">
+                        <p className="mt-1 text-[11px] text-tinta-2">
                           venció {fmtFecha(u.deletionScheduledFor)} · pendiente de borrado
                         </p>
                       </div>
@@ -229,7 +229,7 @@ export default async function AdminUsersPage({
                       Suspendida
                     </span>
                   ) : (
-                    <span className="text-xs text-gray-400 dark:text-stone-500">Activa</span>
+                    <span className="text-xs text-tinta-3">Activa</span>
                   )}
                 </td>
 
@@ -237,7 +237,7 @@ export default async function AdminUsersPage({
                   <div className="flex items-center justify-end gap-1.5">
                     <Link
                       href={`/admin/identidad/${u.id}`}
-                      className="inline-flex items-center gap-1 rounded-lg border border-line dark:border-stone-800 px-2 py-1 text-xs font-medium text-gray-600 dark:text-stone-300 hover:bg-surface-hover dark:hover:bg-stone-800"
+                      className="inline-flex items-center gap-1 rounded-lg border border-linea px-2 py-1 text-xs font-medium text-tinta-2 hover:bg-superficie-2"
                     >
                       <FileSearch className="h-3.5 w-3.5" /> Ver DNI
                     </Link>
@@ -258,7 +258,7 @@ export default async function AdminUsersPage({
             ))}
             {users.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-4 py-10 text-center text-sm text-gray-400 dark:text-stone-500">
+                <td colSpan={6} className="px-4 py-10 text-center text-sm text-tinta-3">
                   No se encontraron usuarios{q ? ` para "${q}"` : ""}.
                 </td>
               </tr>
@@ -266,7 +266,7 @@ export default async function AdminUsersPage({
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-xs text-gray-400 dark:text-stone-500">
+      <p className="mt-2 text-xs text-tinta-3">
         Se muestran hasta 100 resultados. Usá la búsqueda para encontrar a alguien puntual.
       </p>
     </div>

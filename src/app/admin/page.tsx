@@ -109,20 +109,20 @@ export default async function AdminOverviewPage() {
           const Icon = c.icon;
           return (
             <Link key={c.label} href={c.href} className={`card p-4 ${c.alert ? "ring-2 ring-red-300 dark:ring-red-800" : ""}`}>
-              <Icon className={`h-5 w-5 ${c.alert ? "text-red-600 dark:text-red-400" : "text-gray-400 dark:text-stone-500"}`} />
+              <Icon className={`h-5 w-5 ${c.alert ? "text-red-600 dark:text-red-400" : "text-tinta-3"}`} />
               <p className="mt-2 text-2xl font-bold">{c.value}</p>
-              <p className="text-xs text-gray-500 dark:text-stone-400">{c.label}</p>
+              <p className="text-xs text-tinta-2">{c.label}</p>
             </Link>
           );
         })}
 
         {/* Ingresos por destacados (pagos únicos reales, sin simulados) */}
-        <div className="card bg-brand-50 dark:bg-brand-900/30 p-4">
-          <DollarSign className="h-5 w-5 text-brand-600 dark:text-brand-300" />
-          <p className="mt-2 text-2xl font-bold text-brand-800 dark:text-brand-200">
+        <div className="card bg-verde-tinte p-4">
+          <DollarSign className="h-5 w-5 text-verde-texto" />
+          <p className="mt-2 text-2xl font-bold text-verde-texto">
             {formatPrice(revenueTotal)}
           </p>
-          <p className="text-xs text-gray-600 dark:text-stone-300">
+          <p className="text-xs text-tinta-2">
             Destacados (total) · {formatPrice(revenue30)} últimos 30 días
           </p>
         </div>
@@ -133,7 +133,7 @@ export default async function AdminOverviewPage() {
           <p className="mt-2 text-2xl font-bold text-indigo-800 dark:text-indigo-200">
             {formatPrice(mrr)}<span className="text-sm font-normal">/mes</span>
           </p>
-          <p className="text-xs text-gray-600 dark:text-stone-300">
+          <p className="text-xs text-tinta-2">
             Suscripciones activas · {proCount} PRO · {proPlusCount} PRO+
           </p>
         </div>
@@ -145,12 +145,12 @@ export default async function AdminOverviewPage() {
           const Icon = s.icon;
           return (
             <Link key={s.label} href={s.href} className="card p-4 transition hover:shadow-md">
-              <div className="flex items-center gap-2 text-gray-400 dark:text-stone-500">
+              <div className="flex items-center gap-2 text-tinta-3">
                 <Icon className="h-4 w-4" />
                 <span className="text-xs font-medium uppercase tracking-wide">{s.label}</span>
               </div>
               <p className="mt-2 text-2xl font-bold">{s.value}</p>
-              <p className="text-xs text-gray-500 dark:text-stone-400">{s.sub}</p>
+              <p className="text-xs text-tinta-2">{s.sub}</p>
             </Link>
           );
         })}
@@ -161,20 +161,20 @@ export default async function AdminOverviewPage() {
         <div className="card p-5">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-semibold">Denuncias recientes</h2>
-            <Link href="/admin/reportes" className="text-sm text-brand-700 dark:text-brand-300 hover:underline">
+            <Link href="/admin/reportes" className="text-sm text-verde-texto hover:underline">
               Ver todas
             </Link>
           </div>
           {recentReports.length === 0 ? (
-            <p className="py-6 text-center text-sm text-gray-400 dark:text-stone-500">No hay denuncias pendientes 🎉</p>
+            <p className="py-6 text-center text-sm text-tinta-3">No hay denuncias pendientes 🎉</p>
           ) : (
             <ul className="divide-y divide-line dark:divide-stone-800">
               {recentReports.map((r) => (
                 <li key={r.id} className="flex items-center justify-between gap-3 py-2 text-sm">
-                  <Link href={`/articulos/${r.listing.id}`} className="min-w-0 truncate hover:text-brand-700 dark:hover:text-brand-300">
+                  <Link href={`/articulos/${r.listing.id}`} className="min-w-0 truncate hover:text-verde-texto">
                     {r.listing.title}
                   </Link>
-                  <span className="shrink-0 text-xs text-gray-400 dark:text-stone-500">
+                  <span className="shrink-0 text-xs text-tinta-3">
                     {REPORT_REASON_LABELS[r.reason]} · {formatRelative(r.createdAt)}
                   </span>
                 </li>
@@ -186,20 +186,20 @@ export default async function AdminOverviewPage() {
         <div className="card p-5">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-semibold">Usuarios nuevos</h2>
-            <Link href="/admin/usuarios" className="text-sm text-brand-700 dark:text-brand-300 hover:underline">
+            <Link href="/admin/usuarios" className="text-sm text-verde-texto hover:underline">
               Ver todos
             </Link>
           </div>
           {recentUsers.length === 0 ? (
-            <p className="py-6 text-center text-sm text-gray-400 dark:text-stone-500">Todavía no hay usuarios.</p>
+            <p className="py-6 text-center text-sm text-tinta-3">Todavía no hay usuarios.</p>
           ) : (
             <ul className="divide-y divide-line dark:divide-stone-800">
               {recentUsers.map((u) => (
                 <li key={u.id} className="flex items-center justify-between gap-3 py-2 text-sm">
-                  <Link href={`/usuarios/${u.id}`} className="min-w-0 truncate hover:text-brand-700 dark:hover:text-brand-300">
+                  <Link href={`/usuarios/${u.id}`} className="min-w-0 truncate hover:text-verde-texto">
                     {u.firstName} {u.lastName}
                   </Link>
-                  <span className="shrink-0 text-xs text-gray-400 dark:text-stone-500">
+                  <span className="shrink-0 text-xs text-tinta-3">
                     {u.verification === "VERIFIED" ? "✓ verificado" : "sin verificar"} · {formatRelative(u.createdAt)}
                   </span>
                 </li>

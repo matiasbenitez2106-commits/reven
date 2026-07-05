@@ -99,7 +99,7 @@ export default async function IdentityDossierPage({
       <div className="flex items-center justify-between print:hidden">
         <Link
           href="/admin/verificaciones"
-          className="inline-flex items-center gap-1 text-sm text-gray-500 dark:text-stone-400 hover:text-brand-700 dark:hover:text-brand-300"
+          className="inline-flex items-center gap-1 text-sm text-tinta-2 hover:text-verde-texto"
         >
           <ArrowLeft className="h-4 w-4" /> Volver
         </Link>
@@ -107,7 +107,7 @@ export default async function IdentityDossierPage({
       </div>
 
       {/* Aviso de confidencialidad */}
-      <div className="flex items-start gap-2 rounded-lg border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 p-4 text-sm text-amber-800 dark:text-amber-300">
+      <div className="flex items-start gap-2 rounded-m border border-oxido bg-oxido-tinte p-4 text-sm text-oxido-texto">
         <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0" />
         <p>
           <strong>Documento confidencial.</strong> Contiene datos personales sensibles. Su uso
@@ -116,15 +116,15 @@ export default async function IdentityDossierPage({
         </p>
       </div>
 
-      <div className="rounded-xl border border-line dark:border-stone-800 bg-surface dark:bg-stone-900 p-6">
-        <h2 className="text-xl font-bold text-gray-900 dark:text-stone-100">Dossier de identidad</h2>
-        <p className="mt-1 text-xs text-gray-400 dark:text-stone-500">
+      <div className="rounded-xl border border-linea bg-superficie p-6">
+        <h2 className="text-xl font-bold text-tinta">Dossier de identidad</h2>
+        <p className="mt-1 text-xs text-tinta-3">
           Generado el {formatDate(new Date())} · trato
         </p>
 
         {/* Datos de cuenta */}
         <section className="mt-6">
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-500 dark:text-stone-400">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-tinta-2">
             Datos de la cuenta
           </h3>
           <dl className="mt-2 grid grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
@@ -139,7 +139,7 @@ export default async function IdentityDossierPage({
 
         {/* Verificación de identidad */}
         <section className="mt-6">
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-500 dark:text-stone-400">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-tinta-2">
             Verificación de identidad
           </h3>
           {v ? (
@@ -156,16 +156,16 @@ export default async function IdentityDossierPage({
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {images.map((img) => (
                   <div key={img.label}>
-                    <p className="mb-1 text-xs font-medium text-gray-500 dark:text-stone-400">{img.label}</p>
+                    <p className="mb-1 text-xs font-medium text-tinta-2">{img.label}</p>
                     {img.src ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={img.src}
                         alt={img.label}
-                        className="w-full rounded-lg border border-line dark:border-stone-800"
+                        className="w-full rounded-lg border border-linea"
                       />
                     ) : (
-                      <div className="flex h-24 items-center justify-center rounded-lg bg-surface-sunken dark:bg-stone-800 text-xs text-gray-400 dark:text-stone-500">
+                      <div className="flex h-24 items-center justify-center rounded-lg bg-superficie-2 text-xs text-tinta-3">
                         Sin imagen
                       </div>
                     )}
@@ -174,24 +174,24 @@ export default async function IdentityDossierPage({
               </div>
             </>
           ) : (
-            <p className="mt-2 text-sm text-gray-400 dark:text-stone-500">El usuario no completó la verificación.</p>
+            <p className="mt-2 text-sm text-tinta-3">El usuario no completó la verificación.</p>
           )}
         </section>
 
         {/* Denuncias en su contra */}
         <section className="mt-6">
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-500 dark:text-stone-400">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-tinta-2">
             Denuncias recibidas ({reports.length})
           </h3>
           {reports.length === 0 ? (
-            <p className="mt-2 text-sm text-gray-400 dark:text-stone-500">Sin denuncias.</p>
+            <p className="mt-2 text-sm text-tinta-3">Sin denuncias.</p>
           ) : (
             <ul className="mt-2 space-y-2 text-sm">
               {reports.map((r) => (
-                <li key={r.id} className="rounded-lg border border-line dark:border-stone-800 p-2">
+                <li key={r.id} className="rounded-lg border border-linea p-2">
                   <span className="font-medium">{r.listing.title}</span> · {r.reason} · {r.status}
-                  {r.details && <span className="text-gray-500 dark:text-stone-400"> — “{r.details}”</span>}
-                  <span className="block text-xs text-gray-400 dark:text-stone-500">{formatDate(r.createdAt)}</span>
+                  {r.details && <span className="text-tinta-2"> — “{r.details}”</span>}
+                  <span className="block text-xs text-tinta-3">{formatDate(r.createdAt)}</span>
                 </li>
               ))}
             </ul>
@@ -200,17 +200,17 @@ export default async function IdentityDossierPage({
 
         {/* Publicaciones */}
         <section className="mt-6">
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-500 dark:text-stone-400">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-tinta-2">
             Publicaciones ({u.listings.length})
           </h3>
           {u.listings.length === 0 ? (
-            <p className="mt-2 text-sm text-gray-400 dark:text-stone-500">Sin publicaciones.</p>
+            <p className="mt-2 text-sm text-tinta-3">Sin publicaciones.</p>
           ) : (
             <ul className="mt-2 space-y-1 text-sm">
               {u.listings.map((l) => (
                 <li key={l.id}>
                   <span className="font-medium">{l.title}</span> · {l.status} ·{" "}
-                  <span className="text-gray-400 dark:text-stone-500">{formatDate(l.createdAt)}</span>
+                  <span className="text-tinta-3">{formatDate(l.createdAt)}</span>
                 </li>
               ))}
             </ul>
@@ -224,8 +224,8 @@ export default async function IdentityDossierPage({
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-xs text-gray-400 dark:text-stone-500">{label}</dt>
-      <dd className="font-medium text-gray-900 dark:text-stone-100">{value}</dd>
+      <dt className="text-xs text-tinta-3">{label}</dt>
+      <dd className="font-medium text-tinta">{value}</dd>
     </div>
   );
 }

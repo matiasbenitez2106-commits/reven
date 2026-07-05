@@ -36,7 +36,7 @@ export function AdminListingActions({
   }
 
   const btn =
-    "inline-flex items-center gap-1 rounded-lg border border-line dark:border-stone-800 px-2 py-1 text-xs font-medium text-gray-600 dark:text-stone-300 transition hover:bg-surface-hover dark:hover:bg-stone-800 disabled:opacity-50";
+    "inline-flex items-center gap-1 rounded-pastilla border border-linea px-2 py-1 text-xs font-medium text-tinta-2 transition hover:bg-superficie-2 disabled:opacity-50";
 
   return (
     <div className="flex items-center gap-1.5">
@@ -53,7 +53,7 @@ export function AdminListingActions({
       <button
         onClick={() => act("delete")}
         disabled={!!loading}
-        className="inline-flex items-center gap-1 rounded-lg border border-red-200 dark:border-red-900 px-2 py-1 text-xs font-medium text-red-600 dark:text-red-400 transition hover:bg-red-50 dark:hover:bg-red-950/40 disabled:opacity-50"
+        className="inline-flex items-center gap-1 rounded-pastilla border border-red-200 dark:border-red-900 px-2 py-1 text-xs font-medium text-red-600 dark:text-red-400 transition hover:bg-red-50 dark:hover:bg-red-950/40 disabled:opacity-50"
       >
         <Trash2 className="h-3.5 w-3.5" /> {loading === "delete" ? "..." : "Eliminar"}
       </button>

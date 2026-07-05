@@ -39,14 +39,14 @@ export function AdminReportActions({
   }
 
   const btn =
-    "inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium disabled:opacity-50";
+    "inline-flex items-center gap-1 rounded-pastilla border px-2.5 py-1.5 text-xs font-medium disabled:opacity-50";
 
   return (
     <div className="flex flex-wrap gap-2">
       <button
         onClick={() => setStatus("REVIEWED")}
         disabled={loading !== null}
-        className={`${btn} border-line dark:border-stone-700 bg-surface dark:bg-stone-900 text-gray-700 dark:text-stone-200 hover:bg-surface-hover dark:hover:bg-stone-800`}
+        className={`${btn} border-linea bg-superficie text-tinta-2 hover:bg-superficie-2`}
       >
         {loading === "REVIEWED" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
         Revisado
@@ -54,7 +54,7 @@ export function AdminReportActions({
       <button
         onClick={() => setStatus("DISMISSED")}
         disabled={loading !== null}
-        className={`${btn} border-line dark:border-stone-700 bg-surface dark:bg-stone-900 text-gray-700 dark:text-stone-200 hover:bg-surface-hover dark:hover:bg-stone-800`}
+        className={`${btn} border-linea bg-superficie text-tinta-2 hover:bg-superficie-2`}
       >
         {loading === "DISMISSED" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Ban className="h-3.5 w-3.5" />}
         Desestimar

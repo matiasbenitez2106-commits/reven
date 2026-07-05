@@ -70,6 +70,19 @@ seguridad). Diferido: admin, legales, iOS, logo viejo, baja de clases viejas.
   (ofertas, denuncias, reseñas, pagos, baja, notificaciones) INTACTA. **Grep de
   clases viejas = 0 en toda la superficie de usuario** (solo quedan, diferidos,
   admin + LegalDoc + logo viejo).
+- **Tanda 6 — Legales + logo + admin (los diferidos): HECHA** (Matías pidió
+  cerrar todo). **6a:** LegalDoc (términos/privacidad) + `Logo.tsx` (el
+  componente vivo, ya nuevo, pasó `text-ink` → `text-tinta`). **6b — admin:** los
+  8 componentes de acción migrados a mano con cuidado (borrado definitivo,
+  suspensión, dossier de DNI — SOLO clases; lógica y salvaguardas intactas) y las
+  10 páginas/dashboards vía un pase de reemplazo de tokens acotado a NEUTROS
+  (superficie/tinta/línea/verde) + limpieza, revisado por `git diff`. Se mantuvo
+  lo semántico: rojo (peligro), ámbar (estado), índigo (PRO), naranja (estado de
+  cuenta). El admin es login-gated → verificado por CÓDIGO (tsc + grep 0 neutros
+  + review de diff), no por captura. **Grep de clases neutras viejas = 0 en TODA
+  la app.** Diferido real que resta: los ASSETS del logo viejo
+  (`public/brand/trato-logo*.svg` sin usar + el generador `/brand/logo` con
+  Bricolage) y el sync con iOS.
 
 ## Decisiones tomadas
 

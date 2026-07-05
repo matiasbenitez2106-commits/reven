@@ -6,7 +6,7 @@ export function PrintButton() {
   return (
     <button
       onClick={() => window.print()}
-      className="inline-flex items-center gap-1 rounded-lg bg-brand-600 px-3 py-2 text-sm font-medium text-white hover:bg-brand-700 print:hidden"
+      className="inline-flex items-center gap-1 rounded-pastilla bg-verde px-3 py-2 text-sm font-medium text-white hover:bg-verde-profundo print:hidden"
     >
       <Printer className="h-4 w-4" /> Imprimir / Guardar PDF
     </button>

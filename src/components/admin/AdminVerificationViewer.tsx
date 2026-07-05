@@ -19,12 +19,12 @@ function pct(n: number | null): string {
 function Img({ label, src }: { label: string; src: string | null }) {
   return (
     <div>
-      <p className="mb-1 text-xs font-medium text-gray-500 dark:text-stone-400">{label}</p>
+      <p className="mb-1 text-xs font-medium text-tinta-2">{label}</p>
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt={label} className="w-full rounded-lg border border-line dark:border-stone-800" />
+        <img src={src} alt={label} className="w-full rounded-m border border-linea" />
       ) : (
-        <div className="flex h-24 items-center justify-center rounded-lg bg-surface-sunken dark:bg-stone-800 text-xs text-gray-400 dark:text-stone-500">
+        <div className="flex h-24 items-center justify-center rounded-m bg-superficie-2 text-xs text-tinta-3">
           Sin imagen
         </div>
       )}
@@ -58,7 +58,7 @@ export function AdminVerificationViewer({ userId }: { userId: string }) {
     <>
       <button
         onClick={openViewer}
-        className="inline-flex items-center gap-1 rounded-lg border border-line dark:border-stone-700 bg-surface dark:bg-stone-900 px-3 py-1.5 text-xs font-medium hover:bg-surface-hover dark:hover:bg-stone-800"
+        className="inline-flex items-center gap-1 rounded-pastilla border border-linea bg-superficie px-3 py-1.5 text-xs font-medium text-tinta transition hover:border-tinta"
       >
         <Eye className="h-3.5 w-3.5" /> Ver documentos
       </button>
@@ -69,25 +69,25 @@ export function AdminVerificationViewer({ userId }: { userId: string }) {
           onClick={() => setOpen(false)}
         >
           <div
-            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl bg-surface dark:bg-stone-900 p-6 shadow-xl"
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-m bg-superficie p-6 shadow-flotante"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
               <h3 className="font-semibold">Documentación de verificación</h3>
-              <button onClick={() => setOpen(false)} className="text-gray-400 dark:text-stone-500 hover:text-gray-600 dark:hover:text-stone-300">
+              <button onClick={() => setOpen(false)} className="text-tinta-3 transition hover:text-tinta">
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             {loading ? (
               <div className="py-10 text-center">
-                <Loader2 className="mx-auto h-6 w-6 animate-spin text-gray-400 dark:text-stone-500" />
+                <Loader2 className="mx-auto h-6 w-6 animate-spin text-tinta-3" />
               </div>
             ) : error ? (
               <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
             ) : data ? (
               <div className="space-y-4">
-                <p className="text-sm text-gray-700 dark:text-stone-200">
+                <p className="text-sm text-tinta-2">
                   <b>DNI:</b> {data.dniNumber || "—"} &nbsp;·&nbsp; <b>Liveness:</b>{" "}
                   {pct(data.livenessScore)} &nbsp;·&nbsp; <b>Match:</b> {pct(data.matchScore)}
                 </p>
@@ -96,7 +96,7 @@ export function AdminVerificationViewer({ userId }: { userId: string }) {
                   <Img label="Dorso del DNI" src={data.dniBack} />
                   <Img label="Selfie" src={data.selfie} />
                 </div>
-                <p className="text-xs text-gray-400 dark:text-stone-500">
+                <p className="text-xs text-tinta-3">
                   Datos sensibles · acceso restringido a administradores.
                 </p>
               </div>
