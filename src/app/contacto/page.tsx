@@ -45,16 +45,16 @@ export default function ContactPage() {
 
   return (
     <div className="mx-auto max-w-xl px-4 py-10">
-      <h1 className="flex items-center gap-2 text-2xl font-bold">
-        <Mail className="h-6 w-6 text-brand-600 dark:text-brand-300" /> Contacto
+      <h1 className="flex items-center gap-3 titulo">
+        <Mail className="h-6 w-6 text-verde-texto" /> Contacto
       </h1>
-      <p className="mt-1 text-sm text-gray-500 dark:text-stone-400">
+      <p className="mt-1 text-sm text-tinta-2">
         ¿Necesitás ayuda o querés escribirnos sobre tu privacidad? Dejanos tu mensaje y te
         respondemos por email.
       </p>
 
       {done ? (
-        <div className="mt-6 flex items-start gap-2 rounded-lg bg-green-50 dark:bg-green-950/40 p-4 text-sm text-green-700 dark:text-green-300">
+        <div className="mt-6 flex items-start gap-2 rounded-m bg-verde-tinte p-4 text-sm text-verde-texto">
           <CheckCircle className="mt-0.5 h-5 w-5 shrink-0" />
           <div>
             <p className="font-medium">¡Recibimos tu mensaje!</p>
@@ -93,7 +93,7 @@ export default function ContactPage() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-50"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-pastilla bg-verde px-5 text-sm font-medium text-white transition hover:bg-verde-profundo disabled:opacity-50"
           >
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null} Enviar mensaje
           </button>

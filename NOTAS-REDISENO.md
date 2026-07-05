@@ -51,6 +51,13 @@ seguridad). Diferido: admin, legales, iOS, logo viejo, baja de clases viejas.
   ya estaba migrada (usa `cabecera-publicar` + ListingForm). Nuevo
   `/dev/cuenta-editar`. Lógica (ofertas en el chat, pagos/boosts, upload de
   avatar, cambio de contraseña) INTACTA. tsc + 90 tests + captura de los forms.
+- **Tanda 4 — Info: HECHA.** `contacto` y `seguridad` a tokens (título
+  `.titulo` con ícono verde, grises → tinta, tarjetas de consejos con
+  `border-linea` + badge `verde-tinte`, éxito → verde-tinte, botones →
+  verde/pastilla). El envío del form de contacto y `SAFETY_TIPS` sin tocar.
+  **Con esto, TODO lo que ve un usuario normal quedó migrado a la piel v3.**
+  tsc + 90 tests + capturas claro/oscuro. Queda diferido solo lo interno/legal
+  (admin, LegalDoc/términos/privacidad), iOS y logo viejo.
 
 ## Decisiones tomadas
 
